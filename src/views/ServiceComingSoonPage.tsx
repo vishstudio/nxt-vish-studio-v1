@@ -23,7 +23,7 @@ export const ServiceComingSoonPage = ({ slug }: ServiceComingSoonPageProps) => {
   const { data: content, tinaField } = useTinaPage(`services/${slug}.json`, getServicePage(slug));
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.label}
         labelTinaField={tinaField('label')}
@@ -100,7 +100,6 @@ export const ServiceComingSoonPage = ({ slug }: ServiceComingSoonPageProps) => {
           </div>
         </div>
       </section>
-      <Contact />
     </PageLayout>
   );
 };

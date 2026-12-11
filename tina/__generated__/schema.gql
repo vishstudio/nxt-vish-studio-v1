@@ -116,6 +116,13 @@ type PageHomeHeroStats {
   format: String
 }
 
+type PageHomeServiceSlides {
+  title: String!
+  image: String
+  imageAlt: String
+  href: String
+}
+
 type PageHomeProcessSteps {
   num: String
   title: String!
@@ -136,6 +143,7 @@ type PageHome implements Node & Document {
   heroCapabilityHeading: String
   heroCapabilityItems: [PageHomeHeroCapabilityItems]
   heroStats: [PageHomeHeroStats]
+  serviceSlides: [PageHomeServiceSlides]
   aboutHeading: String
   aboutParagraph1: String
   aboutParagraph2: String
@@ -700,6 +708,20 @@ input PageHomeHeroStatsFilter {
   format: StringFilter
 }
 
+input ImageFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
+input PageHomeServiceSlidesFilter {
+  title: StringFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  href: StringFilter
+}
+
 input PageHomeProcessStepsFilter {
   num: StringFilter
   title: StringFilter
@@ -720,6 +742,7 @@ input PageHomeFilter {
   heroCapabilityHeading: StringFilter
   heroCapabilityItems: PageHomeHeroCapabilityItemsFilter
   heroStats: PageHomeHeroStatsFilter
+  serviceSlides: PageHomeServiceSlidesFilter
   aboutHeading: StringFilter
   aboutParagraph1: StringFilter
   aboutParagraph2: StringFilter
@@ -767,13 +790,6 @@ input PageAboutFilter {
 input PageServicesSeoFilter {
   title: StringFilter
   description: StringFilter
-}
-
-input ImageFilter {
-  startsWith: String
-  eq: String
-  exists: Boolean
-  in: [String]
 }
 
 input PageServicesCategoriesFilter {
@@ -1684,6 +1700,13 @@ input PageHomeHeroStatsMutation {
   format: String
 }
 
+input PageHomeServiceSlidesMutation {
+  title: String
+  image: String
+  imageAlt: String
+  href: String
+}
+
 input PageHomeProcessStepsMutation {
   num: String
   title: String
@@ -1704,6 +1727,7 @@ input PageHomeMutation {
   heroCapabilityHeading: String
   heroCapabilityItems: [PageHomeHeroCapabilityItemsMutation]
   heroStats: [PageHomeHeroStatsMutation]
+  serviceSlides: [PageHomeServiceSlidesMutation]
   aboutHeading: String
   aboutParagraph1: String
   aboutParagraph2: String

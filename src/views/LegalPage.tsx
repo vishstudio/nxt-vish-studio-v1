@@ -60,7 +60,7 @@ export const LegalPage = ({ slug }: LegalPageProps) => {
   }
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -128,7 +128,6 @@ export const LegalPage = ({ slug }: LegalPageProps) => {
         </div>
       </section>
 
-      <Contact />
     </PageLayout>
   );
 };

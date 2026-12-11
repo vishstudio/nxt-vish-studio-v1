@@ -21,7 +21,7 @@ export const AboutPage = () => {
   const { data: content, tinaField, rawAboutPage } = useTinaAbout();
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -188,7 +188,6 @@ export const AboutPage = () => {
 
       <ProjectsCta index={2} backgroundImage="/assets/img/about-studio.jpg" />
 
-      <Contact />
     </PageLayout>
   );
 };

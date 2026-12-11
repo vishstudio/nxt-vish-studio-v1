@@ -20,7 +20,7 @@ export const SaasProductsPage = () => {
   const { data: content, tinaField, rawPage } = useTinaPage('services/saas-products.json', getSaasProductsPage());
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -213,7 +213,6 @@ export const SaasProductsPage = () => {
         </div>
       </section>
 
-      <Contact />
     </PageLayout>
   );
 };

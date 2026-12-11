@@ -12,7 +12,7 @@ export const ServicesPage = () => {
   const services = content.categories;
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -48,7 +48,6 @@ export const ServicesPage = () => {
         copy={content.explorer}
         rawCopy={rawServicesPage?.explorer}
       />
-      <Contact />
     </PageLayout>
   );
 };

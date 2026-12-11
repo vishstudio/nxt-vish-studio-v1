@@ -171,7 +171,7 @@ export const BookCall = () => {
           >
             {content.label}
           </p>
-          <SectionTitle size="lg" className="max-w-3xl" tinaField={tinaField('heading')}>
+          <SectionTitle as="h1" size="lg" className="max-w-3xl" tinaField={tinaField('heading')}>
             {content.heading}
           </SectionTitle>
           <p

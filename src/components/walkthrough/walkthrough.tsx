@@ -48,7 +48,7 @@ export const Walkthrough = () => {
           </div>
         </aside>
 
-        <main className="grid gap-8">
+        <div className="grid gap-8">
           <section className="grid gap-8 rounded-3xl border border-white/10 bg-white/[0.025] p-6 md:p-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-vish-accent" data-tina-field={tinaField('label')}>
@@ -165,7 +165,7 @@ export const Walkthrough = () => {
               {content.closingCtaLabel}
             </Button>
           </section>
-        </main>
+        </div>
       </div>
     </div>
   );

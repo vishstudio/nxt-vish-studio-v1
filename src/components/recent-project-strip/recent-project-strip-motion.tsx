@@ -44,9 +44,9 @@ const RecentProjectTile = ({ project, index }: RecentProjectTileProps) => {
             <p className="font-mono text-[0.625rem] font-semibold uppercase leading-none tracking-widest text-vish-accent md:text-xs">
               {project.year}
             </p>
-            <h2 className="mt-1 font-display text-sm font-medium leading-tight text-white sm:text-base md:mt-2 md:text-3xl">
+            <h3 className="mt-1 font-display text-sm font-medium leading-tight text-white sm:text-base md:mt-2 md:text-3xl">
               {project.title}
-            </h2>
+            </h3>
             <p className="mt-1 font-mono text-[0.5625rem] font-medium uppercase leading-tight tracking-[0.16em] text-white/65 md:mt-2 md:text-[0.6875rem]">
               {project.service}
             </p>
@@ -76,8 +76,9 @@ export const RecentProjectStripMotion = ({ projects }: RecentProjectStripMotionP
       ref={sectionRef}
       id="recent-work"
       className="recent-project-strip relative bg-vish-bg pb-10 pt-20 md:pb-14 md:pt-24 lg:py-16"
-      aria-label="Recent project images"
+      aria-labelledby="recent-work-title"
     >
+      <h2 id="recent-work-title" className="sr-only">Recent work</h2>
       <div className="overflow-hidden pb-20 pt-4 md:pb-28 md:pt-8 lg:pb-32">
         <div className="mx-[calc(50%-50vw)] w-[148vw] -translate-x-[24vw] md:w-[116vw] md:-translate-x-[8vw] lg:w-[112vw] lg:-translate-x-[6vw]">
           <motion.div

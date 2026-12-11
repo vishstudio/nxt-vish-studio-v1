@@ -10,11 +10,10 @@ export const metadata: Metadata = toMetadata(getBookCallPage().seo);
 
 const BookCallPage = () => {
   return (
-    <PageLayout showScrollPrompt={false}>
+    <PageLayout showScrollPrompt={false} footer={<Contact />}>
       <Section className="pb-24 pt-10 md:pb-32 md:pt-16">
         <BookCall />
       </Section>
-      <Contact />
     </PageLayout>
   );
 }

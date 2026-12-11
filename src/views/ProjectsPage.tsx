@@ -20,7 +20,7 @@ export const ProjectsPage = () => {
   ];
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -59,7 +59,6 @@ export const ProjectsPage = () => {
         </div>
       </Section>
 
-      <Contact />
     </PageLayout>
   );
 };

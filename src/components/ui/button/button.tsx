@@ -37,6 +37,7 @@ interface ButtonProps {
   ariaSelected?: boolean;
   ariaControls?: string;
   ariaExpanded?: boolean;
+  ariaCurrent?: 'page';
   id?: string;
   /** TinaCMS click-to-edit annotation for the button label. */
   tinaField?: string;
@@ -64,6 +65,7 @@ export const Button = ({
   ariaSelected,
   ariaControls,
   ariaExpanded,
+  ariaCurrent,
   id,
   tinaField,
 }: ButtonProps) => {
@@ -132,6 +134,7 @@ export const Button = ({
           aria-selected={ariaSelected}
           aria-controls={ariaControls}
           aria-expanded={ariaExpanded}
+          aria-current={ariaCurrent}
           data-conversion-action={dataConversionAction}
           data-tina-field={tinaField}
           tabIndex={tabIndex}
@@ -154,6 +157,7 @@ export const Button = ({
           aria-selected={ariaSelected}
           aria-controls={ariaControls}
           aria-expanded={ariaExpanded}
+          aria-current={ariaCurrent}
           data-conversion-action={dataConversionAction}
           data-tina-field={tinaField}
           tabIndex={tabIndex}
@@ -174,6 +178,7 @@ export const Button = ({
         aria-selected={ariaSelected}
         aria-controls={ariaControls}
         aria-expanded={ariaExpanded}
+        aria-current={ariaCurrent}
         data-conversion-action={dataConversionAction}
         data-tina-field={tinaField}
         tabIndex={tabIndex}
@@ -196,6 +201,7 @@ export const Button = ({
       aria-selected={ariaSelected}
       aria-controls={ariaControls}
       aria-expanded={ariaExpanded}
+      aria-current={ariaCurrent}
       data-conversion-action={dataConversionAction}
       data-tina-field={tinaField}
       tabIndex={tabIndex}

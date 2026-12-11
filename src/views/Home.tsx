@@ -7,6 +7,8 @@
  */
 import { Navbar } from '../components/navbar/navbar';
 import { Hero } from '../components/hero/hero';
+import { ServiceCarousel } from '../components/service-carousel/service-carousel';
+import { getHomePage } from '../lib/content';
 import { RecentProjectStrip } from '../components/recent-project-strip/recent-project-strip';
 import { HomeImpact } from '../components/home-impact/home-impact';
 import { Team } from '../components/team/team';
@@ -65,6 +67,7 @@ export const Home = () => {
           VISH Studio provides social media marketing, SaaS products, websites, website templates, software, mobile apps, branding, and AI integrations and automations.
         </p>
         <Hero />
+        <ServiceCarousel slides={getHomePage().serviceSlides} />
         <HomeImpact />
         <Services />
         <RecentProjectStrip />
@@ -75,8 +78,8 @@ export const Home = () => {
         <Projects />
         <Testimonials />
         <Faq />
-        <Contact />
       </main>
+      <Contact />
     </>
   );
 };

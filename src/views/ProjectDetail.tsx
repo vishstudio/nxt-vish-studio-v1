@@ -155,7 +155,7 @@ export const ProjectDetail = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24">
           <div className="lg:col-span-4">
-            <h3 className="font-display text-2xl mb-6 text-white" data-tina-field={labelField('detailsHeading')}>{labels.detailsHeading}</h3>
+            <h2 className="font-display text-2xl mb-6 text-white" data-tina-field={labelField('detailsHeading')}>{labels.detailsHeading}</h2>
             <div className="space-y-4 font-mono text-sm text-gray-400 border-t border-white/10 pt-6">
               <div className="flex justify-between">
                 <span data-tina-field={labelField('yearLabel')}>{labels.yearLabel}</span>
@@ -188,7 +188,7 @@ export const ProjectDetail = () => {
             </div>
             {project.techStack && project.techStack.length > 0 && (
               <div className="mt-10 border-t border-white/10 pt-6">
-                <h4 className="font-mono text-xs text-gray-500 uppercase tracking-widest mb-4" data-tina-field={labelField('techStackLabel')}>{labels.techStackLabel}</h4>
+                <h3 className="font-mono text-xs text-gray-500 uppercase tracking-widest mb-4" data-tina-field={labelField('techStackLabel')}>{labels.techStackLabel}</h3>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <span
@@ -260,7 +260,7 @@ export const ProjectDetail = () => {
 
         {project.gallery && project.gallery.length > 0 && (
           <div className="space-y-4">
-            <h3 className="font-mono text-xs text-gray-500 uppercase tracking-widest" data-tina-field={labelField('galleryLabel')}>{labels.galleryLabel}</h3>
+            <h2 className="font-mono text-xs text-gray-500 uppercase tracking-widest" data-tina-field={labelField('galleryLabel')}>{labels.galleryLabel}</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {project.gallery.map((img, index) => (
                 <motion.button

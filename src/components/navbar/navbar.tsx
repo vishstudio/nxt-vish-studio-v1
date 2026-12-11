@@ -186,7 +186,8 @@ export const Navbar = () => {
               ? "pointer-events-none scale-95 opacity-0"
               : "pointer-events-auto scale-100 opacity-100"
               }`}
-            aria-hidden={effectiveIsScrolled}
+            aria-label="Main"
+            inert={effectiveIsScrolled}
           >
             <ol className="flex items-center">
               {navItems.map((item) => {

@@ -56,6 +56,7 @@ export const Faq = ({ paginate = false }: FaqProps) => {
             {content.label}
           </p>
           <SectionTitle
+            as={paginate ? 'h1' : 'h2'}
             size="lg"
             className="max-w-2xl"
             tinaField={tinaField('faqHeading')}
@@ -157,7 +158,7 @@ export const Faq = ({ paginate = false }: FaqProps) => {
               >
                 {content.previousLabel}
               </Button>
-              <div className="flex items-center gap-2" aria-label={`Page ${currentPage + 1} of ${pageCount}`}>
+              <div className="flex items-center gap-2" role="group" aria-label={`Page ${currentPage + 1} of ${pageCount}`}>
                 {Array.from({ length: pageCount }, (_, page) => (
                   <Button
                     key={page}
@@ -165,8 +166,7 @@ export const Faq = ({ paginate = false }: FaqProps) => {
                     size="icon"
                     onClick={() => selectPage(page)}
                     ariaLabel={`Show FAQ ${page * FAQ_PAGE_SIZE + 1} to ${Math.min((page + 1) * FAQ_PAGE_SIZE, faqItems.length)}`}
-                    ariaSelected={page === currentPage}
-                    role="tab"
+                    ariaCurrent={page === currentPage ? 'page' : undefined}
                   >
                     {page + 1}
                   </Button>

@@ -8,6 +8,9 @@ interface SectionTitleProps {
   className?: string;
   /** data-tina-field value for TinaCMS click-to-edit */
   tinaField?: string;
+  /** Use h1 only when this is the page's main heading. */
+  as?: 'h1' | 'h2';
+  id?: string;
 }
 
 const sizes: Record<NonNullable<SectionTitleProps['size']>, string> = {
@@ -23,6 +26,8 @@ export const SectionTitle = ({
   size = 'md',
   className = '',
   tinaField,
+  as: Heading = 'h2',
+  id,
 }: SectionTitleProps) => {
   const text = children.trim().replace(/\.+$/, '');
   const words = text.split(/\s+/).filter(Boolean);
@@ -31,7 +36,8 @@ export const SectionTitle = ({
   const leadingText = shouldMuteLastWord ? words.slice(0, -1).join(' ') : text;
 
   return (
-    <h2
+    <Heading
+      id={id}
       className={`section-title ${className} font-display text-white ${sizes[size]}`}
       data-tina-field={tinaField}
     >
@@ -39,6 +45,6 @@ export const SectionTitle = ({
       {lastWord && ' '}
       {lastWord && <span className="text-vish-gray">{lastWord}</span>}
       <span className="text-vish-accent">.</span>
-    </h2>
+    </Heading>
   );
 };

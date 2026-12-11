@@ -12,7 +12,7 @@ export const NotFound = () => {
   const { data: content, tinaField } = useTinaPage('not-found.json', getNotFoundPage());
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 md:px-12 relative overflow-hidden">
         {/* Background elements */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-vish-accent/5 rounded-full blur-[120px] opacity-50 pointer-events-none" />
@@ -58,7 +58,6 @@ export const NotFound = () => {
           </motion.div>
         </div>
       </section>
-      <Contact />
     </PageLayout>
   );
 };

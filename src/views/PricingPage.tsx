@@ -423,7 +423,7 @@ export const PricingPage = () => {
   }, []);
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
@@ -528,7 +528,6 @@ export const PricingPage = () => {
         )}
       </AnimatePresence>
 
-      <Contact />
     </PageLayout>
   );
 };

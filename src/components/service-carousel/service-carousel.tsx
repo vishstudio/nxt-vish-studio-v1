@@ -1,0 +1,333 @@
+'use client';
+
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
+import { CarouselProgress } from '../carousel-progress/CarouselProgress';
+import { Button } from '../ui/button/button';
+import { getImageUrl } from '../../utils/imageUrl';
+import type { ServiceSlide } from '../../lib/content';
+
+interface ServiceCarouselProps {
+  slides: ServiceSlide[];
+}
+
+const swipeThresholdPx = 40;
+const dragStartPx = 8;
+const autoAdvanceMs = 5000;
+// Above this, the dots no longer fit beside the arrows on a 320px screen.
+const maxPhoneDots = 8;
+
+/** Shortest signed distance from the active slide, so the track loops in both directions. */
+const getSlideOffset = (index: number, activeIndex: number, count: number) => {
+  const distance = (index - activeIndex + count) % count;
+  return distance > count / 2 ? distance - count : distance;
+};
+
+export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
+  const [selection, setSelection] = useState({ current: 0, previous: 0 });
+  const slideRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const pointerStartX = useRef<number | null>(null);
+  const hasSwiped = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  // How far the track is being dragged, as a fraction of one slide.
+  const [drag, setDrag] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
+  // Only visitor-initiated changes are announced; automatic ones would talk over the page.
+  const [announcement, setAnnouncement] = useState('');
+  const prefersReducedMotion = useReducedMotion();
+  // The server cannot know the preference, so apply it only after hydration.
+  const shouldReduceMotion = hasMounted && prefersReducedMotion;
+  const count = slides.length;
+  const hasManySlides = count > maxPhoneDots;
+  const isDragging = drag !== 0;
+  const isAutoAdvancing =
+    count > 1 && isInView && !shouldReduceMotion && !isPaused && !isHovered && !hasKeyboardFocus && !isPressed;
+
+  useEffect(() => setHasMounted(true), []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Restarts after every slide change, so a manual move gets the full delay too.
+  useEffect(() => {
+    if (!isAutoAdvancing) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSelection(({ current }) => ({ current: (current + 1) % count, previous: current % count }));
+    }, autoAdvanceMs);
+
+    return () => window.clearInterval(timer);
+  }, [isAutoAdvancing, selection, count]);
+
+  if (count === 0) {
+    return null;
+  }
+
+  const activeIndex = selection.current % count;
+  const previousIndex = selection.previous % count;
+  const shift = getSlideOffset(activeIndex, previousIndex, count);
+  const goTo = (index: number) => {
+    const next = (index + count) % count;
+    if (next === activeIndex) return;
+    setSelection({ current: next, previous: activeIndex });
+    setAnnouncement(`${slides[next].title}, slide ${next + 1} of ${count}`);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    // Leave browser shortcuts such as Alt/Cmd + Left (Back) alone.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    event.preventDefault();
+    const nextIndex = (activeIndex + (event.key === 'ArrowRight' ? 1 : -1) + count) % count;
+    // Keep focus on the slide being viewed instead of leaving it on a hidden one.
+    if (slideRefs.current.includes(document.activeElement as HTMLAnchorElement)) {
+      slideRefs.current[nextIndex]?.focus({ preventScroll: true });
+    }
+    goTo(nextIndex);
+  };
+
+  const cancelDrag = () => {
+    pointerStartX.current = null;
+    setIsPressed(false);
+    setDrag(0);
+  };
+
+  const handlePointerDown = (event: PointerEvent) => {
+    // A second finger means a pinch, not a swipe.
+    if (!event.isPrimary) {
+      cancelDrag();
+      return;
+    }
+    // Right and middle clicks open menus or tabs; they never start a drag.
+    if (event.button !== 0) return;
+    setIsPressed(true);
+    pointerStartX.current = event.clientX;
+    hasSwiped.current = false;
+  };
+
+  const handlePointerMove = (event: PointerEvent) => {
+    if (pointerStartX.current === null || !event.isPrimary || count < 2) return;
+
+    // The button was released somewhere we could not see.
+    if (event.pointerType === 'mouse' && event.buttons === 0) {
+      cancelDrag();
+      return;
+    }
+
+    const distance = event.clientX - pointerStartX.current;
+    if (!isDragging && Math.abs(distance) < dragStartPx) return;
+
+    // Capture only once it is clearly a drag, so a plain click still reaches the link.
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      // Forget the last move so no slide is still treated as looping during this drag.
+      setSelection(({ current }) => ({ current, previous: current }));
+    }
+    hasSwiped.current = true;
+    const slideWidth = slideRefs.current[activeIndex]?.offsetWidth || 1;
+    setDrag(Math.max(-1, Math.min(1, distance / slideWidth)));
+  };
+
+  const handleTrackLeave = (event: PointerEvent) => {
+    handleHover(event);
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) cancelDrag();
+  };
+
+  const togglePause = () => {
+    // Pressing Play must start the slides even though the button is still hovered or focused.
+    if (isPaused) {
+      setIsHovered(false);
+      setHasKeyboardFocus(false);
+    }
+    setIsPaused(!isPaused);
+  };
+
+  const handleHover = (event: PointerEvent) => {
+    // Touch has no hover; reacting to it would leave the carousel stuck.
+    if (event.pointerType === 'mouse') setIsHovered(event.type === 'pointerenter');
+  };
+
+  const handleFocus = (event: FocusEvent) => {
+    setHasKeyboardFocus(event.target.matches(':focus-visible'));
+  };
+
+  const handlePointerUp = (event: PointerEvent) => {
+    const startX = pointerStartX.current;
+    cancelDrag();
+    if (startX === null) return;
+
+    const distance = event.clientX - startX;
+    if (Math.abs(distance) < swipeThresholdPx) return;
+
+    hasSwiped.current = true;
+    goTo(activeIndex + (distance < 0 ? 1 : -1));
+  };
+
+  // A swipe ends with a click on the slide underneath; it must not navigate.
+  const handleClickCapture = (event: MouseEvent) => {
+    // detail is 0 for keyboard and assistive-technology activation, which is never a swipe.
+    if (!hasSwiped.current || event.detail === 0) return;
+
+    hasSwiped.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      className="service-carousel bg-vish-bg py-12 text-white md:py-20"
+      aria-roledescription="carousel"
+      aria-labelledby="service-carousel-title"
+      onKeyDown={handleKeyDown}
+      onFocus={handleFocus}
+      onBlur={() => setHasKeyboardFocus(false)}
+    >
+      <h2 id="service-carousel-title" className="sr-only">Explore our services</h2>
+      <div
+        className="grid touch-pan-y touch-pinch-zoom overflow-clip py-2 [--slide-gap:0.75rem] md:[--slide-gap:1.5rem] xl:[--slide-gap:3rem]"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={cancelDrag}
+        onPointerEnter={handleHover}
+        onPointerLeave={handleTrackLeave}
+        onClickCapture={handleClickCapture}
+      >
+        {slides.map((slide, index) => {
+          const offset = getSlideOffset(index, activeIndex, count);
+          const isActive = offset === 0;
+          const position = offset + drag;
+          const isNeighbour = !isActive && Math.abs(position) < 1.5;
+          const image = getImageUrl(slide.image);
+          // A slide looping to the other side jumps there instead of sweeping across the viewport.
+          const isWrapping = offset !== getSlideOffset(index, previousIndex, count) - shift;
+
+          return (
+            <div
+              key={`${slide.href}-${index}`}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${count}`}
+              aria-hidden={!isActive}
+              className={`col-start-1 row-start-1 w-[80%] justify-self-center duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:w-[72%] xl:w-[min(64%,72rem)] ${isWrapping || isDragging ? 'transition-none' : 'transition'} ${
+                isActive
+                  ? 'z-20'
+                  : isNeighbour
+                    ? 'z-10 scale-[0.94] opacity-45 hover:opacity-70'
+                    : 'pointer-events-none z-0 scale-[0.94] opacity-0'
+              }`}
+              style={{ translate: `calc(${position} * (100% + var(--slide-gap))) 0` }}
+            >
+              <Link
+                ref={(element) => { slideRefs.current[index] = element; }}
+                href={slide.href || '/services'}
+                tabIndex={isActive ? 0 : -1}
+                draggable={false}
+                aria-label={`Explore ${slide.title}${image && slide.imageAlt ? `: ${slide.imageAlt}` : ''}`}
+                onClick={(event) => {
+                  // Side slides come to the centre first; only the centred slide navigates.
+                  if (isActive || event.metaKey || event.ctrlKey || event.shiftKey) return;
+                  event.preventDefault();
+                  goTo(index);
+                }}
+                className="relative block aspect-video select-none overflow-hidden rounded-2xl border border-white/10 bg-vish-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vish-accent md:rounded-3xl"
+              >
+                {image ? (
+                  <img
+                    src={image}
+                    alt={slide.imageAlt || slide.title}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <span className="flex size-full flex-col justify-end p-5 md:p-10">
+                    <span className="font-display text-2xl font-medium leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
+                      {slide.title}<span className="text-vish-accent">.</span>
+                    </span>
+                  </span>
+                )}
+              </Link>
+            </div>
+          );
+        })}
+      </div>
+
+      {count > 1 && (
+        <div
+          className="mt-6 flex items-center justify-center gap-1.5 px-1 md:mt-8 md:gap-3"
+          onPointerEnter={handleHover}
+          onPointerLeave={handleHover}
+        >
+          <Button
+            variant="secondary"
+            size="icon"
+            className="size-11 shrink-0"
+            onClick={() => goTo(activeIndex - 1)}
+            icon={<ChevronLeft className="size-4" aria-hidden="true" />}
+            ariaLabel="Previous service"
+          >
+            {null}
+          </Button>
+          <CarouselProgress
+            count={count}
+            activeIndex={activeIndex}
+            onSelect={goTo}
+            position={activeIndex - drag}
+            isDragging={isDragging}
+            getLabel={(index) => `Show ${slides[index].title}`}
+            className={`${hasManySlides ? 'hidden sm:flex' : 'flex'} h-11 rounded-full border border-white/10 bg-white/[0.035] px-1 sm:px-2 md:px-3`}
+          />
+          {hasManySlides && (
+            <span className="min-w-16 text-center text-sm tabular-nums text-white/70 sm:hidden" aria-hidden="true">
+              {activeIndex + 1} / {count}
+            </span>
+          )}
+          <Button
+            variant="secondary"
+            size="icon"
+            className="size-11 shrink-0"
+            onClick={() => goTo(activeIndex + 1)}
+            icon={<ChevronRight className="size-4" aria-hidden="true" />}
+            ariaLabel="Next service"
+          >
+            {null}
+          </Button>
+          {!shouldReduceMotion && (
+            <Button
+              variant="secondary"
+              size="icon"
+              className="size-11 shrink-0"
+              onClick={togglePause}
+              icon={isPaused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+              ariaLabel={isPaused ? 'Start automatic slides' : 'Pause automatic slides'}
+            >
+              {null}
+            </Button>
+          )}
+        </div>
+      )}
+
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
+    </section>
+  );
+};

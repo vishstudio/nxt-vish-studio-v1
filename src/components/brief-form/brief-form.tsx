@@ -329,18 +329,18 @@ export const BriefForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="grid gap-12 pb-32 lg:grid-cols-[minmax(0,1fr)_280px] xl:gap-16"
       >
-        <main className="min-w-0">
+        <div className="min-w-0">
           <div className="mb-10 border-b border-white/10 pb-12 md:pb-16 ">
             <span className="font-mono text-xs uppercase tracking-widest text-vish-accent">
               Step {step + 1} of {steps.length}
             </span>
-            <h2
+            <h1
               className="mt-4 font-display text-4xl font-medium tracking-tight text-white md:text-5xl"
               data-tina-field={rawCurrentHeading ? tinaField(rawCurrentHeading, "title") : undefined}
             >
               {currentHeading.title}
               <span className="text-vish-accent">.</span>
-            </h2>
+            </h1>
             <p
               className="mt-8 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-md"
               data-tina-field={rawCurrentHeading ? tinaField(rawCurrentHeading, "intro") : undefined}
@@ -513,12 +513,12 @@ export const BriefForm = () => {
               {errorMessage}
             </p>
           ) : null}
-        </main>
+        </div>
 
         <aside className="h-fit rounded-2xl border border-white/10 bg-white/[0.02] p-6 lg:sticky lg:top-32">
-          <h3 className="font-display text-xl font-medium text-white">
+          <h2 className="font-display text-xl font-medium text-white">
             {labels.summaryHeading}
-          </h3>
+          </h2>
           <dl className="mt-6 space-y-5 text-sm">
             <SummaryItem
               label={labels.summaryServiceLabel}
@@ -556,11 +556,11 @@ export const BriefForm = () => {
                     <p className="font-mono text-[10px] uppercase tracking-widest text-vish-accent">
                       {labels.progressLabel}
                     </p>
-                    <h3 className="mt-1 font-display text-xl font-medium text-white">
+                    <h2 className="mt-1 font-display text-xl font-medium text-white">
                       {labels.stepCounter
                         .replace("{current}", String(step + 1))
                         .replace("{total}", String(steps.length))}
-                    </h3>
+                    </h2>
                   </div>
                   <Button
                     type="button"
@@ -685,7 +685,7 @@ const SummaryItem = ({ label, value }: { label: string; value: string }) => {
 const ReviewSection = ({ title, lines }: { title: string; lines: string[] }) => {
   return (
     <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-      <h3 className="font-display text-2xl font-medium text-white">{title}</h3>
+      <h2 className="font-display text-2xl font-medium text-white">{title}</h2>
       <div className="mt-5 space-y-2">
         {lines.filter(Boolean).map((line) => (
           <p key={line} className="text-sm leading-relaxed text-gray-400">

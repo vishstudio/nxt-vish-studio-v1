@@ -32,6 +32,13 @@ fragment PageParts on Page {
       suffix
       format
     }
+    serviceSlides {
+      __typename
+      title
+      image
+      imageAlt
+      href
+    }
     aboutHeading
     aboutParagraph1
     aboutParagraph2

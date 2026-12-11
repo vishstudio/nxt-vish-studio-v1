@@ -6,9 +6,8 @@ import { PageLayout } from '../components/ui/page-layout/page-layout';
 
 export const FaqPage = () => {
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <Faq paginate />
-      <Contact />
     </PageLayout>
   );
 };

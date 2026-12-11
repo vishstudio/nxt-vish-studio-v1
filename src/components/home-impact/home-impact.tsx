@@ -22,15 +22,12 @@ export const HomeImpact = () => {
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
         <div className="mb-12 max-w-4xl md:mb-16">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-vish-accent">
+          <h2 id="home-impact-title" className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-vish-accent">
             {content.heroLabel}
-          </p>
-          <h2
-            id="home-impact-title"
-            className="mt-5 font-display text-4xl font-medium leading-[0.98] tracking-tight text-white sm:text-5xl md:text-6xl"
-          >
-            {content.heroDescription}
           </h2>
+          <p className="mt-5 font-display text-4xl font-medium leading-[0.98] tracking-tight text-white sm:text-5xl md:text-6xl">
+            {content.heroDescription}
+          </p>
         </div>
         <HeroStats stats={impactStats} isHeroRevealed layout="impact" />
       </div>

@@ -140,5 +140,55 @@
     }
   ],
   "processLabel": "OUR DELIVERY MODEL",
-  "projectsSiteLinkLabel": "View site"
+  "projectsSiteLinkLabel": "View site",
+  "serviceSlides": [
+    {
+      "title": "Social Media Marketing",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/social-media-marketing"
+    },
+    {
+      "title": "Website Templates",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/templates"
+    },
+    {
+      "title": "Websites",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/websites"
+    },
+    {
+      "title": "Softwares",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/softwares"
+    },
+    {
+      "title": "Mobile Apps",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/mobile-apps"
+    },
+    {
+      "title": "Branding",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/branding"
+    },
+    {
+      "title": "AI Integrations & Automations",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/ai-automations"
+    },
+    {
+      "title": "SaaS Products",
+      "image": "",
+      "imageAlt": "",
+      "href": "/services/saas-products"
+    }
+  ]
 }

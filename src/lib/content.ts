@@ -198,8 +198,16 @@ export interface HeroStat {
   format?: "number" | "year";
 }
 
+export interface ServiceSlide {
+  title: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
 export interface HomePageContent {
   seo: PageSeo;
+  serviceSlides: ServiceSlide[];
   heroLabel: string;
   heroTypingPrefix: string;
   heroTypingPhrases: string[];

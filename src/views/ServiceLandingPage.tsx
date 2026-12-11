@@ -23,7 +23,7 @@ export const ServiceLandingPage = ({ slug }: ServiceLandingPageProps) => {
   const { data: content, tinaField } = useTinaPage(`services/${slug}.json`, getServicePage(slug));
 
   return (
-    <PageLayout>
+    <PageLayout footer={<Contact />}>
       <PageHero
         label={content.label}
         labelTinaField={tinaField('label')}
@@ -60,7 +60,6 @@ export const ServiceLandingPage = ({ slug }: ServiceLandingPageProps) => {
           </Button>
         }
       />
-      <Contact />
     </PageLayout>
   );
 };

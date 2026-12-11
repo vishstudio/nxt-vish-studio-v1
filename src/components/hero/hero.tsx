@@ -206,6 +206,7 @@ export const Hero = () => {
                 {content.heroTypingPrefix}
               </motion.span>
             </span>
+            {' '}
             <span className="block overflow-hidden pb-1 text-vish-gray">
               <motion.span
                 variants={headlineLineVariants}
