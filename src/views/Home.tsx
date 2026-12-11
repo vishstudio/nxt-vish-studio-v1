@@ -67,15 +67,15 @@ export const Home = () => {
           VISH Studio provides social media marketing, SaaS products, websites, website templates, software, mobile apps, branding, and AI integrations and automations.
         </p>
         <Hero />
-        <ServiceCarousel slides={getHomePage().serviceSlides} />
         <HomeImpact />
-        <Services />
-        <RecentProjectStrip />
+        <ServiceCarousel slides={getHomePage().serviceSlides} />
+        {/* <Services />
+        <RecentProjectStrip /> */}
         <ProjectsCta index={0} backgroundImage={homeCtaBackgroundImages[0]} />
-        <Team />
         <Process />
-        <ProjectsCta index={1} backgroundImage={homeCtaBackgroundImages[1]} />
         <Projects />
+        <Team />
+        <ProjectsCta index={1} backgroundImage={homeCtaBackgroundImages[1]} />
         <Testimonials />
         <Faq />
       </main>

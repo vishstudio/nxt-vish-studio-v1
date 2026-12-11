@@ -1,0 +1,19 @@
+{
+  "_template": "businessApps",
+  "seo": {
+    "title": "Business Apps for Companies | VISH Studio",
+    "description": "Business apps built by VISH Studio for companies. See what is available and book a free demo for your team."
+  },
+  "heroLabel": "Business Apps",
+  "heroTitleLine1": "Apps that run",
+  "heroTitleLine2": "your business",
+  "heroDescription": "Apps we have built for companies, ready to be set up around the way your team works.",
+  "heroCtaLabel": "Book a Free Demo",
+  "appsHeading": "Our apps",
+  "appCtaLabel": "Request a Demo",
+  "appLinkLabel": "Visit App",
+  "emptyHeading": "Our app line-up is on its way",
+  "emptyMessage": "Tell us what slows your team down and we will show you what we have that fits.",
+  "emptyCtaLabel": "Talk to Us",
+  "apps": []
+}

@@ -75,5 +75,28 @@ service cloud.firestore {
 
       allow read, update, delete: if false;
     }
+
+    match /messages/{messageId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'name', 'surname', 'message', 'status', 'source',
+          'createdAt', 'submittedAt'
+        ]) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 1 &&
+        request.resource.data.name.size() <= 100 &&
+        request.resource.data.surname is string &&
+        request.resource.data.surname.size() >= 1 &&
+        request.resource.data.surname.size() <= 100 &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() >= 1 &&
+        request.resource.data.message.size() <= 5000 &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.source == 'vish.studio/contact' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.submittedAt is string;
+
+      allow read, update, delete: if false;
+    }
   }
 }

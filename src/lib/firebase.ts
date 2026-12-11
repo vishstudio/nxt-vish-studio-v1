@@ -94,3 +94,23 @@ export async function createNewsletterSubscription(
 
   return document.id;
 }
+
+export async function createContactMessage(payload: { name: string; surname: string; message: string }) {
+  if (!isFirebaseConfigured()) {
+    throw new Error("Messaging is not configured yet. Please contact hello@vish.studio.");
+  }
+
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const database = getFirestore(app);
+  const document = await addDoc(collection(database, "messages"), {
+    name: payload.name.trim(),
+    surname: payload.surname.trim(),
+    message: payload.message.trim(),
+    status: "new",
+    source: "vish.studio/contact",
+    createdAt: serverTimestamp(),
+    submittedAt: new Date().toISOString(),
+  });
+
+  return document.id;
+}

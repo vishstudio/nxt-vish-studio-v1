@@ -46,6 +46,7 @@ export interface ServiceMenuItem {
   href: string;
   description: string;
   icon: string;
+  category?: string;
 }
 
 export interface NavigationSettings {
@@ -198,6 +199,12 @@ export interface HeroStat {
   format?: "number" | "year";
 }
 
+export interface HeroGalleryItem {
+  image: string;
+  alt: string;
+  href: string;
+}
+
 export interface ServiceSlide {
   title: string;
   image: string;
@@ -208,6 +215,7 @@ export interface ServiceSlide {
 export interface HomePageContent {
   seo: PageSeo;
   serviceSlides: ServiceSlide[];
+  heroGallery: HeroGalleryItem[];
   heroLabel: string;
   heroTypingPrefix: string;
   heroTypingPhrases: string[];
@@ -279,6 +287,8 @@ export interface ServiceCategory {
   imageAlt: string;
   plan: string[];
   items: string[];
+  /** Button label on the /services card; links to the service page. */
+  ctaLabel?: string;
 }
 
 export interface ServiceShowcaseCopy {
@@ -620,4 +630,37 @@ export function getLegalPage(slug: string): LegalPageContent | undefined {
 
 export function getLegalPages(): LegalPageContent[] {
   return Object.values(legalPages);
+}
+
+// ─── Business Apps ───────────────────────────────────────────────────────────
+
+export interface BusinessApp {
+  name: string;
+  audience?: string;
+  description?: string;
+  image?: string;
+  features?: string[];
+  url?: string;
+}
+
+export interface BusinessAppsPageContent {
+  seo?: PageSeo;
+  heroLabel: string;
+  heroTitleLine1: string;
+  heroTitleLine2: string;
+  heroDescription: string;
+  heroCtaLabel: string;
+  appsHeading: string;
+  appCtaLabel: string;
+  appLinkLabel: string;
+  emptyHeading: string;
+  emptyMessage: string;
+  emptyCtaLabel: string;
+  apps: BusinessApp[];
+}
+
+import businessAppsJson from "@/content/pages/business-apps.json";
+
+export function getBusinessAppsPage(): BusinessAppsPageContent {
+  return businessAppsJson as unknown as BusinessAppsPageContent;
 }

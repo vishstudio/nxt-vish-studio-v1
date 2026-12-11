@@ -1,8 +1,7 @@
 'use client';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { ChevronLeft, ChevronRight, Quote, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { useTinaTestimonials } from '../../hooks/useTinaVisualEditing';
 import { SectionTitle } from '../ui/section-title/section-title';
 
@@ -70,10 +69,21 @@ export const Testimonials = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <SectionTitle size="lg" tinaField={tinaField('heading')}>
+            {content.heroLabel ? (
+              <p
+                className="mb-5 font-mono text-xs uppercase tracking-widest text-vish-accent"
+                data-tina-field={tinaField('heroLabel')}
+              >
+                {content.heroLabel}
+              </p>
+            ) : null}
+            <SectionTitle size="lg" className="mb-6 max-w-2xl" tinaField={tinaField('heading')}>
               {content.heading || 'Client Testimonials'}
             </SectionTitle>
-            <p className="font-mono text-xs text-gray-500 uppercase tracking-widest mt-3" data-tina-field={tinaField('subtext')}>
+            <p
+              className="max-w-xl font-sans text-base leading-relaxed text-gray-400 md:text-lg"
+              data-tina-field={tinaField('subtext')}
+            >
               {content.subtext}
             </p>
           </motion.div>
@@ -95,13 +105,6 @@ export const Testimonials = () => {
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-              <Link
-                href="/testimonials"
-                className="inline-flex items-center gap-2 ml-2 font-mono text-sm text-gray-400 hover:text-vish-accent transition-colors duration-300 group"
-              >
-                <span data-tina-field={tinaField('viewAllLabel')}>{content.viewAllLabel}</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-              </Link>
             </div>
           )}
         </div>

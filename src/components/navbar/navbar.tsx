@@ -3,7 +3,7 @@ import { trackEmailClick, trackSocialLinkClick } from "@/src/lib/analytics";
 import { ArrowRight, CalendarCheck, ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTinaSettings } from "../../hooks/useTinaVisualEditing";
 import type { NavigationLink } from "../../lib/content";
 import { getIcon } from "../../lib/icons";
@@ -12,8 +12,10 @@ import {
   PROJECT_INQUIRY_ACTION,
   PROJECT_INQUIRY_ARIA_LABEL,
 } from "../../lib/conversion";
+import { CONTACT_HREF, ContactPanel } from "../contact-panel/contact-panel";
 import { LanguageSelector } from "../language-selector/language-selector";
 import { LogoText } from "../logo-text/logo-text";
+import { groupByCategory, ServicesDropdown } from "../services-dropdown/services-dropdown";
 import { Button } from "../ui/button/button";
 
 export const Navbar = () => {
@@ -21,6 +23,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [isDesktopSubmenuOpen, setIsDesktopSubmenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const isScrolledRef = useRef(false);
@@ -32,6 +35,7 @@ export const Navbar = () => {
     name: item.label,
     href: item.href,
     description: item.description,
+    category: item.category,
     icon: getIcon(item.icon),
   }));
 
@@ -66,6 +70,12 @@ export const Navbar = () => {
   const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
   const currentPath = normalizePath(pathname || "/");
   const effectiveIsScrolled = isScrolled && !isDesktopSubmenuOpen;
+  const closeContact = useCallback(() => setIsContactOpen(false), []);
+  const openContact = () => {
+    setIsMobileServicesOpen(false);
+    setIsMobileMenuOpen(false);
+    setIsContactOpen(true);
+  };
   const openMobileMenu = () => {
     setIsMobileServicesOpen(false);
     setIsMobileMenuOpen(true);
@@ -182,7 +192,7 @@ export const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav
-            className={`absolute left-1/2 hidden select-none -translate-x-1/2 items-center gap-1 rounded-full border border-white/5 bg-white/5 p-1 transition-[opacity,transform] duration-200 ease-out lg:flex ${effectiveIsScrolled
+            className={`absolute left-[calc(50%-4.5rem)] xl:left-1/2 hidden select-none -translate-x-1/2 items-center gap-1 rounded-full border border-white/5 bg-white/5 p-1 transition-[opacity,transform] duration-200 ease-out lg:flex ${effectiveIsScrolled
               ? "pointer-events-none scale-95 opacity-0"
               : "pointer-events-auto scale-100 opacity-100"
               }`}
@@ -193,54 +203,34 @@ export const Navbar = () => {
               {navItems.map((item) => {
                 const isActive = isActiveLink(item.href, item.activePaths);
 
+                const linkClassName = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 font-sans text-[13px] font-medium xl:px-5 xl:text-sm transition-all ${isActive
+                  ? "text-white bg-white/10"
+                  : "text-gray-300 hover:text-white hover:bg-white/10"
+                  }`;
+
                 return (
-                  <li
-                    key={item.name}
-                    className="group relative flex items-center justify-center"
-                    onMouseEnter={
-                      item.children ? () => setIsDesktopSubmenuOpen(true) : undefined
-                    }
-                    onMouseLeave={
-                      item.children ? () => setIsDesktopSubmenuOpen(false) : undefined
-                    }
-                    onFocus={
-                      item.children ? () => setIsDesktopSubmenuOpen(true) : undefined
-                    }
-                    onBlur={
-                      item.children
-                        ? (event) => {
-                          if (
-                            !event.currentTarget.contains(
-                              event.relatedTarget as Node | null,
-                            )
-                          ) {
-                            setIsDesktopSubmenuOpen(false);
-                          }
-                        }
-                        : undefined
-                    }
-                  >
+                  <li key={item.name} className={`${item.children ? "" : "relative "}flex items-center justify-center`}>
                     {item.children ? (
+                      <ServicesDropdown
+                        label={item.name}
+                        items={serviceSubItems}
+                        overviewLabel={servicesMenu.overviewLabel}
+                        overviewHref="/services"
+                        isOpen={isDesktopSubmenuOpen}
+                        onOpenChange={setIsDesktopSubmenuOpen}
+                        isActive={isActive}
+                        triggerClassName={linkClassName}
+                      />
+                    ) : item.href === CONTACT_HREF ? (
                       <button
                         type="button"
                         data-nav-link
-                        aria-current={isActive ? "page" : undefined}
-                        aria-expanded={isDesktopSubmenuOpen}
-                        aria-haspopup="menu"
+                        aria-haspopup="dialog"
+                        onClick={openContact}
                         tabIndex={effectiveIsScrolled ? -1 : undefined}
-                        className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-sans text-sm font-medium transition-all ${isActive
-                          ? "text-white bg-white/10"
-                          : "text-gray-300 hover:text-white hover:bg-white/10"
-                          }`}
-                        onClick={() =>
-                          setIsDesktopSubmenuOpen((isOpen) => !isOpen)
-                        }
+                        className={linkClassName}
                       >
                         {item.name}
-                        <ChevronDown
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                          aria-hidden="true"
-                        />
                       </button>
                     ) : (
                       <a
@@ -248,74 +238,11 @@ export const Navbar = () => {
                         data-nav-link
                         aria-current={isActive ? "page" : undefined}
                         tabIndex={effectiveIsScrolled ? -1 : undefined}
-                        className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-sans text-sm font-medium transition-all ${isActive
-                          ? "text-white bg-white/10"
-                          : "text-gray-300 hover:text-white hover:bg-white/10"
-                          }`}
+                        className={linkClassName}
                       >
                         {item.name}
                       </a>
                     )}
-                    {item.children ? (
-                      <div
-                        className="pointer-events-none absolute left-1/2 top-full z-50 w-[min(1400px,calc(100vw-6rem))] -translate-x-1/2 pt-3 group-hover:pointer-events-auto group-focus-within:pointer-events-auto"
-                        role="menu"
-                      >
-                        <div className="translate-y-2 overflow-hidden rounded-[2rem] border border-white/10 bg-black/95 opacity-0 shadow-2xl shadow-black/50 backdrop-blur-xl transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                          <div className="grid grid-cols-[15rem_minmax(0,1fr)]">
-                            <div className="flex flex-col border-r border-white/10 bg-white/[0.035] p-6">
-                              <span className="font-mono text-[10px] uppercase tracking-widest text-vish-accent">
-                                {servicesMenu.label}
-                              </span>
-                              <p className="mt-5 font-display text-2xl font-medium leading-tight text-white">
-                                {servicesMenu.heading}<span className="text-vish-accent">.</span>
-                              </p>
-                              <p className="mt-4 font-sans text-sm leading-relaxed text-gray-500">
-                                {servicesMenu.description}
-                              </p>
-                              <a
-                                href="/services"
-                                role="menuitem"
-                                tabIndex={effectiveIsScrolled ? -1 : undefined}
-                                className="group/overview mt-auto flex items-center justify-between border-t border-white/10 pt-5 font-sans text-sm font-medium text-white transition-colors hover:text-vish-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                              >
-                                {servicesMenu.overviewLabel}
-                                <ArrowRight className="h-4 w-4 text-vish-accent transition-transform group-hover/overview:translate-x-1" aria-hidden="true" />
-                              </a>
-                            </div>
-
-                            <div className="grid grid-cols-2 p-3">
-                              {item.children.slice(0, 8).map((child) => {
-                                const Icon = child.icon;
-
-                                return (
-                                  <a
-                                    key={child.name}
-                                    href={child.href}
-                                    role="menuitem"
-                                    tabIndex={effectiveIsScrolled ? -1 : undefined}
-                                    className="group/item grid min-h-28 grid-cols-[2.5rem_minmax(0,1fr)_1rem] items-center gap-4 border-b border-white/10 px-5 py-4 transition-colors hover:bg-white/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent/70 focus-visible:ring-inset"
-                                  >
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition-colors group-hover/item:border-vish-accent/50 group-hover/item:text-vish-accent">
-                                      <Icon className="h-4 w-4" aria-hidden="true" />
-                                    </span>
-                                    <span className="min-w-0">
-                                      <span className="block font-sans text-sm font-medium text-white transition-colors group-hover/item:text-vish-accent">
-                                        {child.name}
-                                      </span>
-                                      <span className="mt-1 block font-sans text-xs leading-relaxed text-gray-500">
-                                        {child.description}
-                                      </span>
-                                    </span>
-                                    <ArrowRight className="h-3.5 w-3.5 justify-self-end text-vish-accent opacity-0 transition-all group-hover/item:translate-x-0.5 group-hover/item:opacity-100" aria-hidden="true" />
-                                  </a>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
                   </li>
                 );
               })}
@@ -463,6 +390,23 @@ export const Navbar = () => {
                           />
                         </div>
                       </button>
+                    ) : item.href === CONTACT_HREF ? (
+                      <button
+                        type="button"
+                        data-nav-link
+                        aria-haspopup="dialog"
+                        onClick={openContact}
+                        className="block w-full text-left"
+                      >
+                        <div className="flex items-baseline gap-4 transition-transform duration-300 ease-out group-hover:translate-x-2">
+                          <span className="font-mono text-sm text-white/20 transition-colors group-hover:text-vish-accent">
+                            {item.id}
+                          </span>
+                          <span className="font-display text-4xl font-medium tracking-tight text-white transition-colors group-hover:text-white/80 sm:text-5xl">
+                            {item.name}
+                          </span>
+                        </div>
+                      </button>
                     ) : (
                       <a
                         href={item.href}
@@ -495,29 +439,46 @@ export const Navbar = () => {
                             className="overflow-hidden"
                           >
                             <div className="ml-10 mt-4 grid gap-2 border-l border-white/10 pl-4 sm:ml-12">
-                              {item.children.map((child) => {
-                                const Icon = child.icon;
+                              {groupByCategory(serviceSubItems).map(([category, services]) => (
+                                <div key={category} className="mb-3 grid gap-2">
+                                  {category ? (
+                                    <p className="font-mono text-xs uppercase tracking-widest text-vish-accent">
+                                      {category}
+                                    </p>
+                                  ) : null}
+                                  {services.map((child) => {
+                                    const Icon = child.icon;
 
-                                return (
-                                  <a
-                                    key={child.name}
-                                    href={child.href}
-                                    onClick={closeMobileMenu}
-                                    className="rounded-2xl border border-white/8 bg-white/[0.025] px-4 py-3 transition-colors hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                                  >
-                                    <span className="flex items-center justify-between gap-3">
-                                      <span className="flex items-center gap-3 font-sans text-base font-medium text-white">
-                                        <Icon className="h-4 w-4 shrink-0 text-vish-accent" aria-hidden="true" />
-                                        {child.name}
-                                      </span>
-                                      <ArrowRight className="h-4 w-4 text-vish-accent" />
-                                    </span>
-                                    <span className="mt-1 block font-sans text-sm leading-relaxed text-gray-500">
-                                      {child.description}
-                                    </span>
-                                  </a>
-                                );
-                              })}
+                                    return (
+                                      <a
+                                        key={child.href}
+                                        href={child.href}
+                                        onClick={closeMobileMenu}
+                                        className="rounded-2xl border border-white/8 bg-white/[0.025] px-4 py-3 transition-colors hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                                      >
+                                        <span className="flex items-center justify-between gap-3">
+                                          <span className="flex items-center gap-3 font-sans text-base font-medium text-white">
+                                            <Icon className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                                            {child.name}
+                                          </span>
+                                          <ArrowRight className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
+                                        </span>
+                                        <span className="mt-1 block font-sans text-sm leading-relaxed text-gray-400">
+                                          {child.description}
+                                        </span>
+                                      </a>
+                                    );
+                                  })}
+                                </div>
+                              ))}
+                              <a
+                                href="/services"
+                                onClick={closeMobileMenu}
+                                className="flex items-center justify-between rounded-2xl border border-white/10 px-4 py-4 font-sans text-base font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent/70"
+                              >
+                                {servicesMenu.overviewLabel}
+                                <ArrowRight className="h-4 w-4 text-white/50" aria-hidden="true" />
+                              </a>
                             </div>
                           </motion.div>
                         ) : null}
@@ -582,6 +543,7 @@ export const Navbar = () => {
           </>
         )}
       </AnimatePresence>
+      <ContactPanel isOpen={isContactOpen} onClose={closeContact} />
     </div>
   );
 };

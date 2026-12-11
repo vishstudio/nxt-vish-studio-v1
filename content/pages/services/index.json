@@ -2,192 +2,200 @@
   "_template": "services",
   "seo": {
     "title": "Services | VISH Studio",
-    "description": "Social media marketing, SaaS products, websites, website templates, software, mobile apps, branding, and AI integrations from VISH Studio."
+    "description": "Websites, website templates, SaaS products, custom software, mobile apps, AI automations, branding and social media marketing from VISH Studio. Clear scope, clear steps, based in Mauritius."
   },
-  "heroLabel": "Our Expertise",
+  "heroLabel": "What we do",
   "heroTitleLine1": "Services",
-  "heroTitleLine2": "& Capabilities",
+  "heroTitleLine2": "for your business",
   "categories": [
     {
       "category": "Social Media Marketing",
-      "description": "Strategic social media marketing, campaign planning, content direction, and performance-focused creative that keep your brand visible and relevant.",
+      "description": "We plan and create your social media posts and campaigns so people notice you and keep coming back. Ideal if you want to be active online without doing it all yourself.",
       "image": "/assets/img/social/social-nibble.png",
       "imageAlt": "Nibble social media management work",
       "plan": [
-        "Understand your audience, offer, and growth goals",
-        "Build a clear content and campaign direction",
-        "Create on-brand creative systems for key channels",
-        "Review performance and refine the next cycle"
+        "We learn who your customers are and what you want to achieve",
+        "We plan the topics, style and posting schedule",
+        "We create the posts and visuals for your channels",
+        "We review the results each month and improve the next plan"
       ],
       "items": [
-        "Content strategy",
+        "Content plan",
         "Campaign planning",
-        "Social creative direction",
-        "Content calendars",
-        "Performance reporting",
-        "Community growth support"
-      ]
+        "Post and visual design",
+        "Monthly calendar",
+        "Results reports",
+        "Community growth"
+      ],
+      "ctaLabel": "See our social work"
     },
     {
       "category": "SaaS Products",
-      "description": "Subscription-ready product platforms with authentication, workflows, dashboards, billing logic, and scalable product architecture.",
+      "description": "We build online software that customers sign up for and pay for monthly. Ideal if you have a product idea and need it designed, built and ready to launch.",
       "image": "/assets/img/pricing-hero.avif",
       "imageAlt": "SaaS product interface and planning workspace",
       "plan": [
-        "Frame the product model, users, and core workflows",
-        "Prioritize the first release and platform architecture",
-        "Design the product system, roles, and key states",
-        "Build in clear milestones with launch-ready QA"
+        "We define who the product is for and what it must do first",
+        "We agree the first version and how it will be built",
+        "We design the screens, accounts and customer journey",
+        "We build it in clear stages and test before launch"
       ],
       "items": [
-        "Product architecture",
-        "Authentication",
-        "Subscription logic",
-        "User roles",
-        "Admin portals",
-        "Release planning"
-      ]
+        "Product planning",
+        "Sign-up and login",
+        "Monthly billing and plans",
+        "User accounts and permissions",
+        "Admin dashboard",
+        "Launch plan"
+      ],
+      "ctaLabel": "Explore SaaS products"
     },
     {
       "category": "Websites",
-      "description": "High-converting websites, landing pages, e-commerce experiences, and CMS-backed marketing sites built for speed, clarity, and trust.",
+      "description": "A website that explains what you do, builds trust and turns visitors into enquiries or sales. Ideal if you need a new site, a rebuild, or a page for one campaign.",
       "image": "/assets/img/services-hero.jpg",
       "imageAlt": "ImaginePlus Ltd website work on screen",
       "plan": [
-        "Clarify your offer, audience, and conversion path",
-        "Map the information architecture and key page journeys",
-        "Design the visual system and responsive interface",
-        "Build, test, optimize, and prepare the launch"
+        "We learn about your business, customers and goals",
+        "We plan the pages and what each visitor should do",
+        "We design and build it, ready for phones and search engines",
+        "We test, launch, and stay on hand after go-live"
       ],
       "items": [
         "Business websites",
         "Landing pages",
-        "E-commerce websites",
-        "CMS integration",
-        "SEO-ready structure",
-        "Performance optimization"
-      ]
+        "Online shops",
+        "Easy-to-edit content (CMS)",
+        "Search-friendly setup (SEO)",
+        "Fast loading speed"
+      ],
+      "ctaLabel": "See our work"
     },
     {
       "category": "Website Templates",
-      "description": "Launch-ready website templates for teams that need a faster, polished starting point without losing the VISH Studio visual standard.",
+      "description": "Professionally designed website templates you can launch quickly at a lower cost. Ideal if you need to get online fast and still look polished.",
       "image": "/assets/img/projects-hero.avif",
       "imageAlt": "Moris Metrics website template work on screen",
       "plan": [
-        "Choose the template direction that fits your offer",
-        "Adapt the structure, content, and visual identity",
-        "Configure the essential pages and conversion paths",
-        "Test, optimize, and prepare the launch"
+        "You choose the template that fits your business",
+        "We add your logo, colours, words and photos",
+        "We set up the key pages and contact options",
+        "We test everything and launch it for you"
       ],
       "items": [
-        "Marketing site templates",
+        "Business site templates",
         "Landing page templates",
         "Portfolio templates",
-        "Content adaptation",
-        "Brand customization",
+        "Your branding applied",
+        "Content set-up",
         "Launch support"
-      ]
+      ],
+      "ctaLabel": "View templates"
     },
     {
       "category": "Softwares",
-      "description": "Bespoke business software for operations, portals, approvals, reporting, automation, and internal systems that replace scattered manual work.",
+      "description": "Custom software that replaces spreadsheets, paperwork and manual steps in your business. Ideal if your team repeats the same tasks every day.",
       "image": "/assets/img/home-cta-2.avif",
       "imageAlt": "Custom business software workspace",
       "plan": [
-        "Map the manual work worth replacing first",
-        "Define rules, roles, data, and exceptions together",
-        "Design a clear operational interface and workflows",
-        "Build, integrate, test, and improve with your team"
+        "We list the manual work that costs you the most time",
+        "We agree who does what, and what the rules are",
+        "We design a simple tool your team will actually use",
+        "We build it, connect it to your systems and improve it with you"
       ],
       "items": [
         "Internal tools",
         "Customer portals",
-        "Approval systems",
-        "Workflow automation",
-        "File management",
-        "API integrations"
-      ]
+        "Approval workflows",
+        "Automated tasks",
+        "File storage and sharing",
+        "Connections to other systems"
+      ],
+      "ctaLabel": "See our software"
     },
     {
       "category": "Mobile Apps",
-      "description": "Mobile-first product experiences for customer portals, booking flows, internal teams, and launch-ready iOS or Android app concepts.",
+      "description": "Apps for iPhone and Android that your customers or team use every day. Ideal for bookings, customer accounts, or tools for staff on the move.",
       "image": "/assets/img/home-cta-1.avif",
       "imageAlt": "Mobile product interface concept",
       "plan": [
-        "Define the core job, users, and success moments",
-        "Shape the app map and task-by-task user flows",
-        "Prototype the highest-value screens and interactions",
-        "Prepare a focused handoff or build roadmap"
+        "We define who will use the app and what they need to do",
+        "We map each screen and how people move between them",
+        "We build a clickable preview of the most important screens",
+        "We hand over a clear plan to build and launch"
       ],
       "items": [
-        "App interface design",
-        "User flows",
-        "Account screens",
-        "Booking workflows",
-        "Push notification flows",
-        "Launch-ready prototypes"
-      ]
+        "App design",
+        "Customer journeys",
+        "Account and login screens",
+        "Booking features",
+        "Notifications",
+        "Clickable prototypes"
+      ],
+      "ctaLabel": "Explore mobile apps"
     },
     {
       "category": "Branding",
-      "description": "Strategic brand identity, visual systems, launch assets, and digital guidelines that make your business easier to recognize and trust.",
+      "description": "Your name, logo, colours and style, so your business looks professional and is easy to remember. Ideal for new businesses or a refresh.",
       "image": "/assets/img/branding/branding-alara.png",
       "imageAlt": "Alara brand identity work",
       "plan": [
-        "Find the position, personality, and story to own",
-        "Create the identity routes and visual direction",
-        "Refine the selected system across real touchpoints",
-        "Package guidelines and launch-ready brand assets"
+        "We learn what your business stands for and who it serves",
+        "We create design directions for you to choose from",
+        "We refine the chosen one across real examples",
+        "We hand over your logo files and a simple brand guide"
       ],
       "items": [
-        "Logo systems",
-        "Visual identity",
-        "Brand guidelines",
-        "Launch assets",
-        "Social templates",
+        "Logo design",
+        "Colours and fonts",
+        "Brand guide",
+        "Launch materials",
+        "Social media templates",
         "Campaign visuals"
-      ]
+      ],
+      "ctaLabel": "See our branding work"
     },
     {
       "category": "AI Integrations & Automations",
-      "description": "Practical AI integrations and automations that connect your tools, streamline handoffs, and remove repetitive work from everyday operations.",
+      "description": "We connect AI and your existing tools so routine work happens on its own. Ideal for answering questions, sorting enquiries, processing documents, or reporting.",
       "image": "/assets/img/services-section.jpg",
       "imageAlt": "AI automation workflow and integrated tools",
       "plan": [
-        "Audit repetitive work and the systems involved",
-        "Identify the highest-value AI and automation opportunities",
-        "Design the integrations, approvals, and exception paths",
-        "Implement, test, and refine the workflows with your team"
+        "We review the repetitive tasks and tools you use today",
+        "We pick the automations that will save the most time",
+        "We design how they work, including when a person checks",
+        "We set them up, test them and adjust with your team"
       ],
       "items": [
-        "AI assistants",
-        "Workflow automation",
-        "System integrations",
-        "Lead routing",
-        "Document processing",
-        "Operational reporting"
-      ]
+        "AI assistants and chatbots",
+        "Automated workflows",
+        "Connecting your tools",
+        "Enquiry routing",
+        "Document reading",
+        "Automatic reports"
+      ],
+      "ctaLabel": "Explore AI automations"
     }
   ],
   "showcase": {
-    "label": "Service catalogue",
-    "heading": "Explore the work that moves your business forward",
-    "description": "Select a service to see the focused work and outcomes it brings. The view advances automatically when left untouched.",
+    "label": "All services",
+    "heading": "Find the service that fits what you need",
+    "description": "Pick a service to see what is included and how we work with you. It moves on by itself if you leave it.",
     "listLabel": "Our services",
-    "coversLabel": "What this covers",
-    "focusLabel": "Focus"
+    "coversLabel": "What it is",
+    "focusLabel": "Includes"
   },
   "explorer": {
-    "label": "Service catalogue",
-    "heading": "Choose the work that moves your business forward",
-    "description": "Select a service to see the work we plan, the outcomes we focus on, and a relevant slice of our world.",
+    "label": "All services",
+    "heading": "Find the service that fits what you need",
+    "description": "Everything we offer, in one place. See what each service is, what you get, and the steps we follow from first call to launch.",
     "listLabel": "Our services",
-    "listPrompt": "Select a service to see the plan",
+    "listPrompt": "Everything we offer",
     "allServicesLabel": "All services",
     "selectedLabel": "Selected service",
-    "planLabel": "How we plan it",
-    "scopeLabel": "Typical scope",
-    "ctaLabel": "Schedule a Free Call",
-    "imageLabel": "Project plan"
+    "planLabel": "How it works",
+    "scopeLabel": "What you get",
+    "ctaLabel": "Book a free call",
+    "imageLabel": "How it works"
   }
 }

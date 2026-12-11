@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type 
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
+import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { CarouselProgress } from '../carousel-progress/CarouselProgress';
 import { Button } from '../ui/button/button';
 import { getImageUrl } from '../../utils/imageUrl';
@@ -42,6 +43,9 @@ export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
   // Only visitor-initiated changes are announced; automatic ones would talk over the page.
   const [announcement, setAnnouncement] = useState('');
   const prefersReducedMotion = useReducedMotion();
+  const { data: settings } = useTinaSettings();
+  // The same one-line description each service has in the navigation menu.
+  const descriptions = new Map(settings.navigation.servicesMenu.items.map((item) => [item.href, item.description]));
   // The server cannot know the preference, so apply it only after hydration.
   const shouldReduceMotion = hasMounted && prefersReducedMotion;
   const count = slides.length;
@@ -215,6 +219,7 @@ export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
           const position = offset + drag;
           const isNeighbour = !isActive && Math.abs(position) < 1.5;
           const image = getImageUrl(slide.image);
+          const description = descriptions.get(slide.href);
           // A slide looping to the other side jumps there instead of sweeping across the viewport.
           const isWrapping = offset !== getSlideOffset(index, previousIndex, count) - shift;
 
@@ -239,14 +244,14 @@ export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
                 href={slide.href || '/services'}
                 tabIndex={isActive ? 0 : -1}
                 draggable={false}
-                aria-label={`Explore ${slide.title}${image && slide.imageAlt ? `: ${slide.imageAlt}` : ''}`}
+                aria-label={`Explore ${slide.title}${image && slide.imageAlt ? `: ${slide.imageAlt}` : ''}${description ? `. ${description}` : ''}`}
                 onClick={(event) => {
                   // Side slides come to the centre first; only the centred slide navigates.
                   if (isActive || event.metaKey || event.ctrlKey || event.shiftKey) return;
                   event.preventDefault();
                   goTo(index);
                 }}
-                className="relative block aspect-video select-none overflow-hidden rounded-2xl border border-white/10 bg-vish-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vish-accent md:rounded-3xl"
+                className="group/slide relative block aspect-video select-none overflow-hidden rounded-2xl border border-white/10 bg-vish-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vish-accent md:rounded-3xl"
               >
                 {image ? (
                   <img
@@ -257,13 +262,35 @@ export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
                     decoding="async"
                     className="size-full object-cover"
                   />
-                ) : (
-                  <span className="flex size-full flex-col justify-end p-5 md:p-10">
+                ) : null}
+                {/* Over artwork the caption appears only on hover or focus, as the art carries the service name. */}
+                {!image || description ? (
+                  <span
+                    className={`absolute inset-0 flex flex-col justify-end p-5 md:p-10 ${
+                      image
+                        ? 'bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover/slide:opacity-100 group-focus-visible/slide:opacity-100'
+                        : ''
+                    }`}
+                  >
                     <span className="font-display text-2xl font-medium leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
                       {slide.title}<span className="text-vish-accent">.</span>
                     </span>
+                    {description ? (
+                      <span
+                        className={`grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover/slide:grid-rows-[1fr] group-hover/slide:opacity-100 group-focus-visible/slide:grid-rows-[1fr] group-focus-visible/slide:opacity-100 motion-reduce:transition-none ${
+                          // Touch screens cannot hover, so the centred slide shows it.
+                          isActive ? '[@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100' : ''
+                        }`}
+                      >
+                        <span className="overflow-hidden">
+                          <span className="block pt-2 font-sans text-sm leading-relaxed text-gray-300 md:pt-4 md:text-lg">
+                            {description}
+                          </span>
+                        </span>
+                      </span>
+                    ) : null}
                   </span>
-                )}
+                ) : null}
               </Link>
             </div>
           );

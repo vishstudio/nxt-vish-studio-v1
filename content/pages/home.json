@@ -190,5 +190,47 @@
       "imageAlt": "",
       "href": "/services/saas-products"
     }
+  ],
+  "heroGallery": [
+    {
+      "image": "/assets/img/hero/alara-social.jpg",
+      "alt": "Alara social media campaign artwork",
+      "href": "/projects"
+    },
+    {
+      "image": "/assets/img/hero/services.jpg",
+      "alt": "Team reviewing project documents around a table",
+      "href": "/services"
+    },
+    {
+      "image": "/assets/img/hero/alara-branding.jpg",
+      "alt": "Alara brand identity artwork",
+      "href": "/services/branding"
+    },
+    {
+      "image": "/assets/img/hero/strategy.jpg",
+      "alt": "Planning session for a digital project",
+      "href": "/services/websites"
+    },
+    {
+      "image": "/assets/img/hero/nibble-social.jpg",
+      "alt": "Nibble social media artwork",
+      "href": "/services/social-media-marketing"
+    },
+    {
+      "image": "/assets/img/hero/studio.jpg",
+      "alt": "Laptops on a wooden table in a bright workspace",
+      "href": "/about"
+    },
+    {
+      "image": "/assets/img/hero/nibble-branding.jpg",
+      "alt": "Nibble brand identity artwork",
+      "href": "/projects"
+    },
+    {
+      "image": "/assets/img/hero/team.jpg",
+      "alt": "People working on laptops in a sunlit room",
+      "href": "/about"
+    }
   ]
 }

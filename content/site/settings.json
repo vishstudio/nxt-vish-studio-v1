@@ -144,15 +144,13 @@
       {
         "label": "Home",
         "href": "/",
-        "showOnDesktop": true,
+        "showOnDesktop": false,
         "showOnMobile": false
       },
       {
         "label": "Projects",
         "href": "/projects",
-        "activePaths": [
-          "/project"
-        ],
+        "activePaths": ["/project"],
         "showOnDesktop": true,
         "showOnMobile": true
       },
@@ -164,20 +162,27 @@
         "showOnMobile": true
       },
       {
+        "label": "Business Apps",
+        "href": "/business-apps",
+        "showOnDesktop": true,
+        "showOnMobile": true
+      },
+      {
         "label": "About",
         "href": "/about",
         "showOnDesktop": true,
         "showOnMobile": true
       },
+
       {
-        "label": "Testimonials",
-        "href": "/testimonials",
+        "label": "FAQs",
+        "href": "/faq",
         "showOnDesktop": true,
         "showOnMobile": true
       },
       {
-        "label": "FAQ",
-        "href": "/faq",
+        "label": "Contact us",
+        "href": "#contact",
         "showOnDesktop": true,
         "showOnMobile": true
       },
@@ -196,52 +201,60 @@
       "overviewDescription": "Full service overview",
       "items": [
         {
-          "label": "Social Media Marketing",
-          "href": "/services/social-media-marketing",
-          "description": "Strategy, campaigns, and creative direction",
-          "icon": "megaphone"
-        },
-        {
-          "label": "SaaS Products",
-          "href": "/services/saas-products",
-          "description": "Client-ready applications",
-          "icon": "box"
-        },
-        {
           "label": "Websites",
           "href": "/services/websites",
           "description": "High-converting digital experiences",
-          "icon": "monitor"
+          "icon": "monitor",
+          "category": "Digital"
         },
         {
           "label": "Website Templates",
           "href": "/services/templates",
           "description": "Launch-ready website foundations",
-          "icon": "layout-template"
+          "icon": "layout-template",
+          "category": "Digital"
+        },
+        {
+          "label": "SaaS Products",
+          "href": "/services/saas-products",
+          "description": "Client-ready applications",
+          "icon": "box",
+          "category": "Digital"
         },
         {
           "label": "Softwares",
           "href": "/services/softwares",
           "description": "Custom tools and operational systems",
-          "icon": "box"
+          "icon": "box",
+          "category": "Digital"
         },
         {
           "label": "Mobile Apps",
           "href": "/services/mobile-apps",
           "description": "Customer and team mobile experiences",
-          "icon": "smartphone"
-        },
-        {
-          "label": "Branding",
-          "href": "/services/branding",
-          "description": "Identity systems built to be remembered",
-          "icon": "palette"
+          "icon": "smartphone",
+          "category": "Mobile & AI"
         },
         {
           "label": "AI Integrations & Automations",
           "href": "/services/ai-automations",
           "description": "Connected workflow systems",
-          "icon": "bot"
+          "icon": "bot",
+          "category": "Mobile & AI"
+        },
+        {
+          "label": "Branding",
+          "href": "/services/branding",
+          "description": "Identity systems built to be remembered",
+          "icon": "palette",
+          "category": "Brand & Marketing"
+        },
+        {
+          "label": "Social Media Marketing",
+          "href": "/services/social-media-marketing",
+          "description": "Strategy, campaigns, and creative direction",
+          "icon": "megaphone",
+          "category": "Brand & Marketing"
         }
       ]
     },
@@ -261,10 +274,6 @@
       {
         "label": "About the studio",
         "url": "/about"
-      },
-      {
-        "label": "Client stories",
-        "url": "/testimonials"
       },
       {
         "label": "Schedule a call",

@@ -6,11 +6,11 @@ import {
   Bot,
   Box,
   CalendarCheck,
+  Check,
   LayoutTemplate,
   Megaphone,
   Monitor,
   Palette,
-  Plus,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react';
@@ -23,7 +23,9 @@ import {
   type ServiceShowcaseCopy,
 } from '../../lib/content';
 import { sortByCanonicalServiceOrder } from '../../lib/services';
+import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { getImageUrl } from '../../utils/imageUrl';
+import { groupByCategory } from '../services-dropdown/services-dropdown';
 import { Button } from '../ui/button/button';
 
 interface ServiceCatalogueProps {
@@ -260,15 +262,32 @@ const ServiceShowcase = ({ services, rawCategories, tinaField, id, copy: copyPro
 const ServiceExplorer = ({ services, rawCategories, tinaField, id, copy: copyProp, rawCopy }: ServiceCatalogueProps) => {
   const copy = (copyProp ?? getServicesPage().explorer) as ServiceExplorerCopy;
   const copyField = (name: string) => (rawCopy ? tinaField(rawCopy, name) : undefined);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const { data: settings } = useTinaSettings();
   const orderedServices = sortByCanonicalServiceOrder(services);
-  const selectedService = orderedServices[selectedIndex] ?? orderedServices[0];
-  const selectedRawCategory = rawCategories?.find(
-    (category: any) => category?.category === selectedService?.category,
-  );
 
-  if (!selectedService) return null;
+  // Group the services the same way the navigation does, so both stay in step.
+  const menuItems = settings.navigation.servicesMenu.items;
+  const groups = groupByCategory(
+    menuItems.map((item) => ({
+      name: item.label,
+      href: item.href,
+      description: item.description,
+      category: item.category,
+      icon: Box,
+    })),
+  )
+    .map(([category, items]) => ({
+      category,
+      services: items
+        .map((item) => ({
+          href: item.href,
+          service: orderedServices.find((service) => service.category === item.name),
+        }))
+        .filter((entry): entry is { href: string; service: ServiceCategory } => Boolean(entry.service)),
+    }))
+    .filter((group) => group.services.length > 0);
+
+  if (!orderedServices.length) return null;
 
   return (
     <section id={id} className="relative overflow-hidden bg-black px-6 py-24 md:px-12 md:py-32" aria-labelledby="service-catalogue-title">
@@ -282,7 +301,7 @@ const ServiceExplorer = ({ services, rawCategories, tinaField, id, copy: copyPro
       <div className="absolute inset-0 bg-linear-to-b from-vish-bg/85 via-black/35 to-vish-bg/90" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        <div className="mb-12 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
+        <div className="mb-14 flex flex-col justify-between gap-5 md:mb-20 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-vish-accent" data-tina-field={copyField('label')}>
               {copy.label}
@@ -300,153 +319,118 @@ const ServiceExplorer = ({ services, rawCategories, tinaField, id, copy: copyPro
           </p>
         </div>
 
-        <div className="w-full">
-          <motion.div
-            layout
-            className="overflow-hidden rounded-3xl border border-white/10 bg-black/80 text-white shadow-2xl shadow-black/50 backdrop-blur-xl"
-            data-testid="service-catalogue-panel"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {!isDetailOpen ? (
-                <motion.div
-                  key="mobile-service-list"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <div className="border-b border-white/10 px-6 py-7">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('listLabel')}>
-                      {copy.listLabel}
-                    </p>
-                    <p className="mt-3 font-display text-2xl leading-tight" data-tina-field={copyField('listPrompt')}>
-                      {copy.listPrompt}<span className="text-vish-accent">.</span>
-                    </p>
-                  </div>
-                  <div className="grid px-6 pb-4 pt-2 md:grid-cols-2 md:gap-x-8">
-                    {orderedServices.map((service, index) => {
-                      const rawCategory = rawCategories?.find(
-                        (category: any) => category?.category === service.category,
-                      );
-                      const Icon = serviceIcons[service.category] ?? Box;
+        <div className="space-y-16 md:space-y-24" data-testid="service-catalogue-panel">
+          {groups.map((group) => (
+            <div key={group.category}>
+              {group.category ? (
+                <div className="mb-8 flex items-center gap-4">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-vish-accent">{group.category}</h3>
+                  <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+                </div>
+              ) : null}
+              <div className="grid gap-6 lg:grid-cols-2">
+                {group.services.map(({ href, service }) => {
+                  const rawCategory = rawCategories?.find(
+                    (category: any) => category?.category === service.category,
+                  );
+                  const Icon = serviceIcons[service.category] ?? Box;
 
-                      return (
-                        <button
-                          key={service.category}
-                          type="button"
-                          onClick={() => {
-                            setSelectedIndex(index);
-                            setIsDetailOpen(true);
-                          }}
-                          className="group flex w-full items-center gap-3 border-b border-white/10 py-4 text-left last:border-b-0 md:py-5"
-                        >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white md:size-9">
-                            <Icon className="size-4 md:size-[1.125rem]" aria-hidden="true" />
-                          </span>
-                          <span
-                            className="flex-1 font-display text-xl leading-none transition-all group-hover:translate-x-1 group-hover:text-vish-accent"
+                  return (
+                    <motion.article
+                      key={service.category}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-60px' }}
+                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-black/80 text-white shadow-2xl shadow-black/40 backdrop-blur-xl"
+                    >
+                      <div className="relative aspect-[16/8] overflow-hidden">
+                        <img
+                          src={getImageUrl(service.image)}
+                          alt={service.imageAlt}
+                          loading="lazy"
+                          className="absolute inset-0 size-full object-cover"
+                          data-tina-field={rawCategory ? tinaField(rawCategory, 'image') : undefined}
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" aria-hidden="true" />
+                        <span className="absolute bottom-5 left-6 flex size-11 items-center justify-center rounded-xl border border-white/15 bg-black/60 text-white backdrop-blur-md">
+                          <Icon className="size-5" aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col px-6 py-7 sm:px-8 sm:py-8">
+                        <h4 className="font-display text-3xl font-medium leading-none tracking-tight sm:text-4xl">
+                          <a
+                            href={href}
+                            className="group inline-flex items-center gap-3 transition-colors hover:text-vish-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent"
                             data-tina-field={rawCategory ? tinaField(rawCategory, 'category') : undefined}
                           >
-                            {service.category}
-                          </span>
-                          <Plus className="size-4 shrink-0 text-white/60 transition-transform group-hover:rotate-90" aria-hidden="true" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              ) : (
-              <motion.article
-                key={selectedService.category}
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
-                  <button
-                    type="button"
-                    onClick={() => setIsDetailOpen(false)}
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent"
-                  >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    {copy.allServicesLabel}
-                  </button>
-                </div>
-                <div className="md:grid md:grid-cols-[minmax(0,0.92fr)_minmax(20rem,1.08fr)]">
-                  <div className="px-6 py-7 sm:px-8 sm:py-9 md:py-10">
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('selectedLabel')}>
-                    {copy.selectedLabel}
-                  </p>
-                  {(() => {
-                    const Icon = serviceIcons[selectedService.category] ?? Box;
-
-                    return (
-                      <div className="mt-3 flex items-start gap-3 sm:gap-4">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white sm:size-12">
-                          <Icon className="size-5 sm:size-6" aria-hidden="true" />
-                        </span>
-                        <h3
-                          className="font-display text-4xl font-medium leading-[0.95] tracking-tight"
-                          data-tina-field={selectedRawCategory ? tinaField(selectedRawCategory, 'category') : undefined}
+                            <span>{service.category}<span className="text-vish-accent">.</span></span>
+                            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                          </a>
+                        </h4>
+                        <p
+                          className="mt-4 font-sans text-base leading-relaxed text-gray-400"
+                          data-tina-field={rawCategory ? tinaField(rawCategory, 'description') : undefined}
                         >
-                          {selectedService.category}<span className="text-vish-accent">.</span>
-                        </h3>
+                          {service.description}
+                        </p>
+
+                        <div className="mt-7 border-t border-white/10 pt-6">
+                          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('scopeLabel')}>
+                            {copy.scopeLabel}
+                          </p>
+                          <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                            {service.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2.5 font-sans text-sm leading-snug text-gray-200">
+                                <Check className="mt-0.5 size-4 shrink-0 text-vish-accent" aria-hidden="true" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-6 border-t border-white/10 pt-6">
+                          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('planLabel')}>
+                            {copy.planLabel}
+                          </p>
+                          <ol className="mt-4 space-y-3">
+                            {service.plan.map((step, index) => (
+                              <li key={step} className="grid grid-cols-[1.75rem_1fr] gap-3">
+                                <span className="font-mono text-xs leading-relaxed text-vish-accent">{String(index + 1).padStart(2, '0')}</span>
+                                <span className="font-sans text-sm leading-relaxed text-gray-300">{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+
+                        <div className="mt-auto pt-8">
+                          <Button
+                            href={href}
+                            variant="navigation"
+                            size="md"
+                            icon={<ArrowRight className="size-4" />}
+                            iconPosition="right"
+                            className="w-full sm:w-fit"
+                            tinaField={rawCategory ? tinaField(rawCategory, 'ctaLabel') : undefined}
+                          >
+                            {service.ctaLabel || service.category}
+                          </Button>
+                        </div>
                       </div>
-                    );
-                  })()}
-                  <p
-                    className="mt-5 font-sans text-sm leading-relaxed text-gray-400"
-                    data-tina-field={selectedRawCategory ? tinaField(selectedRawCategory, 'description') : undefined}
-                  >
-                    {selectedService.description}
-                  </p>
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('planLabel')}>
-                      {copy.planLabel}
-                    </p>
-                    <ol className="mt-4 space-y-3">
-                      {selectedService.plan.map((step, index) => (
-                        <li key={step} className="grid grid-cols-[1.5rem_1fr] gap-3">
-                          <span className="font-mono text-xs text-vish-accent">{String(index + 1).padStart(2, '0')}</span>
-                          <span className="font-sans text-sm leading-relaxed text-gray-200">{step}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/45" data-tina-field={copyField('scopeLabel')}>
-                      {copy.scopeLabel}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {selectedService.items.slice(0, 4).map((item) => (
-                        <span key={item} className="rounded-full border border-white/10 px-3 py-1.5 font-sans text-xs text-gray-300">{item}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <Button href="/book-call" variant="primary" size="md" className="mt-8 w-full" icon={<CalendarCheck className="size-4" />} dataConversionAction="book_free_call" tinaField={copyField('ctaLabel')}>
-                    {copy.ctaLabel}
-                  </Button>
-                  </div>
-                  <div className="relative hidden min-h-full overflow-hidden border-l border-white/10 md:block">
-                    <img
-                      src={getImageUrl(selectedService.image)}
-                      alt={selectedService.imageAlt}
-                      className="absolute inset-0 size-full object-cover"
-                      data-tina-field={selectedRawCategory ? tinaField(selectedRawCategory, 'image') : undefined}
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-black/55 to-transparent" aria-hidden="true" />
-                    <p className="absolute bottom-6 left-7 font-mono text-xs uppercase tracking-[0.18em] text-white" data-tina-field={copyField('imageLabel')}>
-                      {copy.imageLabel}
-                    </p>
-                  </div>
-                </div>
-              </motion.article>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
 
+        <div className="mt-16 flex justify-center md:mt-24">
+          <Button href="/book-call" variant="primary" size="lg" icon={<CalendarCheck className="size-4" />} dataConversionAction="book_free_call" tinaField={copyField('ctaLabel')}>
+            {copy.ctaLabel}
+          </Button>
+        </div>
       </div>
     </section>
   );

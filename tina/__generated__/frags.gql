@@ -10,6 +10,12 @@ fragment PageParts on Page {
     heroTypingPrefix
     heroTypingPhrases
     heroDescription
+    heroGallery {
+      __typename
+      image
+      alt
+      href
+    }
     heroSignals {
       __typename
       label
@@ -102,6 +108,7 @@ fragment PageParts on Page {
       imageAlt
       plan
       items
+      ctaLabel
     }
     showcase {
       __typename
@@ -174,6 +181,33 @@ fragment PageParts on Page {
     deliveryLabel
     deliveryHeading
     phases
+  }
+  ... on PageBusinessApps {
+    seo {
+      __typename
+      title
+      description
+    }
+    heroLabel
+    heroTitleLine1
+    heroTitleLine2
+    heroDescription
+    heroCtaLabel
+    appsHeading
+    apps {
+      __typename
+      name
+      audience
+      description
+      image
+      features
+      url
+    }
+    appCtaLabel
+    appLinkLabel
+    emptyHeading
+    emptyMessage
+    emptyCtaLabel
   }
   ... on PagePricing {
     seo {
@@ -528,6 +562,7 @@ fragment SiteSettingsParts on SiteSettings {
         label
         href
         description
+        category
         icon
       }
     }

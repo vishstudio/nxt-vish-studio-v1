@@ -88,9 +88,9 @@ export const siteSettingsCollection: Collection = {
           name: "servicesMenu",
           label: "Services Menu",
           fields: [
-            text("label", "Label"),
-            text("heading", "Heading"),
-            textarea("description", "Description"),
+            text("label", "Label", "Not shown in the current menu."),
+            text("heading", "Heading", "Not shown in the current menu."),
+            textarea("description", "Description", "Not shown in the current menu."),
             text("overviewLabel", "Overview Link Label"),
             text("overviewDescription", "Overview Link Description"),
             {
@@ -103,6 +103,7 @@ export const siteSettingsCollection: Collection = {
                 { type: "string", name: "label", label: "Label", required: true },
                 { type: "string", name: "href", label: "URL", required: true },
                 text("description", "Description"),
+                text("category", "Category", "Menu group title, e.g. Digital. Groups appear in the order of their first service."),
                 iconField(),
               ],
             },

@@ -5,6 +5,9 @@ scalar Reference
 """"""
 scalar JSON
 
+"""A rich-text document, renderable by TinaMarkdown"""
+scalar RichText
+
 type SystemInfo {
   filename: String!
   title: String
@@ -91,11 +94,17 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound | SiteSettings | Project | Folder
+union DocumentNode = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound | SiteSettings | Project | Folder
 
 type PageHomeSeo {
   title: String
   description: String
+}
+
+type PageHomeHeroGallery {
+  image: String
+  alt: String
+  href: String
 }
 
 type PageHomeHeroSignals {
@@ -136,6 +145,7 @@ type PageHome implements Node & Document {
   heroTypingPrefix: String
   heroTypingPhrases: [String]
   heroDescription: String
+  heroGallery: [PageHomeHeroGallery]
   heroSignals: [PageHomeHeroSignals]
   heroPrimaryCtaLabel: String
   heroSecondaryCtaLabel: String
@@ -206,6 +216,7 @@ type PageServicesCategories {
   imageAlt: String
   plan: [String]
   items: [String]
+  ctaLabel: String
 }
 
 type PageServicesShowcase {
@@ -299,6 +310,39 @@ type PageSaasProducts implements Node & Document {
   deliveryLabel: String
   deliveryHeading: String
   phases: [String]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+type PageBusinessAppsSeo {
+  title: String
+  description: String
+}
+
+type PageBusinessAppsApps {
+  name: String!
+  audience: String
+  description: String
+  image: String
+  features: [String]
+  url: String
+}
+
+type PageBusinessApps implements Node & Document {
+  seo: PageBusinessAppsSeo
+  heroLabel: String
+  heroTitleLine1: String
+  heroTitleLine2: String
+  heroDescription: String
+  heroCtaLabel: String
+  appsHeading: String
+  apps: [PageBusinessAppsApps]
+  appCtaLabel: String
+  appLinkLabel: String
+  emptyHeading: String
+  emptyMessage: String
+  emptyCtaLabel: String
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -666,7 +710,7 @@ type PageNotFound implements Node & Document {
   _values: JSON!
 }
 
-union Page = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound
+union Page = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound
 
 input StringFilter {
   startsWith: String
@@ -678,6 +722,19 @@ input StringFilter {
 input PageHomeSeoFilter {
   title: StringFilter
   description: StringFilter
+}
+
+input ImageFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
+input PageHomeHeroGalleryFilter {
+  image: ImageFilter
+  alt: StringFilter
+  href: StringFilter
 }
 
 input PageHomeHeroSignalsFilter {
@@ -708,13 +765,6 @@ input PageHomeHeroStatsFilter {
   format: StringFilter
 }
 
-input ImageFilter {
-  startsWith: String
-  eq: String
-  exists: Boolean
-  in: [String]
-}
-
 input PageHomeServiceSlidesFilter {
   title: StringFilter
   image: ImageFilter
@@ -735,6 +785,7 @@ input PageHomeFilter {
   heroTypingPrefix: StringFilter
   heroTypingPhrases: StringFilter
   heroDescription: StringFilter
+  heroGallery: PageHomeHeroGalleryFilter
   heroSignals: PageHomeHeroSignalsFilter
   heroPrimaryCtaLabel: StringFilter
   heroSecondaryCtaLabel: StringFilter
@@ -799,6 +850,7 @@ input PageServicesCategoriesFilter {
   imageAlt: StringFilter
   plan: StringFilter
   items: StringFilter
+  ctaLabel: StringFilter
 }
 
 input PageServicesShowcaseFilter {
@@ -886,6 +938,36 @@ input PageSaasProductsFilter {
   deliveryLabel: StringFilter
   deliveryHeading: StringFilter
   phases: StringFilter
+}
+
+input PageBusinessAppsSeoFilter {
+  title: StringFilter
+  description: StringFilter
+}
+
+input PageBusinessAppsAppsFilter {
+  name: StringFilter
+  audience: StringFilter
+  description: StringFilter
+  image: ImageFilter
+  features: StringFilter
+  url: StringFilter
+}
+
+input PageBusinessAppsFilter {
+  seo: PageBusinessAppsSeoFilter
+  heroLabel: StringFilter
+  heroTitleLine1: StringFilter
+  heroTitleLine2: StringFilter
+  heroDescription: StringFilter
+  heroCtaLabel: StringFilter
+  appsHeading: StringFilter
+  apps: PageBusinessAppsAppsFilter
+  appCtaLabel: StringFilter
+  appLinkLabel: StringFilter
+  emptyHeading: StringFilter
+  emptyMessage: StringFilter
+  emptyCtaLabel: StringFilter
 }
 
 input PagePricingSeoFilter {
@@ -1234,6 +1316,7 @@ input PageFilter {
   services: PageServicesFilter
   servicePage: PageServicePageFilter
   saasProducts: PageSaasProductsFilter
+  businessApps: PageBusinessAppsFilter
   pricing: PagePricingFilter
   testimonials: PageTestimonialsFilter
   faq: PageFaqFilter
@@ -1275,6 +1358,7 @@ type SiteSettingsNavigationServicesMenuItems {
   label: String!
   href: String!
   description: String
+  category: String
   icon: String
 }
 
@@ -1437,6 +1521,7 @@ input SiteSettingsNavigationServicesMenuItemsFilter {
   label: StringFilter
   href: StringFilter
   description: StringFilter
+  category: StringFilter
   icon: StringFilter
 }
 
@@ -1682,6 +1767,12 @@ input PageHomeSeoMutation {
   description: String
 }
 
+input PageHomeHeroGalleryMutation {
+  image: String
+  alt: String
+  href: String
+}
+
 input PageHomeHeroSignalsMutation {
   label: String
   icon: String
@@ -1720,6 +1811,7 @@ input PageHomeMutation {
   heroTypingPrefix: String
   heroTypingPhrases: [String]
   heroDescription: String
+  heroGallery: [PageHomeHeroGalleryMutation]
   heroSignals: [PageHomeHeroSignalsMutation]
   heroPrimaryCtaLabel: String
   heroSecondaryCtaLabel: String
@@ -1784,6 +1876,7 @@ input PageServicesCategoriesMutation {
   imageAlt: String
   plan: [String]
   items: [String]
+  ctaLabel: String
 }
 
 input PageServicesShowcaseMutation {
@@ -1871,6 +1964,36 @@ input PageSaasProductsMutation {
   deliveryLabel: String
   deliveryHeading: String
   phases: [String]
+}
+
+input PageBusinessAppsSeoMutation {
+  title: String
+  description: String
+}
+
+input PageBusinessAppsAppsMutation {
+  name: String
+  audience: String
+  description: String
+  image: String
+  features: [String]
+  url: String
+}
+
+input PageBusinessAppsMutation {
+  seo: PageBusinessAppsSeoMutation
+  heroLabel: String
+  heroTitleLine1: String
+  heroTitleLine2: String
+  heroDescription: String
+  heroCtaLabel: String
+  appsHeading: String
+  apps: [PageBusinessAppsAppsMutation]
+  appCtaLabel: String
+  appLinkLabel: String
+  emptyHeading: String
+  emptyMessage: String
+  emptyCtaLabel: String
 }
 
 input PagePricingSeoMutation {
@@ -2214,6 +2337,7 @@ input PageMutation {
   services: PageServicesMutation
   servicePage: PageServicePageMutation
   saasProducts: PageSaasProductsMutation
+  businessApps: PageBusinessAppsMutation
   pricing: PagePricingMutation
   testimonials: PageTestimonialsMutation
   faq: PageFaqMutation
@@ -2244,6 +2368,7 @@ input SiteSettingsNavigationServicesMenuItemsMutation {
   label: String
   href: String
   description: String
+  category: String
   icon: String
 }
 
