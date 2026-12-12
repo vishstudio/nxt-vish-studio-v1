@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Prompt } from "next/font/google";
 import "./globals.css";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
 import { AppShell } from "./AppShell";
 import { GoogleAnalytics } from "../components/google-analytics";
 import { MicrosoftClarity } from "../components/microsoft-clarity/microsoft-clarity";
@@ -13,31 +14,40 @@ const prompt = Prompt({
 });
 
 export const metadata: Metadata = {
-  title: "VISH Studio | Creative Web Agency Mauritius",
+  metadataBase: new URL(SITE_URL),
+  title: "Creative Agency in Mauritius | VISH Studio",
   description:
-    "Creative technology studio in Mauritius providing social media marketing, SaaS products, websites, software, mobile apps, branding, and AI integrations globally.",
+    "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call.",
   keywords: [
-    "Creative web agency Mauritius",
-    "Custom React and Next.js developer",
-    "Digital product strategy",
-    "Premium UI/UX web systems",
+    "creative agency Mauritius",
+    "digital agency Mauritius",
+    "digital services Mauritius",
+    "web design Mauritius",
+    "website development Mauritius",
+    "branding agency Mauritius",
+    "social media marketing Mauritius",
+    "mobile app development Mauritius",
+    "AI automation Mauritius",
   ],
+  alternates: { canonical: "./" },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/assets/favicon.png", type: "image/png" },
-      // { url: "/assets/icon.svg", type: "image/svg+xml" },
     ],
     apple: "/assets/icon.svg",
     shortcut: "/assets/favicon.png",
   },
   openGraph: {
-    title: "VISH Studio | Creative Web Agency Mauritius",
+    title: "Creative Agency in Mauritius | VISH Studio",
     description:
-      "Creative technology studio in Mauritius providing social media marketing, SaaS products, websites, software, mobile apps, branding, and AI integrations globally.",
-    url: "https://vish.studio",
-    siteName: "VISH Studio",
+      "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call.",
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_MU",
+    images: [DEFAULT_OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
 };
 
 const RootLayout = ({

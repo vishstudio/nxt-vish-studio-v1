@@ -150,7 +150,9 @@
       {
         "label": "Projects",
         "href": "/projects",
-        "activePaths": ["/project"],
+        "activePaths": [
+          "/project"
+        ],
         "showOnDesktop": true,
         "showOnMobile": true
       },
@@ -173,7 +175,6 @@
         "showOnDesktop": true,
         "showOnMobile": true
       },
-
       {
         "label": "FAQs",
         "href": "/faq",
@@ -276,6 +277,18 @@
         "url": "/about"
       },
       {
+        "label": "Business apps",
+        "url": "/business-apps"
+      },
+      {
+        "label": "Pricing",
+        "url": "/pricing"
+      },
+      {
+        "label": "FAQs",
+        "url": "/faq"
+      },
+      {
         "label": "Schedule a call",
         "url": "/book-call"
       }
@@ -291,12 +304,32 @@
         "url": "/services/websites"
       },
       {
+        "label": "Website templates",
+        "url": "/services/templates"
+      },
+      {
         "label": "SaaS products",
         "url": "/services/saas-products"
       },
       {
+        "label": "Software",
+        "url": "/services/softwares"
+      },
+      {
+        "label": "Mobile apps",
+        "url": "/services/mobile-apps"
+      },
+      {
         "label": "AI automations",
         "url": "/services/ai-automations"
+      },
+      {
+        "label": "Branding",
+        "url": "/services/branding"
+      },
+      {
+        "label": "Social media marketing",
+        "url": "/services/social-media-marketing"
       }
     ],
     "followLabel": "Follow"
