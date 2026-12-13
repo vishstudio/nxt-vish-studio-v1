@@ -689,5 +689,18 @@
     "addOnsLabel": "Additional Costs",
     "addOnsHeading": "Common add-ons",
     "addOnsDescription": "These are typical add-on prices for {service} projects. Final pricing depends on complexity, content readiness, integrations, and timeline."
+  },
+  "defaultCarePlan": {
+    "title": "Care Plan",
+    "price": "Scoped monthly",
+    "priceGbp": "Scoped monthly",
+    "cadence": "Monthly",
+    "summary": "Ongoing support, technical checks, small updates, and launch-readiness maintenance."
+  },
+  "defaultAddOn": {
+    "label": "Additional scoped feature",
+    "price": "Quoted after review",
+    "priceGbp": "Quoted after review",
+    "note": "Priced according to complexity, dependencies, and delivery timeline."
   }
 }

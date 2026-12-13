@@ -3,7 +3,7 @@
 import { Cookie } from 'lucide-react';
 import { Button } from '../ui/button/button';
 import { COOKIE_SETTINGS_OPEN_EVENT } from '@/src/lib/cookie-consent';
-import { getSiteSettings } from '@/src/lib/content';
+import { useTinaSettings } from '@/src/hooks/useTinaVisualEditing';
 
 export function openCookieSettings() {
   if (typeof window === 'undefined') return;
@@ -20,9 +20,12 @@ interface CookieSettingsTriggerProps {
 export const CookieSettingsTrigger = ({
   compact = false,
   className,
-  label = getSiteSettings().cookies.triggerLabel,
+  label,
   tinaField,
 }: CookieSettingsTriggerProps) => {
+  const { data: settings } = useTinaSettings();
+  const text = label ?? settings.cookies.triggerLabel;
+
   return (
     <Button
       variant="secondary"
@@ -34,7 +37,7 @@ export const CookieSettingsTrigger = ({
       icon={!compact ? <Cookie className="h-4 w-4" /> : undefined}
       iconPosition="left"
     >
-      {compact ? <Cookie className="h-4 w-4" /> : label}
+      {compact ? <Cookie className="h-4 w-4" /> : text}
     </Button>
   );
 }

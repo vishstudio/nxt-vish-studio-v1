@@ -96,6 +96,21 @@ export function makeTinaField(rawPage: any) {
   };
 }
 
+const pendingQueries = new Map<string, Promise<unknown>>();
+
+/**
+ * Components that show the same document (navbar, footer, carousel...) share one
+ * in-flight Tina request. Only used in edit mode; production never fetches.
+ */
+export function sharedQuery<T>(key: string, run: () => Promise<T>): Promise<T> {
+  const pending = pendingQueries.get(key);
+  if (pending) return pending as Promise<T>;
+
+  const request = run().finally(() => pendingQueries.delete(key));
+  pendingQueries.set(key, request);
+  return request;
+}
+
 const TINA_META_KEYS = new Set(["__typename", "_sys", "_values", "_internalSys", "_internalValues", "id"]);
 
 /**

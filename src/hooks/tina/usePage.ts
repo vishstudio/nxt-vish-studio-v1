@@ -1,5 +1,5 @@
 import client from "../../../tina/__generated__/client";
-import { SHOULD_FETCH_TINA, makeTinaField, normalizeLike, useTinaData } from "./core";
+import { SHOULD_FETCH_TINA, makeTinaField, normalizeLike, sharedQuery, useTinaData } from "./core";
 
 /**
  * Visual-editing hook for any document in the Pages collection.
@@ -15,7 +15,7 @@ export function useTinaPage<T>(
 ) {
   const result = useTinaData(
     staticContent,
-    () => client.queries.page({ relativePath }) as any,
+    () => sharedQuery<any>(`page:${relativePath}`, () => client.queries.page({ relativePath }) as any),
     (queryData: any) => normalizeLike(queryData.page, staticContent),
     fetchRemote,
   );

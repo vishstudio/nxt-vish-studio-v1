@@ -4,14 +4,15 @@ import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type 
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
+import { useTinaHome, useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { CarouselProgress } from '../carousel-progress/CarouselProgress';
 import { Button } from '../ui/button/button';
 import { getImageUrl } from '../../utils/imageUrl';
 import type { ServiceSlide } from '../../lib/content';
 
 interface ServiceCarouselProps {
-  slides: ServiceSlide[];
+  /** Defaults to the home page slides (editable in Tina). */
+  slides?: ServiceSlide[];
 }
 
 const swipeThresholdPx = 40;
@@ -26,7 +27,9 @@ const getSlideOffset = (index: number, activeIndex: number, count: number) => {
   return distance > count / 2 ? distance - count : distance;
 };
 
-export const ServiceCarousel = ({ slides }: ServiceCarouselProps) => {
+export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) => {
+  const { data: home } = useTinaHome();
+  const slides = slidesProp ?? home.serviceSlides;
   const [selection, setSelection] = useState({ current: 0, previous: 0 });
   const slideRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const pointerStartX = useRef<number | null>(null);

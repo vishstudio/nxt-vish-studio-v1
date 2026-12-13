@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Check, X } from 'lucide-react';
+import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { FormField } from '../form-field/form-field';
 
@@ -13,13 +14,13 @@ interface ContactPanelProps {
   onClose: () => void;
 }
 
-const getErrorMessage = (error: unknown) => {
+const getErrorMessage = (error: unknown, fallback: string) => {
   const message = error instanceof Error ? error.message : '';
   if (message.includes('permission-denied') || message.includes('Missing or insufficient permissions')) {
     return 'Message storage permissions are not live yet. Please deploy the latest Firestore rules, then try again.';
   }
 
-  return message || 'We could not send your message. Please try again.';
+  return message || fallback;
 };
 
 /**
@@ -27,6 +28,8 @@ const getErrorMessage = (error: unknown) => {
  * sidebar below it. Messages are stored in the Firestore `messages` collection.
  */
 export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
+  const { data: settings } = useTinaSettings();
+  const copy = settings.contactForm;
   const titleId = useId();
   const nameId = useId();
   const surnameId = useId();
@@ -92,7 +95,7 @@ export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
       setStatus('success');
     } catch (error) {
       setStatus('error');
-      setErrorMessage(getErrorMessage(error));
+      setErrorMessage(getErrorMessage(error, copy.errorMessage));
     }
   };
 
@@ -147,31 +150,31 @@ export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
                   <Check className="size-5" aria-hidden="true" />
                 </span>
                 <h2 id={titleId} className="mt-5 font-display text-3xl text-white">
-                  Message sent<span className="text-vish-accent">.</span>
+                  {copy.successHeading}<span className="text-vish-accent">.</span>
                 </h2>
                 <p className="mt-3 font-sans text-sm leading-relaxed text-gray-400 md:text-base">
-                  Thank you for reaching out. We will get back to you shortly.
+                  {copy.successMessage}
                 </p>
                 <Button type="button" variant="secondary" size="md" onClick={handleClose} className="mt-6">
-                  Close
+                  {copy.closeLabel}
                 </Button>
               </div>
             ) : (
               <>
-                <p className="pr-12 font-mono text-xs uppercase tracking-[0.18em] text-vish-accent">Contact us</p>
+                <p className="pr-12 font-mono text-xs uppercase tracking-[0.18em] text-vish-accent">{copy.eyebrow}</p>
                 <h2 id={titleId} className="mt-4 pr-12 font-display text-4xl leading-[0.98] text-white">
-                  Let&apos;s talk<span className="text-vish-accent">.</span>
+                  {copy.heading}<span className="text-vish-accent">.</span>
                 </h2>
                 <p className="mt-4 font-sans text-sm leading-relaxed text-gray-400 md:text-base">
-                  Tell us a little about what you need and we will reply by email.
+                  {copy.intro}
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <FormField id={nameId} label="Name" value={name} onChange={setName} autoComplete="given-name" required />
-                    <FormField id={surnameId} label="Surname" value={surname} onChange={setSurname} autoComplete="family-name" required />
+                    <FormField id={nameId} label={copy.nameLabel} value={name} onChange={setName} autoComplete="given-name" required />
+                    <FormField id={surnameId} label={copy.surnameLabel} value={surname} onChange={setSurname} autoComplete="family-name" required />
                   </div>
-                  <FormField id={messageId} label="Message" value={message} onChange={setMessage} multiline required />
+                  <FormField id={messageId} label={copy.messageLabel} value={message} onChange={setMessage} multiline required />
                   {status === 'error' && (
                     <p className="font-sans text-sm leading-relaxed text-red-300" role="alert">
                       {errorMessage}
@@ -185,7 +188,7 @@ export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
                     className="w-full"
                     icon={<ArrowRight className="size-4" />}
                   >
-                    {status === 'submitting' ? 'Sending...' : 'Send message'}
+                    {status === 'submitting' ? copy.sendingLabel : copy.submitLabel}
                   </Button>
                 </form>
               </>

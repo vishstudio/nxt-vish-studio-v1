@@ -27,5 +27,7 @@
     "galleryLabel": "Gallery",
     "notFoundHeading": "Project Not Found",
     "notFoundCtaLabel": "Back to Home"
-  }
+  },
+  "caseStudyLabel": "View Case Study",
+  "siteLinkLabel": "View Site"
 }

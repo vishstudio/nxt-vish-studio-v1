@@ -1,5 +1,5 @@
 import type { Collection } from "tinacms";
-import { iconField, linkListField, text, textarea } from "../fields";
+import { iconField, linkListField, stringList, text, textarea } from "../fields";
 
 /**
  * Global values shared across every page: contact details, navigation,
@@ -234,5 +234,64 @@ export const siteSettingsCollection: Collection = {
         },
       ],
     },
+
+    // ─── Shared copy used in more than one place ───
+    {
+      type: "object",
+      name: "business",
+      label: "Business details & SEO",
+      fields: [
+        textarea("description", "Business Description"),
+        text("locality", "Town / City"),
+        text("countryCode", "Country Code"),
+        stringList("keywords", "Search Keywords"),
+      ],
+    },
+    {
+      type: "object",
+      name: "contactForm",
+      label: "Contact Us Form",
+      fields: [
+        text("eyebrow", "Small Label"),
+        text("heading", "Heading"),
+        textarea("intro", "Intro"),
+        text("nameLabel", "Name Field Label"),
+        text("surnameLabel", "Surname Field Label"),
+        text("messageLabel", "Message Field Label"),
+        text("submitLabel", "Send Button"),
+        text("sendingLabel", "Sending Text"),
+        text("successHeading", "Success Heading"),
+        textarea("successMessage", "Success Message"),
+        text("closeLabel", "Close Button"),
+        textarea("errorMessage", "Error Message"),
+      ],
+    },
+    {
+      type: "object",
+      name: "pricingChoice",
+      label: "Pricing Plan Popup",
+      fields: [
+        text("eyebrow", "Small Label"),
+        text("heading", "Heading"),
+        textarea("body", "Body", "Use {plan} where the plan name should appear."),
+        text("scheduleLabel", "Call Button"),
+        text("startLabel", "Project Button"),
+        text("backLabel", "Back Button"),
+      ],
+    },
+    {
+      type: "object",
+      name: "errorPage",
+      label: "Error Screen",
+      fields: [
+        text("heading", "Heading"),
+        textarea("message", "Message"),
+        text("retryLabel", "Retry Button"),
+        text("reloadLabel", "Reload Button"),
+      ],
+    },
+    text("newsletterEmailLabel", "Newsletter Email Field Label"),
+    text("newsletterEmailPlaceholder", "Newsletter Email Placeholder"),
+    text("newsletterSubmittingLabel", "Newsletter Sending Text"),
   ],
 };

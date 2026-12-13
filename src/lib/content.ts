@@ -144,6 +144,43 @@ export interface SiteSettings {
   team: TeamSettings;
   partners: PartnersData;
   cookies: CookieSettingsContent;
+  business: {
+    description: string;
+    locality: string;
+    countryCode: string;
+    keywords: string[];
+  };
+  contactForm: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    nameLabel: string;
+    surnameLabel: string;
+    messageLabel: string;
+    submitLabel: string;
+    sendingLabel: string;
+    successHeading: string;
+    successMessage: string;
+    closeLabel: string;
+    errorMessage: string;
+  };
+  pricingChoice: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    scheduleLabel: string;
+    startLabel: string;
+    backLabel: string;
+  };
+  errorPage: {
+    heading: string;
+    message: string;
+    retryLabel: string;
+    reloadLabel: string;
+  };
+  newsletterEmailLabel: string;
+  newsletterEmailPlaceholder: string;
+  newsletterSubmittingLabel: string;
 }
 
 export interface CookieSettingsContent {
@@ -439,6 +476,8 @@ export function getFaqPage(): FaqPageContent {
 // ─── Projects, Booking, Brief, Walkthrough, 404 ──────────────────────────────
 
 export interface ProjectsPageContent {
+  caseStudyLabel: string;
+  siteLinkLabel: string;
   seo: PageSeo;
   heroLabel: string;
   heroTitleLine1: string;

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect } from 'react';
 import { trackButtonClick, trackPricingPlanChoice } from '@/src/lib/analytics';
 import { PROJECT_INQUIRY_ACTION, PROJECT_INQUIRY_HREF } from '@/src/lib/conversion';
+import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 
 interface PricingPlanChoiceModalProps {
@@ -33,6 +34,9 @@ export const PricingPlanChoiceModal = ({
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
+
+  const { data: settings } = useTinaSettings();
+  const copy = settings.pricingChoice;
 
   const handleBookCall = () => {
     trackPricingPlanChoice(planName, 'book_free_call');
@@ -78,17 +82,17 @@ export const PricingPlanChoiceModal = ({
 
             <div className="p-6 md:p-8">
               <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-vish-accent">
-                Choose next step
+                {copy.eyebrow}
               </p>
               <h2
                 id="pricing-plan-choice-title"
                 className="max-w-xl font-display text-4xl font-medium leading-tight text-white md:text-5xl"
               >
-                How would you like to continue
+                {copy.heading}
                 <span className="text-vish-accent">?</span>
               </h2>
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-gray-400">
-                You selected the {planName} plan. Schedule a quick strategy call if you want guidance, or start the full project brief if you already know the scope.
+                {copy.body.replace('{plan}', planName)}
               </p>
 
               <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -101,7 +105,7 @@ export const PricingPlanChoiceModal = ({
                   className="min-h-16 justify-between rounded-2xl font-mono text-xs font-semibold uppercase tracking-widest"
                   ariaLabel={`Schedule a free strategy call for the ${planName} plan`}
                 >
-                  Schedule a Free Call
+                  {copy.scheduleLabel}
                 </Button>
                 <Button
                   href="/start-project"
@@ -112,7 +116,7 @@ export const PricingPlanChoiceModal = ({
                   className="min-h-16 justify-between rounded-2xl font-mono text-xs font-semibold uppercase tracking-widest"
                   ariaLabel={`Start a project brief for the ${planName} plan`}
                 >
-                  Start a Project
+                  {copy.startLabel}
                 </Button>
               </div>
 
@@ -125,7 +129,7 @@ export const PricingPlanChoiceModal = ({
                 iconPosition="left"
                 className="mt-6 text-gray-400"
               >
-                Back to pricing
+                {copy.backLabel}
               </Button>
             </div>
           </motion.div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Prompt } from "next/font/google";
 import "./globals.css";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
+import { getHomePage, getSiteSettings } from "../lib/content";
 import { AppShell } from "./AppShell";
 import { GoogleAnalytics } from "../components/google-analytics";
 import { MicrosoftClarity } from "../components/microsoft-clarity/microsoft-clarity";
@@ -13,35 +14,25 @@ const prompt = Prompt({
   variable: "--font-logo",
 });
 
+// Site-wide defaults, all editable in Tina (Home > SEO and Site Settings > Business details).
+const { seo } = getHomePage();
+const { business } = getSiteSettings();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Creative Agency in Mauritius | VISH Studio",
-  description:
-    "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call.",
-  keywords: [
-    "creative agency Mauritius",
-    "digital agency Mauritius",
-    "digital services Mauritius",
-    "web design Mauritius",
-    "website development Mauritius",
-    "branding agency Mauritius",
-    "social media marketing Mauritius",
-    "mobile app development Mauritius",
-    "AI automation Mauritius",
-  ],
+  title: seo.title,
+  description: seo.description,
+  keywords: business.keywords,
   alternates: { canonical: "./" },
   robots: { index: true, follow: true },
   icons: {
-    icon: [
-      { url: "/assets/favicon.png", type: "image/png" },
-    ],
+    icon: [{ url: "/assets/favicon.png", type: "image/png" }],
     apple: "/assets/icon.svg",
     shortcut: "/assets/favicon.png",
   },
   openGraph: {
-    title: "Creative Agency in Mauritius | VISH Studio",
-    description:
-      "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call.",
+    title: seo.title,
+    description: seo.description,
     siteName: SITE_NAME,
     type: "website",
     locale: "en_MU",

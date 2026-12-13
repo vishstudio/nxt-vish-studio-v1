@@ -2,13 +2,11 @@
 import { motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { BrandWatermark } from '../brand-watermark/brand-watermark';
-import { getSiteSettings } from '../../lib/content';
+import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { LogoText } from '../logo-text/logo-text';
 
-// The loader shows before visual editing is relevant, so it reads the build data.
-const { loaderMotto } = getSiteSettings();
-
 export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void }) => {
+  const { data: { loaderMotto } } = useTinaSettings();
   const hasCompleted = useRef(false);
 
   useEffect(() => {

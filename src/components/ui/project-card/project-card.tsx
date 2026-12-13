@@ -20,9 +20,18 @@ interface ProjectCardProps {
   project: ProjectCardProject;
   index: number;
   alternate?: boolean;
+  /** Button labels, from the Projects page in Tina. */
+  caseStudyLabel?: string;
+  siteLinkLabel?: string;
 }
 
-export const ProjectCard = ({ project, index, alternate = true }: ProjectCardProps) => {
+export const ProjectCard = ({
+  project,
+  index,
+  alternate = true,
+  caseStudyLabel = 'View Case Study',
+  siteLinkLabel = 'View Site',
+}: ProjectCardProps) => {
   const isReversed = alternate && index % 2 !== 0;
 
   return (
@@ -87,7 +96,7 @@ export const ProjectCard = ({ project, index, alternate = true }: ProjectCardPro
             variant="caseStudy"
             size="text"
           >
-            View Case Study
+            {caseStudyLabel}
           </Button>
           {project.siteUrl && (
             <Button
@@ -98,7 +107,7 @@ export const ProjectCard = ({ project, index, alternate = true }: ProjectCardPro
               icon={<ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />}
               iconPosition="right"
             >
-              View Site
+              {siteLinkLabel}
             </Button>
           )}
         </div>

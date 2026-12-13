@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { COOKIE_CONSENT_EVENT, readCookieConsent } from '@/src/lib/cookie-consent';
-import { getSiteSettings } from '@/src/lib/content';
+import { useTinaSettings } from '@/src/hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { NEWSLETTER_PROMPT_KEY, NewsletterSignup } from '../newsletter-signup/newsletter-signup';
 
 const shouldShowPrompt = () => window.localStorage.getItem(NEWSLETTER_PROMPT_KEY) === null;
-const newsletterSettings = getSiteSettings();
 
 export const NewsletterPopup = () => {
+  const { data: newsletterSettings } = useTinaSettings();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {

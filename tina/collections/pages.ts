@@ -274,6 +274,20 @@ const pricing: Template = {
   name: "pricing",
   label: "Pricing Page",
   fields: [
+    {
+      type: "object",
+      name: "defaultCarePlan",
+      label: "Default Care Plan",
+      description: "Used when a package or category has no care plan of its own.",
+      fields: pricingCarePlanFields,
+    },
+    {
+      type: "object",
+      name: "defaultAddOn",
+      label: "Default Add-on",
+      description: "Used when a category has no add-ons of its own.",
+      fields: pricingAddOnFields,
+    },
     seoField,
     text("heroLabel", "Hero Label"),
     text("heroTitleLine1", "Hero Title Line 1"),
@@ -478,6 +492,8 @@ const projects: Template = {
   name: "projects",
   label: "Projects Page",
   fields: [
+    text("caseStudyLabel", "Project Card: Case Study Button"),
+    text("siteLinkLabel", "Project Card: Visit Site Button"),
     seoField,
     text("heroLabel", "Hero Label"),
     text("heroTitleLine1", "Hero Title Line 1"),

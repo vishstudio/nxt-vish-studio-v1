@@ -348,6 +348,21 @@ type PageBusinessApps implements Node & Document {
   _values: JSON!
 }
 
+type PagePricingDefaultCarePlan {
+  title: String
+  price: String
+  priceGbp: String
+  cadence: String
+  summary: String
+}
+
+type PagePricingDefaultAddOn {
+  label: String
+  price: String
+  priceGbp: String
+  note: String
+}
+
 type PagePricingSeo {
   title: String
   description: String
@@ -427,6 +442,8 @@ type PagePricingLabels {
 }
 
 type PagePricing implements Node & Document {
+  defaultCarePlan: PagePricingDefaultCarePlan
+  defaultAddOn: PagePricingDefaultAddOn
   seo: PagePricingSeo
   heroLabel: String
   heroTitleLine1: String
@@ -524,6 +541,8 @@ type PageProjectsCaseStudy {
 }
 
 type PageProjects implements Node & Document {
+  caseStudyLabel: String
+  siteLinkLabel: String
   seo: PageProjectsSeo
   heroLabel: String
   heroTitleLine1: String
@@ -970,6 +989,21 @@ input PageBusinessAppsFilter {
   emptyCtaLabel: StringFilter
 }
 
+input PagePricingDefaultCarePlanFilter {
+  title: StringFilter
+  price: StringFilter
+  priceGbp: StringFilter
+  cadence: StringFilter
+  summary: StringFilter
+}
+
+input PagePricingDefaultAddOnFilter {
+  label: StringFilter
+  price: StringFilter
+  priceGbp: StringFilter
+  note: StringFilter
+}
+
 input PagePricingSeoFilter {
   title: StringFilter
   description: StringFilter
@@ -1054,6 +1088,8 @@ input PagePricingLabelsFilter {
 }
 
 input PagePricingFilter {
+  defaultCarePlan: PagePricingDefaultCarePlanFilter
+  defaultAddOn: PagePricingDefaultAddOnFilter
   seo: PagePricingSeoFilter
   heroLabel: StringFilter
   heroTitleLine1: StringFilter
@@ -1142,6 +1178,8 @@ input PageProjectsCaseStudyFilter {
 }
 
 input PageProjectsFilter {
+  caseStudyLabel: StringFilter
+  siteLinkLabel: StringFilter
   seo: PageProjectsSeoFilter
   heroLabel: StringFilter
   heroTitleLine1: StringFilter
@@ -1470,6 +1508,44 @@ type SiteSettingsPartners {
   partners: [SiteSettingsPartnersPartners]
 }
 
+type SiteSettingsBusiness {
+  description: String
+  locality: String
+  countryCode: String
+  keywords: [String]
+}
+
+type SiteSettingsContactForm {
+  eyebrow: String
+  heading: String
+  intro: String
+  nameLabel: String
+  surnameLabel: String
+  messageLabel: String
+  submitLabel: String
+  sendingLabel: String
+  successHeading: String
+  successMessage: String
+  closeLabel: String
+  errorMessage: String
+}
+
+type SiteSettingsPricingChoice {
+  eyebrow: String
+  heading: String
+  body: String
+  scheduleLabel: String
+  startLabel: String
+  backLabel: String
+}
+
+type SiteSettingsErrorPage {
+  heading: String
+  message: String
+  retryLabel: String
+  reloadLabel: String
+}
+
 type SiteSettings implements Node & Document {
   email: String!
   phone: String!
@@ -1497,6 +1573,13 @@ type SiteSettings implements Node & Document {
   team: SiteSettingsTeam
   cookies: SiteSettingsCookies
   partners: SiteSettingsPartners
+  business: SiteSettingsBusiness
+  contactForm: SiteSettingsContactForm
+  pricingChoice: SiteSettingsPricingChoice
+  errorPage: SiteSettingsErrorPage
+  newsletterEmailLabel: String
+  newsletterEmailPlaceholder: String
+  newsletterSubmittingLabel: String
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -1633,6 +1716,44 @@ input SiteSettingsPartnersFilter {
   partners: SiteSettingsPartnersPartnersFilter
 }
 
+input SiteSettingsBusinessFilter {
+  description: StringFilter
+  locality: StringFilter
+  countryCode: StringFilter
+  keywords: StringFilter
+}
+
+input SiteSettingsContactFormFilter {
+  eyebrow: StringFilter
+  heading: StringFilter
+  intro: StringFilter
+  nameLabel: StringFilter
+  surnameLabel: StringFilter
+  messageLabel: StringFilter
+  submitLabel: StringFilter
+  sendingLabel: StringFilter
+  successHeading: StringFilter
+  successMessage: StringFilter
+  closeLabel: StringFilter
+  errorMessage: StringFilter
+}
+
+input SiteSettingsPricingChoiceFilter {
+  eyebrow: StringFilter
+  heading: StringFilter
+  body: StringFilter
+  scheduleLabel: StringFilter
+  startLabel: StringFilter
+  backLabel: StringFilter
+}
+
+input SiteSettingsErrorPageFilter {
+  heading: StringFilter
+  message: StringFilter
+  retryLabel: StringFilter
+  reloadLabel: StringFilter
+}
+
 input SiteSettingsFilter {
   email: StringFilter
   phone: StringFilter
@@ -1660,6 +1781,13 @@ input SiteSettingsFilter {
   team: SiteSettingsTeamFilter
   cookies: SiteSettingsCookiesFilter
   partners: SiteSettingsPartnersFilter
+  business: SiteSettingsBusinessFilter
+  contactForm: SiteSettingsContactFormFilter
+  pricingChoice: SiteSettingsPricingChoiceFilter
+  errorPage: SiteSettingsErrorPageFilter
+  newsletterEmailLabel: StringFilter
+  newsletterEmailPlaceholder: StringFilter
+  newsletterSubmittingLabel: StringFilter
 }
 
 type SiteSettingsConnectionEdges {
@@ -1996,6 +2124,21 @@ input PageBusinessAppsMutation {
   emptyCtaLabel: String
 }
 
+input PagePricingDefaultCarePlanMutation {
+  title: String
+  price: String
+  priceGbp: String
+  cadence: String
+  summary: String
+}
+
+input PagePricingDefaultAddOnMutation {
+  label: String
+  price: String
+  priceGbp: String
+  note: String
+}
+
 input PagePricingSeoMutation {
   title: String
   description: String
@@ -2075,6 +2218,8 @@ input PagePricingLabelsMutation {
 }
 
 input PagePricingMutation {
+  defaultCarePlan: PagePricingDefaultCarePlanMutation
+  defaultAddOn: PagePricingDefaultAddOnMutation
   seo: PagePricingSeoMutation
   heroLabel: String
   heroTitleLine1: String
@@ -2163,6 +2308,8 @@ input PageProjectsCaseStudyMutation {
 }
 
 input PageProjectsMutation {
+  caseStudyLabel: String
+  siteLinkLabel: String
   seo: PageProjectsSeoMutation
   heroLabel: String
   heroTitleLine1: String
@@ -2480,6 +2627,44 @@ input SiteSettingsPartnersMutation {
   partners: [SiteSettingsPartnersPartnersMutation]
 }
 
+input SiteSettingsBusinessMutation {
+  description: String
+  locality: String
+  countryCode: String
+  keywords: [String]
+}
+
+input SiteSettingsContactFormMutation {
+  eyebrow: String
+  heading: String
+  intro: String
+  nameLabel: String
+  surnameLabel: String
+  messageLabel: String
+  submitLabel: String
+  sendingLabel: String
+  successHeading: String
+  successMessage: String
+  closeLabel: String
+  errorMessage: String
+}
+
+input SiteSettingsPricingChoiceMutation {
+  eyebrow: String
+  heading: String
+  body: String
+  scheduleLabel: String
+  startLabel: String
+  backLabel: String
+}
+
+input SiteSettingsErrorPageMutation {
+  heading: String
+  message: String
+  retryLabel: String
+  reloadLabel: String
+}
+
 input SiteSettingsMutation {
   email: String
   phone: String
@@ -2507,6 +2692,13 @@ input SiteSettingsMutation {
   team: SiteSettingsTeamMutation
   cookies: SiteSettingsCookiesMutation
   partners: SiteSettingsPartnersMutation
+  business: SiteSettingsBusinessMutation
+  contactForm: SiteSettingsContactFormMutation
+  pricingChoice: SiteSettingsPricingChoiceMutation
+  errorPage: SiteSettingsErrorPageMutation
+  newsletterEmailLabel: String
+  newsletterEmailPlaceholder: String
+  newsletterSubmittingLabel: String
 }
 
 input ProjectMutation {

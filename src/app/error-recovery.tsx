@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
+import { getSiteSettings } from '../lib/content';
+
+// Build data only: the error screen must not depend on a network request.
+const { errorPage: copy } = getSiteSettings();
 
 const RELOAD_KEY = 'vish_error_reload_at';
 const RELOAD_WINDOW_MS = 15000;
@@ -32,9 +36,9 @@ export const ErrorRecovery = ({ error, reset }: { error: Error; reset: () => voi
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-black px-6 text-center text-white">
-      <h1 className="text-2xl font-semibold">Something went wrong</h1>
+      <h1 className="text-2xl font-semibold">{copy.heading}</h1>
       <p className="max-w-md text-sm text-gray-400">
-        The page hit an unexpected error. Reloading usually fixes it.
+        {copy.message}
       </p>
       <div className="flex gap-3">
         <button
@@ -42,14 +46,14 @@ export const ErrorRecovery = ({ error, reset }: { error: Error; reset: () => voi
           onClick={() => reset()}
           className="rounded-full border border-white/20 px-5 py-2 text-sm hover:bg-white/10"
         >
-          Try again
+          {copy.retryLabel}
         </button>
         <button
           type="button"
           onClick={() => window.location.reload()}
           className="rounded-full bg-white px-5 py-2 text-sm text-black"
         >
-          Reload page
+          {copy.reloadLabel}
         </button>
       </div>
     </main>

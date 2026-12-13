@@ -217,6 +217,12 @@ function mapPricingAddOn(p: Partial<PricingAddOn>): PricingAddOn {
   };
 }
 
+/** Used when a package or category has no care plan / add-on of its own (editable in Tina). */
+export const getPricingDefaults = () => ({
+  carePlan: pricingJson.defaultCarePlan as PricingCarePlan,
+  addOn: pricingJson.defaultAddOn as PricingAddOn,
+});
+
 export function getPricingPage(): PricingPageContent {
   const raw = pricingJson as unknown as PricingPageJson;
   const pricingCategories = (raw.pricingCategories ?? [])

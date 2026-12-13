@@ -23,16 +23,15 @@ import {
   type PricingPlan,
   type PricingLabels,
   withServiceName,
+  getPricingDefaults,
 } from '../lib/pricing';
 import { sortByCanonicalServiceOrder } from '../lib/services';
 
+// Editable in Tina under Pricing > Default Care Plan / Default Add-on.
+const { carePlan: defaultCarePlan, addOn: defaultAddOn } = getPricingDefaults();
 const fallbackServiceDetail = {
-  carePlans: [
-    { title: 'Care Plan', price: 'Scoped monthly', priceGbp: 'Scoped monthly', cadence: 'Monthly', summary: 'Ongoing support, technical checks, small updates, and launch-readiness maintenance.' },
-  ],
-  addOns: [
-    { label: 'Additional scoped feature', price: 'Quoted after review', priceGbp: 'Quoted after review', note: 'Priced according to complexity, dependencies, and delivery timeline.' },
-  ],
+  carePlans: [defaultCarePlan],
+  addOns: [defaultAddOn],
 };
 
 const getPackageCarePlan = (
@@ -46,7 +45,7 @@ const getPackageCarePlan = (
       price: plan.carePlan.price,
       priceGbp: plan.carePlan.priceGbp,
       cadence: plan.carePlan.cadence || 'Monthly',
-      summary: plan.carePlan.summary || 'Ongoing support, technical checks, small updates, and launch-readiness maintenance.',
+      summary: plan.carePlan.summary || defaultCarePlan.summary,
     };
   }
 

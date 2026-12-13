@@ -362,5 +362,52 @@
     "cancelLabel": "Cancel",
     "rejectOptionalLabel": "Reject Optional",
     "saveLabel": "Save Settings"
-  }
+  },
+  "business": {
+    "description": "VISH Studio is a creative and digital agency in Mauritius providing websites, branding, social media marketing, mobile apps, SaaS products, software, and AI integrations and automations.",
+    "locality": "Grand Gaube",
+    "countryCode": "MU",
+    "keywords": [
+      "creative agency Mauritius",
+      "digital agency Mauritius",
+      "digital services Mauritius",
+      "web design Mauritius",
+      "website development Mauritius",
+      "branding agency Mauritius",
+      "social media marketing Mauritius",
+      "mobile app development Mauritius",
+      "AI automation Mauritius"
+    ]
+  },
+  "contactForm": {
+    "eyebrow": "Contact us",
+    "heading": "Let's talk",
+    "intro": "Tell us a little about what you need and we will reply by email.",
+    "nameLabel": "Name",
+    "surnameLabel": "Surname",
+    "messageLabel": "Message",
+    "submitLabel": "Send message",
+    "sendingLabel": "Sending...",
+    "successHeading": "Message sent",
+    "successMessage": "Thank you for reaching out. We will get back to you shortly.",
+    "closeLabel": "Close",
+    "errorMessage": "We could not send your message. Please try again."
+  },
+  "pricingChoice": {
+    "eyebrow": "Choose next step",
+    "heading": "How would you like to continue",
+    "body": "You selected the {plan} plan. Schedule a quick strategy call if you want guidance, or start the full project brief if you already know the scope.",
+    "scheduleLabel": "Schedule a Free Call",
+    "startLabel": "Start a Project",
+    "backLabel": "Back to pricing"
+  },
+  "errorPage": {
+    "heading": "Something went wrong",
+    "message": "The page hit an unexpected error. Reloading usually fixes it.",
+    "retryLabel": "Try again",
+    "reloadLabel": "Reload page"
+  },
+  "newsletterEmailLabel": "Email address",
+  "newsletterEmailPlaceholder": "you@company.com",
+  "newsletterSubmittingLabel": "Joining..."
 }

@@ -210,6 +210,21 @@ fragment PageParts on Page {
     emptyCtaLabel
   }
   ... on PagePricing {
+    defaultCarePlan {
+      __typename
+      title
+      price
+      priceGbp
+      cadence
+      summary
+    }
+    defaultAddOn {
+      __typename
+      label
+      price
+      priceGbp
+      note
+    }
     seo {
       __typename
       title
@@ -335,6 +350,8 @@ fragment PageParts on Page {
     nextLabel
   }
   ... on PageProjects {
+    caseStudyLabel
+    siteLinkLabel
     seo {
       __typename
       title
@@ -654,6 +671,47 @@ fragment SiteSettingsParts on SiteSettings {
       url
     }
   }
+  business {
+    __typename
+    description
+    locality
+    countryCode
+    keywords
+  }
+  contactForm {
+    __typename
+    eyebrow
+    heading
+    intro
+    nameLabel
+    surnameLabel
+    messageLabel
+    submitLabel
+    sendingLabel
+    successHeading
+    successMessage
+    closeLabel
+    errorMessage
+  }
+  pricingChoice {
+    __typename
+    eyebrow
+    heading
+    body
+    scheduleLabel
+    startLabel
+    backLabel
+  }
+  errorPage {
+    __typename
+    heading
+    message
+    retryLabel
+    reloadLabel
+  }
+  newsletterEmailLabel
+  newsletterEmailPlaceholder
+  newsletterSubmittingLabel
 }
 
 fragment ProjectParts on Project {

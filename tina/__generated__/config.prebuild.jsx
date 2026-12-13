@@ -397,6 +397,20 @@ var pricing = {
   name: "pricing",
   label: "Pricing Page",
   fields: [
+    {
+      type: "object",
+      name: "defaultCarePlan",
+      label: "Default Care Plan",
+      description: "Used when a package or category has no care plan of its own.",
+      fields: pricingCarePlanFields
+    },
+    {
+      type: "object",
+      name: "defaultAddOn",
+      label: "Default Add-on",
+      description: "Used when a category has no add-ons of its own.",
+      fields: pricingAddOnFields
+    },
     seoField,
     text("heroLabel", "Hero Label"),
     text("heroTitleLine1", "Hero Title Line 1"),
@@ -594,6 +608,8 @@ var projects = {
   name: "projects",
   label: "Projects Page",
   fields: [
+    text("caseStudyLabel", "Project Card: Case Study Button"),
+    text("siteLinkLabel", "Project Card: Visit Site Button"),
     seoField,
     text("heroLabel", "Hero Label"),
     text("heroTitleLine1", "Hero Title Line 1"),
@@ -1251,7 +1267,65 @@ var siteSettingsCollection = {
           ]
         }
       ]
-    }
+    },
+    // ─── Shared copy used in more than one place ───
+    {
+      type: "object",
+      name: "business",
+      label: "Business details & SEO",
+      fields: [
+        textarea("description", "Business Description"),
+        text("locality", "Town / City"),
+        text("countryCode", "Country Code"),
+        stringList("keywords", "Search Keywords")
+      ]
+    },
+    {
+      type: "object",
+      name: "contactForm",
+      label: "Contact Us Form",
+      fields: [
+        text("eyebrow", "Small Label"),
+        text("heading", "Heading"),
+        textarea("intro", "Intro"),
+        text("nameLabel", "Name Field Label"),
+        text("surnameLabel", "Surname Field Label"),
+        text("messageLabel", "Message Field Label"),
+        text("submitLabel", "Send Button"),
+        text("sendingLabel", "Sending Text"),
+        text("successHeading", "Success Heading"),
+        textarea("successMessage", "Success Message"),
+        text("closeLabel", "Close Button"),
+        textarea("errorMessage", "Error Message")
+      ]
+    },
+    {
+      type: "object",
+      name: "pricingChoice",
+      label: "Pricing Plan Popup",
+      fields: [
+        text("eyebrow", "Small Label"),
+        text("heading", "Heading"),
+        textarea("body", "Body", "Use {plan} where the plan name should appear."),
+        text("scheduleLabel", "Call Button"),
+        text("startLabel", "Project Button"),
+        text("backLabel", "Back Button")
+      ]
+    },
+    {
+      type: "object",
+      name: "errorPage",
+      label: "Error Screen",
+      fields: [
+        text("heading", "Heading"),
+        textarea("message", "Message"),
+        text("retryLabel", "Retry Button"),
+        text("reloadLabel", "Reload Button")
+      ]
+    },
+    text("newsletterEmailLabel", "Newsletter Email Field Label"),
+    text("newsletterEmailPlaceholder", "Newsletter Email Placeholder"),
+    text("newsletterSubmittingLabel", "Newsletter Sending Text")
   ]
 };
 

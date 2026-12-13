@@ -46,7 +46,12 @@ export const ProjectsPage = () => {
         <div className="flex flex-col gap-20 md:gap-40">
           {projects.map((project: Project, index: number) => (
             <div key={project.slug} className="contents">
-              <ProjectCard project={project} index={index} />
+              <ProjectCard
+                project={project}
+                index={index}
+                caseStudyLabel={content.caseStudyLabel}
+                siteLinkLabel={content.siteLinkLabel}
+              />
               {(index + 1) % 2 === 0 && index < projects.length - 1 && (
                 <ProjectsCta
                   index={Math.floor(index / 2)}

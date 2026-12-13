@@ -1,6 +1,7 @@
 "use client";
 
-import { getSiteSettings, type BriefConfirmationContent } from "@/src/lib/content";
+import { useTinaSettings } from "@/src/hooks/useTinaVisualEditing";
+import type { BriefConfirmationContent } from "@/src/lib/content";
 import { Check, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
@@ -13,14 +14,14 @@ interface BriefConfirmationModalProps {
   onClose: () => void;
 }
 
-const settings = getSiteSettings();
-
 export const BriefConfirmationModal = ({
   isOpen,
   briefId,
   content,
   onClose,
 }: BriefConfirmationModalProps) => {
+  const { data: settings } = useTinaSettings();
+
   useEffect(() => {
     if (!isOpen) return;
 

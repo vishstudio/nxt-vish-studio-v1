@@ -31,6 +31,9 @@ interface NewsletterSignupProps {
     | 'newsletterLabel'
     | 'newsletterSuccessHeading'
     | 'newsletterSuccessDescription'
+    | 'newsletterEmailLabel'
+    | 'newsletterEmailPlaceholder'
+    | 'newsletterSubmittingLabel'
   >;
   tinaField?: (fieldName: string) => string | undefined;
   onSuccess?: () => void;
@@ -118,12 +121,12 @@ export const NewsletterSignup = ({ source, settings, tinaField, onSuccess }: New
         <div className={isPopup ? 'space-y-3' : 'grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end'}>
           <FormField
             id={inputId}
-            label="Email address"
+            label={settings.newsletterEmailLabel}
             labelClassName="sr-only"
             type="email"
             value={email}
             onChange={setEmail}
-            placeholder="you@company.com"
+            placeholder={settings.newsletterEmailPlaceholder}
             autoComplete="email"
             required
             inputClassName={isPopup ? '' : 'px-4 py-3 text-sm'}
@@ -136,7 +139,7 @@ export const NewsletterSignup = ({ source, settings, tinaField, onSuccess }: New
             className={isPopup ? 'w-full' : 'min-h-12 whitespace-nowrap'}
             icon={<ArrowRight className="size-4" />}
           >
-            {status === 'submitting' ? 'Joining...' : settings.newsletterButtonLabel}
+            {status === 'submitting' ? settings.newsletterSubmittingLabel : settings.newsletterButtonLabel}
           </Button>
         </div>
         {status === 'error' && (
