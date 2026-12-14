@@ -1,84 +1,9 @@
 {
-  "_template": "home",
   "seo": {
     "title": "Creative Agency in Mauritius | VISH Studio",
     "description": "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call."
   },
   "heroLabel": "Digital Design Agency",
-  "heroDescription": "VISH Studio is a creative and digital agency in Mauritius, partnering with local and global businesses on websites, branding, social media marketing, mobile apps, SaaS products and AI automation that drive measurable results.",
-  "heroStats": [
-    {
-      "label": "Established",
-      "value": 2016,
-      "format": "year"
-    },
-    {
-      "label": "Projects",
-      "value": 4,
-      "suffix": "+"
-    },
-    {
-      "label": "Clients",
-      "value": 7,
-      "suffix": "+"
-    },
-    {
-      "label": "Products",
-      "value": 4,
-      "suffix": "+"
-    }
-  ],
-  "aboutHeading": "About VISH Studio",
-  "aboutParagraph1": "VISH Studio is a digital agency for businesses that need a sharper online presence, from social media marketing and high-converting websites to practical digital products and AI automations.",
-  "aboutParagraph2": "We keep strategy, design, and engineering in one focused process, so your brand looks credible and your digital systems are ready to work.",
-  "projectsLabel": "Client work",
-  "projectsHeading": "Selected Case Studies",
-  "projectsDescription": "A focused look at websites, products, and brand systems built to make businesses easier to trust and easier to choose.",
-  "projectsButtonText": "View All Projects",
-  "processHeading": "How We Partner",
-  "processSubtext": "A focused delivery model for moving from business clarity to production-ready digital systems.",
-  "processSteps": [
-    {
-      "num": "01",
-      "title": "Discovery & Strategy",
-      "description": "Uncovering business bottlenecks, analyzing user data, and mapping out the technical product architecture.",
-      "tags": [
-        "Research",
-        "Audit",
-        "Insights"
-      ]
-    },
-    {
-      "num": "02",
-      "title": "High-Fidelity Design",
-      "description": "Crafting distinct visual systems and interactive user journeys engineered around frictionless user experiences.",
-      "tags": [
-        "UI",
-        "UX",
-        "Systems"
-      ]
-    },
-    {
-      "num": "03",
-      "title": "Production-Grade Engineering",
-      "description": "Translating approved designs into lightning-fast, scalable React, TypeScript, and Next.js codebases.",
-      "tags": [
-        "React",
-        "TypeScript",
-        "Next.js"
-      ]
-    },
-    {
-      "num": "04",
-      "title": "Deployment & Growth",
-      "description": "Comprehensive performance testing, search engine optimization, and seamless deployment for maximum business impact.",
-      "tags": [
-        "QA",
-        "SEO",
-        "Launch"
-      ]
-    }
-  ],
   "heroTypingPrefix": "We build your",
   "heroTypingPhrases": [
     "websites.",
@@ -86,6 +11,52 @@
     "mobile apps.",
     "brand systems.",
     "AI automations."
+  ],
+  "heroDescription": "VISH Studio is a creative and digital agency in Mauritius, partnering with local and global businesses on websites, branding, social media marketing, mobile apps, SaaS products and AI automation that drive measurable results.",
+  "heroGallery": [
+    {
+      "image": "/uploads/assets/img/hero/alara-social.jpg",
+      "alt": "Alara social media campaign artwork",
+      "href": "/projects"
+    },
+    {
+      "image": "/uploads/assets/img/hero/services.jpg",
+      "alt": "Team reviewing project documents around a table",
+      "href": "/services"
+    },
+    {
+      "image": "/uploads/assets/img/hero/alara-branding.jpg",
+      "alt": "Alara brand identity artwork",
+      "href": "/services/branding"
+    },
+    {
+      "image": "/uploads/assets/img/hero/strategy.jpg",
+      "alt": "Planning session for a digital project",
+      "href": "/services/websites"
+    },
+    {
+      "image": "/uploads/assets/img/hero/nibble-social.jpg",
+      "alt": "Nibble social media artwork",
+      "href": "/services/social-media-marketing"
+    },
+    {
+      "image": "/uploads/assets/img/hero/studio.jpg",
+      "alt": "Laptops on a wooden table in a bright workspace",
+      "href": "/about"
+    },
+    {
+      "image": "/uploads/assets/img/hero/nibble-branding.jpg",
+      "alt": "Nibble brand identity artwork",
+      "href": "/projects"
+    },
+    {
+      "image": "/uploads/assets/img/hero/team.jpg",
+      "alt": "People working on laptops in a sunlit room",
+      "href": "/about"
+    },
+    {
+      "image": "/uploads/ss-pro.jpg"
+    }
   ],
   "heroSignals": [
     {
@@ -139,98 +110,122 @@
       "icon": "bot"
     }
   ],
-  "processLabel": "OUR DELIVERY MODEL",
-  "projectsSiteLinkLabel": "View site",
+  "heroStats": [
+    {
+      "label": "Established",
+      "value": 2016,
+      "format": "year"
+    },
+    {
+      "label": "Projects",
+      "value": 4,
+      "suffix": "+"
+    },
+    {
+      "label": "Clients",
+      "value": 7,
+      "suffix": "+"
+    },
+    {
+      "label": "Products",
+      "value": 4,
+      "suffix": "+"
+    }
+  ],
   "serviceSlides": [
     {
       "title": "Social Media Marketing",
-      "image": "",
       "imageAlt": "",
       "href": "/services/social-media-marketing"
     },
     {
       "title": "Website Templates",
-      "image": "",
       "imageAlt": "",
       "href": "/services/templates"
     },
     {
       "title": "Websites",
-      "image": "",
       "imageAlt": "",
       "href": "/services/websites"
     },
     {
       "title": "Softwares",
-      "image": "",
       "imageAlt": "",
       "href": "/services/softwares"
     },
     {
       "title": "Mobile Apps",
-      "image": "",
       "imageAlt": "",
       "href": "/services/mobile-apps"
     },
     {
       "title": "Branding",
-      "image": "",
       "imageAlt": "",
       "href": "/services/branding"
     },
     {
       "title": "AI Integrations & Automations",
-      "image": "",
       "imageAlt": "",
       "href": "/services/ai-automations"
     },
     {
       "title": "SaaS Products",
-      "image": "",
       "imageAlt": "",
       "href": "/services/saas-products"
     }
   ],
-  "heroGallery": [
+  "aboutHeading": "About VISH Studio",
+  "aboutParagraph1": "VISH Studio is a digital agency for businesses that need a sharper online presence, from social media marketing and high-converting websites to practical digital products and AI automations.",
+  "aboutParagraph2": "We keep strategy, design, and engineering in one focused process, so your brand looks credible and your digital systems are ready to work.",
+  "projectsLabel": "Client work",
+  "projectsHeading": "Selected Case Studies",
+  "projectsDescription": "A focused look at websites, products, and brand systems built to make businesses easier to trust and easier to choose.",
+  "projectsButtonText": "View All Projects",
+  "projectsSiteLinkLabel": "View site",
+  "processLabel": "OUR DELIVERY MODEL",
+  "processHeading": "How We Partner",
+  "processSubtext": "A focused delivery model for moving from business clarity to production-ready digital systems.",
+  "processSteps": [
     {
-      "image": "/assets/img/hero/alara-social.jpg",
-      "alt": "Alara social media campaign artwork",
-      "href": "/projects"
+      "num": "01",
+      "title": "Discovery & Strategy",
+      "description": "Uncovering business bottlenecks, analyzing user data, and mapping out the technical product architecture.",
+      "tags": [
+        "Research",
+        "Audit",
+        "Insights"
+      ]
     },
     {
-      "image": "/assets/img/hero/services.jpg",
-      "alt": "Team reviewing project documents around a table",
-      "href": "/services"
+      "num": "02",
+      "title": "High-Fidelity Design",
+      "description": "Crafting distinct visual systems and interactive user journeys engineered around frictionless user experiences.",
+      "tags": [
+        "UI",
+        "UX",
+        "Systems"
+      ]
     },
     {
-      "image": "/assets/img/hero/alara-branding.jpg",
-      "alt": "Alara brand identity artwork",
-      "href": "/services/branding"
+      "num": "03",
+      "title": "Production-Grade Engineering",
+      "description": "Translating approved designs into lightning-fast, scalable React, TypeScript, and Next.js codebases.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Next.js"
+      ]
     },
     {
-      "image": "/assets/img/hero/strategy.jpg",
-      "alt": "Planning session for a digital project",
-      "href": "/services/websites"
-    },
-    {
-      "image": "/assets/img/hero/nibble-social.jpg",
-      "alt": "Nibble social media artwork",
-      "href": "/services/social-media-marketing"
-    },
-    {
-      "image": "/assets/img/hero/studio.jpg",
-      "alt": "Laptops on a wooden table in a bright workspace",
-      "href": "/about"
-    },
-    {
-      "image": "/assets/img/hero/nibble-branding.jpg",
-      "alt": "Nibble brand identity artwork",
-      "href": "/projects"
-    },
-    {
-      "image": "/assets/img/hero/team.jpg",
-      "alt": "People working on laptops in a sunlit room",
-      "href": "/about"
+      "num": "04",
+      "title": "Deployment & Growth",
+      "description": "Comprehensive performance testing, search engine optimization, and seamless deployment for maximum business impact.",
+      "tags": [
+        "QA",
+        "SEO",
+        "Launch"
+      ]
     }
-  ]
+  ],
+  "_template": "home"
 }
