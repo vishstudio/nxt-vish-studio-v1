@@ -59,10 +59,9 @@ export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryPro
   const hasDragged = useRef(false);
   const [step, setStep] = useState(wideStep);
   const [isPaused, setIsPaused] = useState(false);
-  // Separate holds, so releasing one never cancels another.
+  // Separate holds, so releasing one never cancels another. Hovering does not stop the gallery.
   const [isDragging, setIsDragging] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const shouldReduceMotion = hasMounted && prefersReducedMotion;
@@ -103,7 +102,7 @@ export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryPro
   }, [container]);
 
   useAnimationFrame((_, delta) => {
-    if (!isInView || shouldReduceMotion || isPaused || isDragging || hasFocus || isHovered) return;
+    if (!isInView || shouldReduceMotion || isPaused || isDragging || hasFocus) return;
     // Cap the delta so returning to a background tab does not jump the ring.
     rotation.current += (degreesPerSecond * Math.min(delta, 50)) / 1000;
     paint();
@@ -168,11 +167,7 @@ export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryPro
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onPointerEnter={(event) => {
-          if (event.pointerType === 'mouse') setIsHovered(true);
-        }}
         onPointerLeave={(event) => {
-          setIsHovered(false);
           if (!event.currentTarget.hasPointerCapture(event.pointerId)) endDrag();
         }}
         onClickCapture={handleClickCapture}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useTinaHome, useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { CarouselProgress } from '../carousel-progress/CarouselProgress';
@@ -151,7 +151,6 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
   };
 
   const handleTrackLeave = (event: PointerEvent) => {
-    handleHover(event);
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) cancelDrag();
   };
 
@@ -212,7 +211,6 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={cancelDrag}
-        onPointerEnter={handleHover}
         onPointerLeave={handleTrackLeave}
         onClickCapture={handleClickCapture}
       >
@@ -233,6 +231,8 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${count}`}
               aria-hidden={!isActive}
+              onPointerEnter={handleHover}
+              onPointerLeave={handleHover}
               className={`col-start-1 row-start-1 w-[80%] justify-self-center duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:w-[72%] xl:w-[min(64%,72rem)] ${isWrapping || isDragging ? 'transition-none' : 'transition'} ${
                 isActive
                   ? 'z-20'
@@ -266,34 +266,25 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
                     className="size-full object-cover"
                   />
                 ) : null}
-                {/* Over artwork the caption appears only on hover or focus, as the art carries the service name. */}
-                {!image || description ? (
-                  <span
-                    className={`absolute inset-0 flex flex-col justify-end p-5 md:p-10 ${
-                      image
-                        ? 'bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover/slide:opacity-100 group-focus-visible/slide:opacity-100'
-                        : ''
-                    }`}
-                  >
-                    <span className="font-display text-2xl font-medium leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
-                      {slide.title}<span className="text-vish-accent">.</span>
-                    </span>
-                    {description ? (
-                      <span
-                        className={`grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover/slide:grid-rows-[1fr] group-hover/slide:opacity-100 group-focus-visible/slide:grid-rows-[1fr] group-focus-visible/slide:opacity-100 motion-reduce:transition-none ${
-                          // Touch screens cannot hover, so the centred slide shows it.
-                          isActive ? '[@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100' : ''
-                        }`}
-                      >
-                        <span className="overflow-hidden">
-                          <span className="block pt-2 font-sans text-sm leading-relaxed text-gray-300 md:pt-4 md:text-lg">
-                            {description}
-                          </span>
+                {/* The title always shows over the artwork; the description only on hover or keyboard focus. */}
+                <span
+                  className={`absolute inset-0 flex flex-col justify-end p-5 md:p-10 ${
+                    image ? 'bg-linear-to-t from-black/90 via-black/35 to-transparent' : ''
+                  }`}
+                >
+                  <span className="font-display text-2xl font-medium leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
+                    {slide.title}<span className="text-vish-accent">.</span>
+                  </span>
+                  {description ? (
+                    <span className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover/slide:grid-rows-[1fr] group-hover/slide:opacity-100 group-focus-visible/slide:grid-rows-[1fr] group-focus-visible/slide:opacity-100 motion-reduce:transition-none">
+                      <span className="overflow-hidden">
+                        <span className="block pt-2 font-sans text-sm leading-relaxed text-gray-300 md:pt-4 md:text-lg">
+                          {description}
                         </span>
                       </span>
-                    ) : null}
-                  </span>
-                ) : null}
+                    </span>
+                  ) : null}
+                </span>
               </Link>
             </div>
           );
@@ -301,11 +292,7 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
       </div>
 
       {count > 1 && (
-        <div
-          className="mt-6 flex items-center justify-center gap-1.5 px-1 md:mt-8 md:gap-3"
-          onPointerEnter={handleHover}
-          onPointerLeave={handleHover}
-        >
+        <div className="mt-6 flex items-center justify-center gap-1.5 px-1 md:mt-8 md:gap-3">
           <Button
             variant="secondary"
             size="icon"
@@ -340,17 +327,15 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
           >
             {null}
           </Button>
+          {/* No visible pause control; keyboard users still get one when they tab to it. */}
           {!shouldReduceMotion && (
-            <Button
-              variant="secondary"
-              size="icon"
-              className="size-11 shrink-0"
+            <button
+              type="button"
               onClick={togglePause}
-              icon={isPaused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
-              ariaLabel={isPaused ? 'Start automatic slides' : 'Pause automatic slides'}
+              className="sr-only focus-visible:not-sr-only focus-visible:rounded-full focus-visible:border focus-visible:border-white/15 focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:outline-2 focus-visible:outline-vish-accent"
             >
-              {null}
-            </Button>
+              {isPaused ? 'Start automatic slides' : 'Pause automatic slides'}
+            </button>
           )}
         </div>
       )}
