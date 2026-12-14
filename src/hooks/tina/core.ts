@@ -9,8 +9,25 @@ import { tinaField as rawTinaField } from "tinacms/dist/react";
 
 export { rawTinaField };
 
-// The generated client targets the local Tina dev server, so production visitors must not call it.
-export const SHOULD_FETCH_TINA = process.env.NODE_ENV !== "production";
+/**
+ * Whether this page should talk to Tina (call it from an effect, never while rendering).
+ *
+ * - local development: always;
+ * - published site: only when the page is shown inside the Tina editor (the
+ *   same-origin `/admin` iframe), so visitors never call the content API.
+ *
+ * Without this the live editor has no forms to show for a page.
+ */
+export function shouldFetchTina() {
+  if (process.env.NODE_ENV !== "production") return true;
+
+  try {
+    return window.self !== window.top && window.parent.location.pathname.startsWith("/admin");
+  } catch {
+    // Framed by another origin: not our editor.
+    return false;
+  }
+}
 
 export const PLACEHOLDER_QUERY = `query { __typename }`;
 
@@ -34,7 +51,7 @@ export function useTinaData<
   staticData: TContent,
   fetchQuery: () => Promise<TinaQueryResult<TQueryData>>,
   extractContent: (queryData: TQueryData) => TContent,
-  fetchRemote = SHOULD_FETCH_TINA,
+  fetchRemote?: boolean,
 ): { data: TContent; tinaData: TQueryData | null } {
   const initialInput: TinaQueryResult<TQueryData> = {
     data: {} as TQueryData,
@@ -47,7 +64,7 @@ export function useTinaData<
   const [fetched, setFetched] = useState(false);
 
   useEffect(() => {
-    if (!fetchRemote) {
+    if (!(fetchRemote ?? shouldFetchTina())) {
       return;
     }
 

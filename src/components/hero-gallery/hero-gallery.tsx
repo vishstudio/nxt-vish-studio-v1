@@ -9,6 +9,8 @@ import type { HeroGalleryItem } from '../../lib/content';
 interface HeroGalleryProps {
   items: HeroGalleryItem[];
   tinaField?: string;
+  /** Click-to-edit marker for each item, in the same order as `items`. */
+  itemTinaFields?: (string | undefined)[];
 }
 
 // Degrees between neighbouring cards on the cylinder. Phones use wider cards, so a wider step.
@@ -47,7 +49,7 @@ const getLinkLabel = (item: HeroGalleryItem) => {
   return `${item.alt ? `${item.alt}. ` : ''}Open the ${page} page`;
 };
 
-export const HeroGallery = ({ items, tinaField }: HeroGalleryProps) => {
+export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryProps) => {
   // State rather than a ref, so the observer attaches whenever the element appears.
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const [isInView, setIsInView] = useState(false);
@@ -65,7 +67,9 @@ export const HeroGallery = ({ items, tinaField }: HeroGalleryProps) => {
   const prefersReducedMotion = useReducedMotion();
   const shouldReduceMotion = hasMounted && prefersReducedMotion;
 
-  const visibleItems = items.filter((item) => item.image);
+  const visibleItems = items
+    .map((item, index) => ({ ...item, editField: itemTinaFields?.[index] }))
+    .filter((item) => item.image);
   const copies = visibleItems.length ? Math.ceil(minSlots / visibleItems.length) : 0;
   const slots = Array.from({ length: copies }, () => visibleItems).flat();
 
@@ -179,6 +183,7 @@ export const HeroGallery = ({ items, tinaField }: HeroGalleryProps) => {
           const card = (
             <img
               src={getImageUrl(item.image)}
+              data-tina-field={item.editField}
               alt={isCopy ? '' : item.alt}
               draggable={false}
               decoding="async"

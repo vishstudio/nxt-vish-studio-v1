@@ -50,7 +50,7 @@ function splitTypingPhrase(text: string) {
 }
 
 export const Hero = () => {
-  const { data: content, tinaField } = useTinaHome();
+  const { data: content, tinaField, rawHomePage } = useTinaHome();
   const pathname = usePathname();
   const hasDispatchedHeroReveal = useRef(false);
   const [isHeroRevealed, setIsHeroRevealed] = useState(pathname !== '/');
@@ -179,7 +179,11 @@ export const Hero = () => {
 
       <motion.div style={{ y: galleryY }} className="relative z-10 mt-8">
         <motion.div {...reveal(0.45)}>
-          <HeroGallery items={content.heroGallery} tinaField={tinaField('heroGallery')} />
+          <HeroGallery
+            items={content.heroGallery}
+            tinaField={tinaField('heroGallery')}
+            itemTinaFields={content.heroGallery.map((_, index) => tinaField(rawHomePage?.heroGallery?.[index], 'image'))}
+          />
         </motion.div>
       </motion.div>
 

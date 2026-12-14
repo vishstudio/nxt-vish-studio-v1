@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTina } from "tinacms/dist/react";
 import client from "../../../tina/__generated__/client";
 import { getProjects, getProject, type Project } from "../../lib/projects";
-import { PLACEHOLDER_QUERY } from "./core";
+import { PLACEHOLDER_QUERY, sharedQuery, shouldFetchTina } from "./core";
 
 export function useTinaProjectDetail(slug: string) {
   const staticProject = getProject(slug);
@@ -19,7 +19,7 @@ export function useTinaProjectDetail(slug: string) {
   const [fetched, setFetched] = useState(false);
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || !shouldFetchTina()) return;
     client.queries
       .project({ relativePath: `${slug}.json` })
       .then((res: any) => {
@@ -85,8 +85,8 @@ export function useTinaProjectsList() {
   const [fetched, setFetched] = useState(false);
 
   useEffect(() => {
-    client.queries
-      .projectConnection()
+    if (!shouldFetchTina()) return;
+    sharedQuery<any>("projects", () => client.queries.projectConnection() as any)
       .then((res: any) => {
         setQueryResult(res);
         setFetched(true);
