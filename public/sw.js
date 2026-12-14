@@ -14,6 +14,9 @@ const shouldSkipRequest = (request) => {
 
   return (
     request.method !== 'GET' ||
+    // Video is fetched in byte ranges, and a partial (206) response cannot be cached.
+    request.headers.has('range') ||
+    request.destination === 'video' ||
     url.searchParams.has('_rsc') ||
     request.headers.has('RSC') ||
     url.pathname.endsWith('.txt') ||

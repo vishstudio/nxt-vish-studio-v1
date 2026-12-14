@@ -44,6 +44,8 @@ const getVisibility = (angle: number, isCopy: boolean) => {
   } as const;
 };
 
+const isVideoUrl = (url: string) => /\.(mp4|webm|m4v|mov|ogg)($|[?#])/i.test(url);
+
 const getLinkLabel = (item: HeroGalleryItem) => {
   const page = item.href.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') ?? 'home';
   return `${item.alt ? `${item.alt}. ` : ''}Open the ${page} page`;
@@ -72,12 +74,25 @@ export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryPro
   const copies = visibleItems.length ? Math.ceil(minSlots / visibleItems.length) : 0;
   const slots = Array.from({ length: copies }, () => visibleItems).flat();
 
+  // Videos only run where they can be seen, and stop with the gallery or for reduced motion.
+  const isMoving = isInView && !shouldReduceMotion && !isPaused;
+  const playVideo = (card: HTMLElement, shouldPlay: boolean) => {
+    const video = card.querySelector('video');
+    // Only act on a change: this runs every frame, and a blocked play() must not be retried each time.
+    if (!video || video.dataset.playing === String(shouldPlay)) return;
+    video.dataset.playing = String(shouldPlay);
+    if (shouldPlay) video.play().catch(() => {});
+    else video.pause();
+  };
+
   const paint = () => {
     cardRefs.current.slice(0, slots.length).forEach((card, index) => {
       if (!card) return;
       const angle = getAngle(index, rotation.current, step, slots.length);
       card.style.transform = getTransform(angle);
-      Object.assign(card.style, getVisibility(angle, index >= visibleItems.length));
+      const visibility = getVisibility(angle, index >= visibleItems.length);
+      Object.assign(card.style, visibility);
+      playVideo(card, isMoving && visibility.opacity === '1');
     });
   };
 
@@ -175,9 +190,23 @@ export const HeroGallery = ({ items, tinaField, itemTinaFields }: HeroGalleryPro
         {slots.map((item, index) => {
           const isCopy = index >= visibleItems.length;
           const angle = getAngle(index, rotation.current, step, slots.length);
-          const card = (
+          const src = getImageUrl(item.image);
+          const card = isVideoUrl(src) ? (
+            <video
+              // The fragment makes browsers show the first frame before playback starts.
+              src={`${src}#t=0.001`}
+              data-tina-field={item.editField}
+              aria-label={isCopy ? undefined : item.alt || undefined}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              disablePictureInPicture
+              className="size-full object-cover"
+            />
+          ) : (
             <img
-              src={getImageUrl(item.image)}
+              src={src}
               data-tina-field={item.editField}
               alt={isCopy ? '' : item.alt}
               draggable={false}

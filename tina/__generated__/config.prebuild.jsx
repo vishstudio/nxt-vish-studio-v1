@@ -130,13 +130,13 @@ var home = {
     {
       type: "object",
       name: "heroGallery",
-      label: "Hero Image Gallery",
-      description: "Curved image row under the headline. Portrait 3:4 images work best (e.g. 600 x 800).",
+      label: "Hero Gallery",
+      description: "Curved row under the headline. Portrait 3:4 images or short looping videos (MP4 or WebM, under 5 MB; they play without sound).",
       list: true,
       ui: { itemProps: (item) => ({ label: item?.alt || "Image" }) },
       fields: [
-        { type: "image", name: "image", label: "Image" },
-        text("alt", "Image Alt Text"),
+        { type: "image", name: "image", label: "Image or Video" },
+        text("alt", "Alt Text", "Describes the image or video"),
         text("href", "Link", "Optional internal path, e.g. /projects")
       ]
     },
