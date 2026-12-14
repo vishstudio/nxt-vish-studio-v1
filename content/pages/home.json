@@ -20,6 +20,9 @@
       "href": "/projects"
     },
     {
+      "image": "/uploads/ss-pro.jpg"
+    },
+    {
       "image": "/uploads/assets/img/hero/services.jpg",
       "alt": "Team reviewing project documents around a table",
       "href": "/services"
@@ -55,7 +58,7 @@
       "href": "/about"
     },
     {
-      "image": "/uploads/ss-pro.jpg"
+      "image": "/uploads/Document.jpg"
     }
   ],
   "heroSignals": [
