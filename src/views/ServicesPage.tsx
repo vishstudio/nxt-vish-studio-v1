@@ -16,7 +16,7 @@ export const ServicesPage = () => {
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
-        backgroundImage="/assets/img/services-hero.jpg"
+        backgroundImage="/uploads/assets/img/services-hero.jpg"
         title={
           <h1 className="font-display text-6xl md:text-8xl lg:text-9xl font-medium tracking-tight leading-[0.95] text-white mb-12">
             <motion.span

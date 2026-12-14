@@ -8,7 +8,7 @@
     "Logo Design",
     "Marketing"
   ],
-  "image": "/assets/img/branding/branding-nibble.png",
+  "image": "/uploads/assets/img/branding/branding-nibble.png",
   "year": "2026",
   "order": 4,
   "featuredOnHome": true,
@@ -19,6 +19,6 @@
   "strategy": "We established a rounded, expressive visual language with a clear hierarchy, memorable iconography, and a flexible palette that brings each flavour and campaign to life.",
   "solution": "The finished brand gives Nibble a cohesive visual foundation across its logo, packaging, digital presence, and promotional assets, making every customer touchpoint feel recognisably Nibble.",
   "gallery": [
-    "/assets/img/branding/branding-nibble.png"
+    "/uploads/assets/img/branding/branding-nibble.png"
   ]
 }

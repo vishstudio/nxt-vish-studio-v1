@@ -9,10 +9,7 @@
   "heroTitleLine2": "built for You",
   "heroSubtext": "No hidden fees. No surprises. Choose a plan that fits your goals and let's build something great together.",
   "heroBackgroundImage": "",
-  "heroBackgroundImageUrl": "/assets/img/pricing-hero.avif",
-  "sectionLabel": "Pricing",
-  "sectionHeading": "Choose your plan",
-  "sectionSubtext": "Browse starting scopes for every VISH Studio service. Final pricing is confirmed around your goals, requirements, and delivery timeline.",
+  "heroBackgroundImageUrl": "/uploads/assets/img/pricing-hero.avif",
   "pricingCategories": [
     {
       "label": "Websites",
@@ -28,11 +25,6 @@
           "delivery": "4–7 business days",
           "tagline": "A focused, conversion-ready website for getting online quickly.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Single-page website",
             "Mobile responsive layout",
@@ -54,11 +46,6 @@
           "delivery": "7–13 business days",
           "tagline": "A polished multi-page website for brands ready to grow online.",
           "featured": true,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Up to 5 pages",
             "Custom design system",
@@ -80,11 +67,6 @@
           "delivery": "2–4 weeks",
           "tagline": "A premium web system engineered for credibility, SEO, and scale.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Up to 10 pages",
             "Premium custom design",
@@ -160,11 +142,6 @@
           "delivery": "4–6 weeks",
           "tagline": "A focused mobile app prototype for validating a core product flow.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23059368556"
-          },
           "features": [
             "Single core app flow",
             "Mobile-first interface design",
@@ -186,11 +163,6 @@
           "delivery": "7–10 weeks",
           "tagline": "A polished mobile application for authenticated customer or team workflows.",
           "featured": true,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23059368556"
-          },
           "features": [
             "Custom app interface system",
             "Authentication and user profiles",
@@ -214,11 +186,6 @@
           "delivery": "10–16+ weeks",
           "tagline": "A scalable mobile product build with advanced workflows and growth-ready architecture.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23059368556"
-          },
           "features": [
             "Full product architecture",
             "Complex app workflows",
@@ -297,11 +264,6 @@
           "delivery": "4–6 weeks",
           "tagline": "A focused custom tool to automate one high-value workflow.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Single workflow application",
             "Responsive React interface",
@@ -322,11 +284,6 @@
           "delivery": "5–8 weeks",
           "tagline": "A scalable web app foundation with authenticated workflows.",
           "featured": true,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Custom React or Next.js app",
             "Authentication flow",
@@ -347,11 +304,6 @@
           "delivery": "8–12+ weeks",
           "tagline": "A production-grade software build for serious operational scale.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23059368556"
-          },
           "features": [
             "Custom product architecture",
             "Advanced user roles",
@@ -427,11 +379,6 @@
           "delivery": "5–8 business days",
           "tagline": "A lean brand identity foundation for clear market presence.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Logo refinement or starter mark",
             "Core color palette",
@@ -452,11 +399,6 @@
           "delivery": "2–3 weeks",
           "tagline": "A complete visual identity system for a more premium brand presence.",
           "featured": true,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Primary and secondary logo system",
             "Visual identity direction",
@@ -477,11 +419,6 @@
           "delivery": "3–6 weeks",
           "tagline": "A strategic brand architecture package for scaling companies.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "phone",
-            "linkValue": "23057099969"
-          },
           "features": [
             "Brand strategy workshop",
             "Complete identity system",
@@ -557,11 +494,6 @@
           "delivery": "Scoped after discovery",
           "tagline": "A tailored social media marketing plan built around your audience, channels, campaign needs, and growth targets.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "internal",
-            "linkValue": "/book-call"
-          },
           "features": [
             "Channel and audience strategy",
             "Content and campaign planning",
@@ -588,11 +520,6 @@
           "delivery": "Scoped after discovery",
           "tagline": "A product roadmap and delivery scope shaped around your users, core workflows, subscriptions, and launch priorities.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "internal",
-            "linkValue": "/book-call"
-          },
           "features": [
             "Product architecture",
             "User roles and workflows",
@@ -619,11 +546,6 @@
           "delivery": "Scoped after discovery",
           "tagline": "A launch-ready website template adapted to your brand, content, required pages, and conversion journey.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "internal",
-            "linkValue": "/book-call"
-          },
           "features": [
             "Template selection",
             "Brand and content adaptation",
@@ -650,11 +572,6 @@
           "delivery": "Scoped after discovery",
           "tagline": "A practical AI integration or automation plan shaped around your current tools, operational bottlenecks, and approval paths.",
           "featured": false,
-          "ctaLabel": "Schedule a Free Call",
-          "ctaLink": {
-            "linkType": "internal",
-            "linkValue": "/book-call"
-          },
           "features": [
             "Workflow audit",
             "AI integration design",
@@ -675,9 +592,6 @@
   "customCtaHref": "/book-call",
   "labels": {
     "mostPopular": "Most Popular",
-    "choosePlan": "Choose Plan",
-    "viewAllPlans": "View all plans",
-    "carePlanPrefix": "Care plan",
     "bestForPrefix": "Best for",
     "revisionsPrefix": "Revisions",
     "careLabel": "Care Plans",

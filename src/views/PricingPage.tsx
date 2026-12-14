@@ -149,12 +149,12 @@ const PackageRow = ({
         </p>
         {plan.bestFor && (
           <p className="mt-4 max-w-sm font-mono text-xs leading-relaxed text-gray-500">
-            Best for: {plan.bestFor}
+            {labels.bestForPrefix}: {plan.bestFor}
           </p>
         )}
         {plan.revisions && (
           <p className="mt-2 font-mono text-xs leading-relaxed text-gray-500">
-            Revisions: {plan.revisions}
+            {labels.revisionsPrefix}: {plan.revisions}
           </p>
         )}
       </div>

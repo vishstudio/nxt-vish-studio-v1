@@ -18,13 +18,6 @@ function mapPricingPlan(p: any) {
     delivery: p?.delivery ?? "",
     tagline: p?.tagline ?? "",
     featured: p?.featured ?? false,
-    ctaLabel: p?.ctaLabel ?? "",
-    ctaLink: p?.ctaLink
-      ? {
-          linkType: (p.ctaLink.linkType ?? "internal") as CtaLinkType,
-          linkValue: p.ctaLink.linkValue ?? "",
-        }
-      : { linkType: "url" as CtaLinkType, linkValue: p?.ctaHref ?? "" },
     features: (p?.features ?? []).filter(Boolean),
     carePlan: p?.carePlan
       ? {
@@ -76,9 +69,6 @@ export function useTinaPricing() {
         heroSubtext: qd.page.heroSubtext ?? "",
         heroBackgroundImage: qd.page.heroBackgroundImage ?? "",
         heroBackgroundImageUrl: qd.page.heroBackgroundImageUrl ?? "",
-        sectionLabel: qd.page.sectionLabel ?? "",
-        sectionHeading: qd.page.sectionHeading ?? "",
-        sectionSubtext: qd.page.sectionSubtext ?? "",
         pricingCategories: (qd.page.pricingCategories ?? [])
           .map((category: any) => ({
             label: category?.label ?? "",

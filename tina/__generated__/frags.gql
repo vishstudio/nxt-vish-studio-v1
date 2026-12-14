@@ -16,20 +16,8 @@ fragment PageParts on Page {
       alt
       href
     }
-    heroSignals {
-      __typename
-      label
-      icon
-    }
     heroPrimaryCtaLabel
     heroSecondaryCtaLabel
-    heroCapabilityLabel
-    heroCapabilityHeading
-    heroCapabilityItems {
-      __typename
-      label
-      icon
-    }
     heroStats {
       __typename
       label
@@ -45,9 +33,6 @@ fragment PageParts on Page {
       imageAlt
       href
     }
-    aboutHeading
-    aboutParagraph1
-    aboutParagraph2
     projectsLabel
     projectsHeading
     projectsDescription
@@ -110,28 +95,14 @@ fragment PageParts on Page {
       items
       ctaLabel
     }
-    showcase {
-      __typename
-      label
-      heading
-      description
-      listLabel
-      coversLabel
-      focusLabel
-    }
     explorer {
       __typename
       label
       heading
       description
-      listLabel
-      listPrompt
-      allServicesLabel
-      selectedLabel
       planLabel
       scopeLabel
       ctaLabel
-      imageLabel
     }
   }
   ... on PageServicePage {
@@ -236,9 +207,6 @@ fragment PageParts on Page {
     heroSubtext
     heroBackgroundImage
     heroBackgroundImageUrl
-    sectionLabel
-    sectionHeading
-    sectionSubtext
     pricingCategories {
       __typename
       label
@@ -255,12 +223,6 @@ fragment PageParts on Page {
         delivery
         tagline
         featured
-        ctaLabel
-        ctaLink {
-          __typename
-          linkType
-          linkValue
-        }
         features
         carePlan {
           __typename
@@ -296,9 +258,6 @@ fragment PageParts on Page {
     labels {
       __typename
       mostPopular
-      choosePlan
-      viewAllPlans
-      carePlanPrefix
       bestForPrefix
       revisionsPrefix
       careLabel
@@ -321,7 +280,6 @@ fragment PageParts on Page {
     heroLabel
     heading
     subtext
-    viewAllLabel
     emptyMessage
     testimonials {
       __typename
@@ -569,9 +527,6 @@ fragment SiteSettingsParts on SiteSettings {
     }
     servicesMenu {
       __typename
-      label
-      heading
-      description
       overviewLabel
       overviewDescription
       items {
@@ -627,7 +582,6 @@ fragment SiteSettingsParts on SiteSettings {
       name
       role
       image
-      bio
       order
     }
   }
@@ -692,15 +646,6 @@ fragment SiteSettingsParts on SiteSettings {
     successMessage
     closeLabel
     errorMessage
-  }
-  pricingChoice {
-    __typename
-    eyebrow
-    heading
-    body
-    scheduleLabel
-    startLabel
-    backLabel
   }
   errorPage {
     __typename

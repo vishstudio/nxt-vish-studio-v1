@@ -59,8 +59,6 @@ export interface PricingPlan {
   delivery: string;
   tagline: string;
   featured: boolean;
-  ctaLabel: string;
-  ctaLink: CtaLink;
   features: string[];
   carePlan?: PricingCarePlan;
   bestFor: string;
@@ -77,9 +75,6 @@ export interface PricingCategory {
 
 export interface PricingLabels {
   mostPopular: string;
-  choosePlan: string;
-  viewAllPlans: string;
-  carePlanPrefix: string;
   bestForPrefix: string;
   revisionsPrefix: string;
   careLabel: string;
@@ -106,9 +101,6 @@ export interface PricingPageContent {
   heroSubtext: string;
   heroBackgroundImage: string;
   heroBackgroundImageUrl: string;
-  sectionLabel: string;
-  sectionHeading: string;
-  sectionSubtext: string;
   pricingCategories: PricingCategory[];
   customLabel: string;
   customDescription: string;
@@ -127,10 +119,6 @@ interface PricingPlanJson {
   delivery: string;
   tagline: string;
   featured?: boolean;
-  ctaLabel: string;
-  ctaLink?: { linkType?: string; linkValue?: string };
-  /** @deprecated use ctaLink */
-  ctaHref?: string;
   features?: string[];
   carePlan?: Partial<PricingCarePlan>;
   bestFor?: string;
@@ -146,9 +134,6 @@ interface PricingPageJson {
   heroSubtext: string;
   heroBackgroundImage?: string;
   heroBackgroundImageUrl?: string;
-  sectionLabel: string;
-  sectionHeading: string;
-  sectionSubtext: string;
   pricingCategories?: {
     label?: string;
     slug?: string;
@@ -176,13 +161,6 @@ function mapPricingPlan(p: PricingPlanJson): PricingPlan {
     delivery: p.delivery ?? "",
     tagline: p.tagline ?? "",
     featured: p.featured ?? false,
-    ctaLabel: p.ctaLabel ?? "",
-    ctaLink: p.ctaLink
-      ? {
-          linkType: (p.ctaLink.linkType ?? "internal") as CtaLinkType,
-          linkValue: p.ctaLink.linkValue ?? "",
-        }
-      : { linkType: "url" as CtaLinkType, linkValue: p.ctaHref ?? "" },
     features: (p.features ?? []).filter(Boolean),
     carePlan: p.carePlan
       ? {
@@ -248,9 +226,6 @@ export function getPricingPage(): PricingPageContent {
     heroSubtext: raw.heroSubtext ?? "",
     heroBackgroundImage: raw.heroBackgroundImage ?? "",
     heroBackgroundImageUrl: raw.heroBackgroundImageUrl ?? "",
-    sectionLabel: raw.sectionLabel ?? "",
-    sectionHeading: raw.sectionHeading ?? "",
-    sectionSubtext: raw.sectionSubtext ?? "",
     pricingCategories,
     customLabel: raw.customLabel ?? "",
     customDescription: raw.customDescription ?? "",

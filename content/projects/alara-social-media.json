@@ -7,7 +7,7 @@
   "techStack": [
     "Marketing"
   ],
-  "image": "/assets/img/social/social-alara.png",
+  "image": "/uploads/assets/img/social/social-alara.png",
   "year": "2026",
   "order": 2,
   "featuredOnHome": true,
@@ -18,6 +18,6 @@
   "strategy": "We built a modular visual language around the brand palette, typography, photography, and supporting graphic elements. This lets each post feel distinct while keeping the full feed immediately identifiable as Alara.",
   "solution": "The resulting social system gives Alara a polished foundation for ongoing content. It demonstrates a clear visual rhythm across education, portfolio work, service messages, and studio storytelling.",
   "gallery": [
-    "/assets/img/social/social-alara.png"
+    "/uploads/assets/img/social/social-alara.png"
   ]
 }

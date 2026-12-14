@@ -9,10 +9,8 @@ import { Navbar } from '../components/navbar/navbar';
 import { Hero } from '../components/hero/hero';
 import { ServiceCarousel } from '../components/service-carousel/service-carousel';
 import { getServicesPage, getSiteSettings } from '../lib/content';
-import { RecentProjectStrip } from '../components/recent-project-strip/recent-project-strip';
 import { HomeImpact } from '../components/home-impact/home-impact';
 import { Team } from '../components/team/team';
-import { Services } from '../components/services/services';
 import { Process } from '../components/process/process';
 import { Projects } from '../components/projects/projects';
 import { ProjectsCta } from '../components/projects-cta/projects-cta';
@@ -40,7 +38,7 @@ const homePageJsonLd = {
       name: 'VISH Studio',
       url: 'https://vish.studio/',
       logo: 'https://vish.studio/assets/icon.svg',
-      image: 'https://vish.studio/assets/img/services-hero.jpg',
+      image: 'https://vish.studio/uploads/assets/img/services-hero.jpg',
       description: siteSettings.business.description,
       email: siteSettings.email,
       telephone: siteSettings.phoneLink.replace('tel:', ''),
@@ -83,8 +81,8 @@ const homePageJsonLd = {
 };
 
 const homeCtaBackgroundImages = [
-  '/assets/img/home-cta-1.avif',
-  '/assets/img/home-cta-2.avif',
+  '/uploads/assets/img/home-cta-1.avif',
+  '/uploads/assets/img/home-cta-2.avif',
 ];
 
 export const Home = () => {
@@ -101,8 +99,6 @@ export const Home = () => {
         <Hero />
         <HomeImpact />
         <ServiceCarousel />
-        {/* <Services />
-        <RecentProjectStrip /> */}
         <ProjectsCta index={0} backgroundImage={homeCtaBackgroundImages[0]} />
         <Process />
         <Projects />

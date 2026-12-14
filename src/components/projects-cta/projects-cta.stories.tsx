@@ -12,6 +12,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     index: 0,
-    backgroundImage: '/assets/img/home-cta-1.avif',
+    backgroundImage: '/uploads/assets/img/home-cta-1.avif',
   },
 };

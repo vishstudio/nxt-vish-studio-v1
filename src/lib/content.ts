@@ -54,9 +54,6 @@ export interface NavigationSettings {
   ctaShortLabel: string;
   links: NavigationLink[];
   servicesMenu: {
-    label: string;
-    heading: string;
-    description: string;
     overviewLabel: string;
     overviewDescription: string;
     items: ServiceMenuItem[];
@@ -88,7 +85,6 @@ export interface TeamMember {
   name: string;
   role: string;
   image: string;
-  bio: string;
   order: number;
 }
 
@@ -163,14 +159,6 @@ export interface SiteSettings {
     successMessage: string;
     closeLabel: string;
     errorMessage: string;
-  };
-  pricingChoice: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    scheduleLabel: string;
-    startLabel: string;
-    backLabel: string;
   };
   errorPage: {
     heading: string;
@@ -257,16 +245,9 @@ export interface HomePageContent {
   heroTypingPrefix: string;
   heroTypingPhrases: string[];
   heroDescription: string;
-  heroSignals: IconItem[];
   heroPrimaryCtaLabel: string;
   heroSecondaryCtaLabel: string;
-  heroCapabilityLabel: string;
-  heroCapabilityHeading: string;
-  heroCapabilityItems: IconItem[];
   heroStats: HeroStat[];
-  aboutHeading: string;
-  aboutParagraph1: string;
-  aboutParagraph2: string;
   projectsLabel: string;
   projectsHeading: string;
   projectsDescription: string;
@@ -328,27 +309,13 @@ export interface ServiceCategory {
   ctaLabel?: string;
 }
 
-export interface ServiceShowcaseCopy {
-  label: string;
-  heading: string;
-  description: string;
-  listLabel: string;
-  coversLabel: string;
-  focusLabel: string;
-}
-
 export interface ServiceExplorerCopy {
   label: string;
   heading: string;
   description: string;
-  listLabel: string;
-  listPrompt: string;
-  allServicesLabel: string;
-  selectedLabel: string;
   planLabel: string;
   scopeLabel: string;
   ctaLabel: string;
-  imageLabel: string;
 }
 
 export interface ServicesPageContent {
@@ -357,7 +324,6 @@ export interface ServicesPageContent {
   heroTitleLine1: string;
   heroTitleLine2: string;
   categories: ServiceCategory[];
-  showcase: ServiceShowcaseCopy;
   explorer: ServiceExplorerCopy;
 }
 
@@ -442,7 +408,6 @@ export interface TestimonialsPageContent {
   heroLabel: string;
   heading: string;
   subtext: string;
-  viewAllLabel: string;
   emptyMessage: string;
   testimonials: Testimonial[];
 }

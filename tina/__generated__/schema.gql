@@ -107,16 +107,6 @@ type PageHomeHeroGallery {
   href: String
 }
 
-type PageHomeHeroSignals {
-  label: String
-  icon: String
-}
-
-type PageHomeHeroCapabilityItems {
-  label: String
-  icon: String
-}
-
 type PageHomeHeroStats {
   label: String!
   value: Float!
@@ -146,17 +136,10 @@ type PageHome implements Node & Document {
   heroTypingPhrases: [String]
   heroDescription: String
   heroGallery: [PageHomeHeroGallery]
-  heroSignals: [PageHomeHeroSignals]
   heroPrimaryCtaLabel: String
   heroSecondaryCtaLabel: String
-  heroCapabilityLabel: String
-  heroCapabilityHeading: String
-  heroCapabilityItems: [PageHomeHeroCapabilityItems]
   heroStats: [PageHomeHeroStats]
   serviceSlides: [PageHomeServiceSlides]
-  aboutHeading: String
-  aboutParagraph1: String
-  aboutParagraph2: String
   projectsLabel: String
   projectsHeading: String
   projectsDescription: String
@@ -219,27 +202,13 @@ type PageServicesCategories {
   ctaLabel: String
 }
 
-type PageServicesShowcase {
-  label: String
-  heading: String
-  description: String
-  listLabel: String
-  coversLabel: String
-  focusLabel: String
-}
-
 type PageServicesExplorer {
   label: String
   heading: String
   description: String
-  listLabel: String
-  listPrompt: String
-  allServicesLabel: String
-  selectedLabel: String
   planLabel: String
   scopeLabel: String
   ctaLabel: String
-  imageLabel: String
 }
 
 type PageServices implements Node & Document {
@@ -248,7 +217,6 @@ type PageServices implements Node & Document {
   heroTitleLine1: String
   heroTitleLine2: String
   categories: [PageServicesCategories]
-  showcase: PageServicesShowcase
   explorer: PageServicesExplorer
   id: ID!
   _sys: SystemInfo!
@@ -368,11 +336,6 @@ type PagePricingSeo {
   description: String
 }
 
-type PagePricingPricingCategoriesPlansCtaLink {
-  linkType: String
-  linkValue: String
-}
-
 type PagePricingPricingCategoriesPlansCarePlan {
   title: String
   price: String
@@ -392,8 +355,6 @@ type PagePricingPricingCategoriesPlans {
   delivery: String
   tagline: String
   featured: Boolean
-  ctaLabel: String
-  ctaLink: PagePricingPricingCategoriesPlansCtaLink
   features: [String]
   carePlan: PagePricingPricingCategoriesPlansCarePlan
   bestFor: String
@@ -425,9 +386,6 @@ type PagePricingPricingCategories {
 
 type PagePricingLabels {
   mostPopular: String
-  choosePlan: String
-  viewAllPlans: String
-  carePlanPrefix: String
   bestForPrefix: String
   revisionsPrefix: String
   careLabel: String
@@ -451,9 +409,6 @@ type PagePricing implements Node & Document {
   heroSubtext: String
   heroBackgroundImage: String
   heroBackgroundImageUrl: String
-  sectionLabel: String
-  sectionHeading: String
-  sectionSubtext: String
   pricingCategories: [PagePricingPricingCategories]
   customLabel: String
   customDescription: String
@@ -482,7 +437,6 @@ type PageTestimonials implements Node & Document {
   heroLabel: String
   heading: String
   subtext: String
-  viewAllLabel: String
   emptyMessage: String
   testimonials: [PageTestimonialsTestimonials]
   id: ID!
@@ -756,16 +710,6 @@ input PageHomeHeroGalleryFilter {
   href: StringFilter
 }
 
-input PageHomeHeroSignalsFilter {
-  label: StringFilter
-  icon: StringFilter
-}
-
-input PageHomeHeroCapabilityItemsFilter {
-  label: StringFilter
-  icon: StringFilter
-}
-
 input NumberFilter {
   lt: Float
   lte: Float
@@ -805,17 +749,10 @@ input PageHomeFilter {
   heroTypingPhrases: StringFilter
   heroDescription: StringFilter
   heroGallery: PageHomeHeroGalleryFilter
-  heroSignals: PageHomeHeroSignalsFilter
   heroPrimaryCtaLabel: StringFilter
   heroSecondaryCtaLabel: StringFilter
-  heroCapabilityLabel: StringFilter
-  heroCapabilityHeading: StringFilter
-  heroCapabilityItems: PageHomeHeroCapabilityItemsFilter
   heroStats: PageHomeHeroStatsFilter
   serviceSlides: PageHomeServiceSlidesFilter
-  aboutHeading: StringFilter
-  aboutParagraph1: StringFilter
-  aboutParagraph2: StringFilter
   projectsLabel: StringFilter
   projectsHeading: StringFilter
   projectsDescription: StringFilter
@@ -872,27 +809,13 @@ input PageServicesCategoriesFilter {
   ctaLabel: StringFilter
 }
 
-input PageServicesShowcaseFilter {
-  label: StringFilter
-  heading: StringFilter
-  description: StringFilter
-  listLabel: StringFilter
-  coversLabel: StringFilter
-  focusLabel: StringFilter
-}
-
 input PageServicesExplorerFilter {
   label: StringFilter
   heading: StringFilter
   description: StringFilter
-  listLabel: StringFilter
-  listPrompt: StringFilter
-  allServicesLabel: StringFilter
-  selectedLabel: StringFilter
   planLabel: StringFilter
   scopeLabel: StringFilter
   ctaLabel: StringFilter
-  imageLabel: StringFilter
 }
 
 input PageServicesFilter {
@@ -901,7 +824,6 @@ input PageServicesFilter {
   heroTitleLine1: StringFilter
   heroTitleLine2: StringFilter
   categories: PageServicesCategoriesFilter
-  showcase: PageServicesShowcaseFilter
   explorer: PageServicesExplorerFilter
 }
 
@@ -1014,11 +936,6 @@ input BooleanFilter {
   exists: Boolean
 }
 
-input PagePricingPricingCategoriesPlansCtaLinkFilter {
-  linkType: StringFilter
-  linkValue: StringFilter
-}
-
 input PagePricingPricingCategoriesPlansCarePlanFilter {
   title: StringFilter
   price: StringFilter
@@ -1038,8 +955,6 @@ input PagePricingPricingCategoriesPlansFilter {
   delivery: StringFilter
   tagline: StringFilter
   featured: BooleanFilter
-  ctaLabel: StringFilter
-  ctaLink: PagePricingPricingCategoriesPlansCtaLinkFilter
   features: StringFilter
   carePlan: PagePricingPricingCategoriesPlansCarePlanFilter
   bestFor: StringFilter
@@ -1071,9 +986,6 @@ input PagePricingPricingCategoriesFilter {
 
 input PagePricingLabelsFilter {
   mostPopular: StringFilter
-  choosePlan: StringFilter
-  viewAllPlans: StringFilter
-  carePlanPrefix: StringFilter
   bestForPrefix: StringFilter
   revisionsPrefix: StringFilter
   careLabel: StringFilter
@@ -1097,9 +1009,6 @@ input PagePricingFilter {
   heroSubtext: StringFilter
   heroBackgroundImage: ImageFilter
   heroBackgroundImageUrl: StringFilter
-  sectionLabel: StringFilter
-  sectionHeading: StringFilter
-  sectionSubtext: StringFilter
   pricingCategories: PagePricingPricingCategoriesFilter
   customLabel: StringFilter
   customDescription: StringFilter
@@ -1125,7 +1034,6 @@ input PageTestimonialsFilter {
   heroLabel: StringFilter
   heading: StringFilter
   subtext: StringFilter
-  viewAllLabel: StringFilter
   emptyMessage: StringFilter
   testimonials: PageTestimonialsTestimonialsFilter
 }
@@ -1401,9 +1309,6 @@ type SiteSettingsNavigationServicesMenuItems {
 }
 
 type SiteSettingsNavigationServicesMenu {
-  label: String
-  heading: String
-  description: String
   overviewLabel: String
   overviewDescription: String
   items: [SiteSettingsNavigationServicesMenuItems]
@@ -1456,7 +1361,6 @@ type SiteSettingsTeamMembers {
   name: String!
   role: String!
   image: String
-  bio: String
   order: Float
 }
 
@@ -1530,15 +1434,6 @@ type SiteSettingsContactForm {
   errorMessage: String
 }
 
-type SiteSettingsPricingChoice {
-  eyebrow: String
-  heading: String
-  body: String
-  scheduleLabel: String
-  startLabel: String
-  backLabel: String
-}
-
 type SiteSettingsErrorPage {
   heading: String
   message: String
@@ -1575,7 +1470,6 @@ type SiteSettings implements Node & Document {
   partners: SiteSettingsPartners
   business: SiteSettingsBusiness
   contactForm: SiteSettingsContactForm
-  pricingChoice: SiteSettingsPricingChoice
   errorPage: SiteSettingsErrorPage
   newsletterEmailLabel: String
   newsletterEmailPlaceholder: String
@@ -1609,9 +1503,6 @@ input SiteSettingsNavigationServicesMenuItemsFilter {
 }
 
 input SiteSettingsNavigationServicesMenuFilter {
-  label: StringFilter
-  heading: StringFilter
-  description: StringFilter
   overviewLabel: StringFilter
   overviewDescription: StringFilter
   items: SiteSettingsNavigationServicesMenuItemsFilter
@@ -1664,7 +1555,6 @@ input SiteSettingsTeamMembersFilter {
   name: StringFilter
   role: StringFilter
   image: StringFilter
-  bio: StringFilter
   order: NumberFilter
 }
 
@@ -1738,15 +1628,6 @@ input SiteSettingsContactFormFilter {
   errorMessage: StringFilter
 }
 
-input SiteSettingsPricingChoiceFilter {
-  eyebrow: StringFilter
-  heading: StringFilter
-  body: StringFilter
-  scheduleLabel: StringFilter
-  startLabel: StringFilter
-  backLabel: StringFilter
-}
-
 input SiteSettingsErrorPageFilter {
   heading: StringFilter
   message: StringFilter
@@ -1783,7 +1664,6 @@ input SiteSettingsFilter {
   partners: SiteSettingsPartnersFilter
   business: SiteSettingsBusinessFilter
   contactForm: SiteSettingsContactFormFilter
-  pricingChoice: SiteSettingsPricingChoiceFilter
   errorPage: SiteSettingsErrorPageFilter
   newsletterEmailLabel: StringFilter
   newsletterEmailPlaceholder: StringFilter
@@ -1901,16 +1781,6 @@ input PageHomeHeroGalleryMutation {
   href: String
 }
 
-input PageHomeHeroSignalsMutation {
-  label: String
-  icon: String
-}
-
-input PageHomeHeroCapabilityItemsMutation {
-  label: String
-  icon: String
-}
-
 input PageHomeHeroStatsMutation {
   label: String
   value: Float
@@ -1940,17 +1810,10 @@ input PageHomeMutation {
   heroTypingPhrases: [String]
   heroDescription: String
   heroGallery: [PageHomeHeroGalleryMutation]
-  heroSignals: [PageHomeHeroSignalsMutation]
   heroPrimaryCtaLabel: String
   heroSecondaryCtaLabel: String
-  heroCapabilityLabel: String
-  heroCapabilityHeading: String
-  heroCapabilityItems: [PageHomeHeroCapabilityItemsMutation]
   heroStats: [PageHomeHeroStatsMutation]
   serviceSlides: [PageHomeServiceSlidesMutation]
-  aboutHeading: String
-  aboutParagraph1: String
-  aboutParagraph2: String
   projectsLabel: String
   projectsHeading: String
   projectsDescription: String
@@ -2007,27 +1870,13 @@ input PageServicesCategoriesMutation {
   ctaLabel: String
 }
 
-input PageServicesShowcaseMutation {
-  label: String
-  heading: String
-  description: String
-  listLabel: String
-  coversLabel: String
-  focusLabel: String
-}
-
 input PageServicesExplorerMutation {
   label: String
   heading: String
   description: String
-  listLabel: String
-  listPrompt: String
-  allServicesLabel: String
-  selectedLabel: String
   planLabel: String
   scopeLabel: String
   ctaLabel: String
-  imageLabel: String
 }
 
 input PageServicesMutation {
@@ -2036,7 +1885,6 @@ input PageServicesMutation {
   heroTitleLine1: String
   heroTitleLine2: String
   categories: [PageServicesCategoriesMutation]
-  showcase: PageServicesShowcaseMutation
   explorer: PageServicesExplorerMutation
 }
 
@@ -2144,11 +1992,6 @@ input PagePricingSeoMutation {
   description: String
 }
 
-input PagePricingPricingCategoriesPlansCtaLinkMutation {
-  linkType: String
-  linkValue: String
-}
-
 input PagePricingPricingCategoriesPlansCarePlanMutation {
   title: String
   price: String
@@ -2168,8 +2011,6 @@ input PagePricingPricingCategoriesPlansMutation {
   delivery: String
   tagline: String
   featured: Boolean
-  ctaLabel: String
-  ctaLink: PagePricingPricingCategoriesPlansCtaLinkMutation
   features: [String]
   carePlan: PagePricingPricingCategoriesPlansCarePlanMutation
   bestFor: String
@@ -2201,9 +2042,6 @@ input PagePricingPricingCategoriesMutation {
 
 input PagePricingLabelsMutation {
   mostPopular: String
-  choosePlan: String
-  viewAllPlans: String
-  carePlanPrefix: String
   bestForPrefix: String
   revisionsPrefix: String
   careLabel: String
@@ -2227,9 +2065,6 @@ input PagePricingMutation {
   heroSubtext: String
   heroBackgroundImage: String
   heroBackgroundImageUrl: String
-  sectionLabel: String
-  sectionHeading: String
-  sectionSubtext: String
   pricingCategories: [PagePricingPricingCategoriesMutation]
   customLabel: String
   customDescription: String
@@ -2255,7 +2090,6 @@ input PageTestimonialsMutation {
   heroLabel: String
   heading: String
   subtext: String
-  viewAllLabel: String
   emptyMessage: String
   testimonials: [PageTestimonialsTestimonialsMutation]
 }
@@ -2520,9 +2354,6 @@ input SiteSettingsNavigationServicesMenuItemsMutation {
 }
 
 input SiteSettingsNavigationServicesMenuMutation {
-  label: String
-  heading: String
-  description: String
   overviewLabel: String
   overviewDescription: String
   items: [SiteSettingsNavigationServicesMenuItemsMutation]
@@ -2575,7 +2406,6 @@ input SiteSettingsTeamMembersMutation {
   name: String
   role: String
   image: String
-  bio: String
   order: Float
 }
 
@@ -2649,15 +2479,6 @@ input SiteSettingsContactFormMutation {
   errorMessage: String
 }
 
-input SiteSettingsPricingChoiceMutation {
-  eyebrow: String
-  heading: String
-  body: String
-  scheduleLabel: String
-  startLabel: String
-  backLabel: String
-}
-
 input SiteSettingsErrorPageMutation {
   heading: String
   message: String
@@ -2694,7 +2515,6 @@ input SiteSettingsMutation {
   partners: SiteSettingsPartnersMutation
   business: SiteSettingsBusinessMutation
   contactForm: SiteSettingsContactFormMutation
-  pricingChoice: SiteSettingsPricingChoiceMutation
   errorPage: SiteSettingsErrorPageMutation
   newsletterEmailLabel: String
   newsletterEmailPlaceholder: String

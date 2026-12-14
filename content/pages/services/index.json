@@ -11,7 +11,7 @@
     {
       "category": "Social Media Marketing",
       "description": "We plan and create your social media posts and campaigns so people notice you and keep coming back. Ideal if you want to be active online without doing it all yourself.",
-      "image": "/assets/img/social/social-nibble.png",
+      "image": "/uploads/assets/img/social/social-nibble.png",
       "imageAlt": "Nibble social media management work",
       "plan": [
         "We learn who your customers are and what you want to achieve",
@@ -32,7 +32,7 @@
     {
       "category": "SaaS Products",
       "description": "We build online software that customers sign up for and pay for monthly. Ideal if you have a product idea and need it designed, built and ready to launch.",
-      "image": "/assets/img/pricing-hero.avif",
+      "image": "/uploads/assets/img/pricing-hero.avif",
       "imageAlt": "SaaS product interface and planning workspace",
       "plan": [
         "We define who the product is for and what it must do first",
@@ -53,7 +53,7 @@
     {
       "category": "Websites",
       "description": "A website that explains what you do, builds trust and turns visitors into enquiries or sales. Ideal if you need a new site, a rebuild, or a page for one campaign.",
-      "image": "/assets/img/services-hero.jpg",
+      "image": "/uploads/assets/img/services-hero.jpg",
       "imageAlt": "ImaginePlus Ltd website work on screen",
       "plan": [
         "We learn about your business, customers and goals",
@@ -74,7 +74,7 @@
     {
       "category": "Website Templates",
       "description": "Professionally designed website templates you can launch quickly at a lower cost. Ideal if you need to get online fast and still look polished.",
-      "image": "/assets/img/projects-hero.avif",
+      "image": "/uploads/assets/img/projects-hero.avif",
       "imageAlt": "Moris Metrics website template work on screen",
       "plan": [
         "You choose the template that fits your business",
@@ -95,7 +95,7 @@
     {
       "category": "Softwares",
       "description": "Custom software that replaces spreadsheets, paperwork and manual steps in your business. Ideal if your team repeats the same tasks every day.",
-      "image": "/assets/img/home-cta-2.avif",
+      "image": "/uploads/assets/img/home-cta-2.avif",
       "imageAlt": "Custom business software workspace",
       "plan": [
         "We list the manual work that costs you the most time",
@@ -116,7 +116,7 @@
     {
       "category": "Mobile Apps",
       "description": "Apps for iPhone and Android that your customers or team use every day. Ideal for bookings, customer accounts, or tools for staff on the move.",
-      "image": "/assets/img/home-cta-1.avif",
+      "image": "/uploads/assets/img/home-cta-1.avif",
       "imageAlt": "Mobile product interface concept",
       "plan": [
         "We define who will use the app and what they need to do",
@@ -137,7 +137,7 @@
     {
       "category": "Branding",
       "description": "Your name, logo, colours and style, so your business looks professional and is easy to remember. Ideal for new businesses or a refresh.",
-      "image": "/assets/img/branding/branding-alara.png",
+      "image": "/uploads/assets/img/branding/branding-alara.png",
       "imageAlt": "Alara brand identity work",
       "plan": [
         "We learn what your business stands for and who it serves",
@@ -158,7 +158,7 @@
     {
       "category": "AI Integrations & Automations",
       "description": "We connect AI and your existing tools so routine work happens on its own. Ideal for answering questions, sorting enquiries, processing documents, or reporting.",
-      "image": "/assets/img/services-section.jpg",
+      "image": "/uploads/assets/img/services-section.jpg",
       "imageAlt": "AI automation workflow and integrated tools",
       "plan": [
         "We review the repetitive tasks and tools you use today",
@@ -177,25 +177,12 @@
       "ctaLabel": "Explore AI automations"
     }
   ],
-  "showcase": {
-    "label": "All services",
-    "heading": "Find the service that fits what you need",
-    "description": "Pick a service to see what is included and how we work with you. It moves on by itself if you leave it.",
-    "listLabel": "Our services",
-    "coversLabel": "What it is",
-    "focusLabel": "Includes"
-  },
   "explorer": {
     "label": "All services",
     "heading": "Find the service that fits what you need",
     "description": "Everything we offer, in one place. See what each service is, what you get, and the steps we follow from first call to launch.",
-    "listLabel": "Our services",
-    "listPrompt": "Everything we offer",
-    "allServicesLabel": "All services",
-    "selectedLabel": "Selected service",
     "planLabel": "How it works",
     "scopeLabel": "What you get",
-    "ctaLabel": "Book a free call",
-    "imageLabel": "How it works"
+    "ctaLabel": "Book a free call"
   }
 }

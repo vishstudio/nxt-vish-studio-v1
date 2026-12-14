@@ -24,7 +24,7 @@ export const SaasProductsPage = () => {
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
-        backgroundImage="/assets/img/services-hero.jpg"
+        backgroundImage="/uploads/assets/img/services-hero.jpg"
         backgroundImageClassName="object-[58%_50%]"
         contentParallax
         title={

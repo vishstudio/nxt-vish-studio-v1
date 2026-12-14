@@ -13,7 +13,7 @@ export const HomeImpact = () => {
   return (
     <section className="home-impact relative overflow-hidden bg-vish-bg px-6 py-20 text-white md:px-12 md:py-28" aria-labelledby="home-impact-title">
       <img
-        src="/assets/img/about-studio.jpg"
+        src="/uploads/assets/img/about-studio.jpg"
         alt=""
         className="absolute -top-[10%] left-0 h-[120%] w-full object-cover opacity-30 grayscale"
         aria-hidden="true"

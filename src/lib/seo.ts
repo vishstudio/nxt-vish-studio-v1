@@ -4,7 +4,7 @@ import type { PageSeo } from "./content";
 export const SITE_URL = "https://vish.studio";
 export const SITE_NAME = "VISH Studio";
 /** Default social share image (absolute URL is built from `metadataBase`). */
-export const DEFAULT_OG_IMAGE = "/assets/img/services-hero.jpg";
+export const DEFAULT_OG_IMAGE = "/uploads/assets/img/services-hero.jpg";
 
 /**
  * Builds route metadata from a page document's CMS-managed `seo` object.

@@ -88,9 +88,6 @@ export const siteSettingsCollection: Collection = {
           name: "servicesMenu",
           label: "Services Menu",
           fields: [
-            text("label", "Label", "Not shown in the current menu."),
-            text("heading", "Heading", "Not shown in the current menu."),
-            textarea("description", "Description", "Not shown in the current menu."),
             text("overviewLabel", "Overview Link Label"),
             text("overviewDescription", "Overview Link Description"),
             {
@@ -166,7 +163,6 @@ export const siteSettingsCollection: Collection = {
             { type: "string", name: "name", label: "Name", required: true },
             { type: "string", name: "role", label: "Role", required: true },
             text("image", "Photo URL", "Local path such as /assets/img/team/name.jpg or a full image URL."),
-            textarea("bio", "Bio"),
             { type: "number", name: "order", label: "Display Order" },
           ],
         },
@@ -264,19 +260,6 @@ export const siteSettingsCollection: Collection = {
         textarea("successMessage", "Success Message"),
         text("closeLabel", "Close Button"),
         textarea("errorMessage", "Error Message"),
-      ],
-    },
-    {
-      type: "object",
-      name: "pricingChoice",
-      label: "Pricing Plan Popup",
-      fields: [
-        text("eyebrow", "Small Label"),
-        text("heading", "Heading"),
-        textarea("body", "Body", "Use {plan} where the plan name should appear."),
-        text("scheduleLabel", "Call Button"),
-        text("startLabel", "Project Button"),
-        text("backLabel", "Back Button"),
       ],
     },
     {

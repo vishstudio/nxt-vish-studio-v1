@@ -56,29 +56,25 @@
       {
         "name": "Vishroy Seenarain",
         "role": "CEO & Creative Director",
-        "image": "/assets/img/team/vishroy.jpg",
-        "bio": "Leading the vision with a passion for minimalist design and functional aesthetics.",
+        "image": "/uploads/assets/img/team/vishroy.jpg",
         "order": 1
       },
       {
         "name": "Divesh Heeramun",
         "role": "CTO & Head of Engineering",
-        "image": "/assets/img/team/divesh.jpg",
-        "bio": "Architecting robust and scalable digital solutions.",
+        "image": "/uploads/assets/img/team/divesh.jpg",
         "order": 2
       },
       {
         "name": "Pravesh Boodhoo",
         "role": "COO & AI Specialist",
-        "image": "/assets/img/team/pravesh.jpg",
-        "bio": "Designing practical AI workflows and intelligent product systems.",
+        "image": "/uploads/assets/img/team/pravesh.jpg",
         "order": 3
       },
       {
         "name": "Alice Antoinette",
         "role": "Lead Creative designer & Social Media Manager",
-        "image": "/assets/img/team/alice-antoinette.jpeg",
-        "bio": "",
+        "image": "/uploads/assets/img/team/alice-antoinette.jpeg",
         "order": 4
       }
     ]
@@ -195,9 +191,6 @@
       }
     ],
     "servicesMenu": {
-      "label": "Service tracks",
-      "heading": "Build the part of your business that matters next",
-      "description": "Strategy, design, and technology assembled around your next move.",
       "overviewLabel": "See all services",
       "overviewDescription": "Full service overview",
       "items": [
@@ -392,14 +385,6 @@
     "successMessage": "Thank you for reaching out. We will get back to you shortly.",
     "closeLabel": "Close",
     "errorMessage": "We could not send your message. Please try again."
-  },
-  "pricingChoice": {
-    "eyebrow": "Choose next step",
-    "heading": "How would you like to continue",
-    "body": "You selected the {plan} plan. Schedule a quick strategy call if you want guidance, or start the full project brief if you already know the scope.",
-    "scheduleLabel": "Schedule a Free Call",
-    "startLabel": "Start a Project",
-    "backLabel": "Back to pricing"
   },
   "errorPage": {
     "heading": "Something went wrong",

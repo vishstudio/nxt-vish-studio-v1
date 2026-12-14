@@ -15,8 +15,8 @@ export const ProjectsPage = () => {
   const { data: projects } = useTinaProjectsList();
   const { data: content, tinaField } = useTinaPage('projects.json', getProjectsPage());
   const ctaBackgroundImages = [
-    '/assets/img/home-cta-1.avif',
-    '/assets/img/home-cta-2.avif',
+    '/uploads/assets/img/home-cta-1.avif',
+    '/uploads/assets/img/home-cta-2.avif',
   ];
 
   return (
@@ -24,7 +24,7 @@ export const ProjectsPage = () => {
       <PageHero
         label={content.heroLabel}
         labelTinaField={tinaField('heroLabel')}
-        backgroundImage="/assets/img/projects-hero.avif"
+        backgroundImage="/uploads/assets/img/projects-hero.avif"
         title={
           <motion.h1
             initial={{ opacity: 0, y: 30 }}

@@ -13,7 +13,7 @@ const project = {
   slug: 'imagine-plus-ltd',
   title: 'ImaginePlus Ltd',
   category: ['Website', 'UX'],
-  image: '/assets/img/home-cta-1.avif',
+  image: '/uploads/assets/img/home-cta-1.avif',
   year: '2026',
   description: 'A polished case study card with image, metadata, and action states.',
   siteUrl: 'https://vish.studio',

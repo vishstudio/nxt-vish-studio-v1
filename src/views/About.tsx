@@ -186,7 +186,7 @@ export const AboutPage = () => {
         </div>
       </section>
 
-      <ProjectsCta index={2} backgroundImage="/assets/img/about-studio.jpg" />
+      <ProjectsCta index={2} backgroundImage="/uploads/assets/img/about-studio.jpg" />
 
     </PageLayout>
   );

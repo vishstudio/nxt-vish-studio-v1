@@ -61,58 +61,8 @@
       "image": "/uploads/Document.jpg"
     }
   ],
-  "heroSignals": [
-    {
-      "label": "Strategy-led delivery",
-      "icon": "crosshair"
-    },
-    {
-      "label": "Conversion-focused UX",
-      "icon": "mouse-pointer-click"
-    },
-    {
-      "label": "Launch-ready engineering",
-      "icon": "rocket"
-    }
-  ],
   "heroPrimaryCtaLabel": "Schedule a Free Call",
   "heroSecondaryCtaLabel": "See the Work",
-  "heroCapabilityLabel": "Digital business stack",
-  "heroCapabilityHeading": "Strategy, design, and engineering under one roof",
-  "heroCapabilityItems": [
-    {
-      "label": "Social media marketing",
-      "icon": "megaphone"
-    },
-    {
-      "label": "SaaS products",
-      "icon": "box"
-    },
-    {
-      "label": "Websites",
-      "icon": "monitor"
-    },
-    {
-      "label": "Website templates",
-      "icon": "layout-template"
-    },
-    {
-      "label": "Softwares",
-      "icon": "box"
-    },
-    {
-      "label": "Mobile apps",
-      "icon": "smartphone"
-    },
-    {
-      "label": "Branding",
-      "icon": "palette"
-    },
-    {
-      "label": "AI integrations & automations",
-      "icon": "bot"
-    }
-  ],
   "heroStats": [
     {
       "label": "Established",
@@ -178,9 +128,6 @@
       "href": "/services/saas-products"
     }
   ],
-  "aboutHeading": "About VISH Studio",
-  "aboutParagraph1": "VISH Studio is a digital agency for businesses that need a sharper online presence, from social media marketing and high-converting websites to practical digital products and AI automations.",
-  "aboutParagraph2": "We keep strategy, design, and engineering in one focused process, so your brand looks credible and your digital systems are ready to work.",
   "projectsLabel": "Client work",
   "projectsHeading": "Selected Case Studies",
   "projectsDescription": "A focused look at websites, products, and brand systems built to make businesses easier to trust and easier to choose.",

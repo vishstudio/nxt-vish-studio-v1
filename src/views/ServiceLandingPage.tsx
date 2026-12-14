@@ -27,7 +27,7 @@ export const ServiceLandingPage = ({ slug }: ServiceLandingPageProps) => {
       <PageHero
         label={content.label}
         labelTinaField={tinaField('label')}
-        backgroundImage="/assets/img/services-hero.jpg"
+        backgroundImage="/uploads/assets/img/services-hero.jpg"
         backgroundImageClassName="object-[60%_50%]"
         title={
           <h1 className="mb-8 font-display text-6xl font-medium leading-[0.95] tracking-tight text-white md:text-8xl lg:text-9xl">

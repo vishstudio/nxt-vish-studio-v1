@@ -69,31 +69,6 @@ export const pricingPlanFields: TinaField[] = [
   text("delivery", "Delivery Time (e.g. 2–3 weeks)"),
   textarea("tagline", "Tagline"),
   { type: "boolean", name: "featured", label: "Featured (Most Popular)" },
-  text("ctaLabel", "CTA Button Label"),
-  {
-    type: "object",
-    name: "ctaLink",
-    label: "CTA Button Link",
-    fields: [
-      {
-        type: "string",
-        name: "linkType",
-        label: "Link Type",
-        options: [
-          { label: "Internal path (e.g. /book-call)", value: "internal" },
-          { label: "External URL (https://...)", value: "url" },
-          { label: "Phone number", value: "phone" },
-          { label: "Email address", value: "email" },
-          { label: "WhatsApp number", value: "whatsapp" },
-        ],
-      },
-      text(
-        "linkValue",
-        "Value",
-        "Path, full URL, phone number (digits only), email, or WhatsApp number (digits only)",
-      ),
-    ],
-  },
   stringList("features", "Features"),
   {
     type: "object",

@@ -86,31 +86,6 @@ var pricingPlanFields = [
   text("delivery", "Delivery Time (e.g. 2\u20133 weeks)"),
   textarea("tagline", "Tagline"),
   { type: "boolean", name: "featured", label: "Featured (Most Popular)" },
-  text("ctaLabel", "CTA Button Label"),
-  {
-    type: "object",
-    name: "ctaLink",
-    label: "CTA Button Link",
-    fields: [
-      {
-        type: "string",
-        name: "linkType",
-        label: "Link Type",
-        options: [
-          { label: "Internal path (e.g. /book-call)", value: "internal" },
-          { label: "External URL (https://...)", value: "url" },
-          { label: "Phone number", value: "phone" },
-          { label: "Email address", value: "email" },
-          { label: "WhatsApp number", value: "whatsapp" }
-        ]
-      },
-      text(
-        "linkValue",
-        "Value",
-        "Path, full URL, phone number (digits only), email, or WhatsApp number (digits only)"
-      )
-    ]
-  },
   stringList("features", "Features"),
   {
     type: "object",
@@ -165,28 +140,8 @@ var home = {
         text("href", "Link", "Optional internal path, e.g. /projects")
       ]
     },
-    {
-      type: "object",
-      name: "heroSignals",
-      label: "Hero Proof Signals",
-      description: "Not shown in the current hero.",
-      list: true,
-      ui: { itemProps: (item) => ({ label: item?.label || "Signal" }) },
-      fields: [text("label", "Label"), iconField()]
-    },
     text("heroPrimaryCtaLabel", "Hero Primary Button Label"),
     text("heroSecondaryCtaLabel", "Hero Secondary Button Label"),
-    text("heroCapabilityLabel", "Capability Panel Label", "Not shown in the current hero."),
-    text("heroCapabilityHeading", "Capability Panel Heading", "Not shown in the current hero."),
-    {
-      type: "object",
-      name: "heroCapabilityItems",
-      label: "Capability Panel Items",
-      description: "Not shown in the current hero.",
-      list: true,
-      ui: { itemProps: (item) => ({ label: item?.label || "Capability" }) },
-      fields: [text("label", "Label"), iconField()]
-    },
     {
       type: "object",
       name: "heroStats",
@@ -223,9 +178,6 @@ var home = {
         text("href", "Link", "Internal path, e.g. /services/websites")
       ]
     },
-    text("aboutHeading", "About Block Heading"),
-    textarea("aboutParagraph1", "About Block Paragraph 1"),
-    textarea("aboutParagraph2", "About Block Paragraph 2"),
     text("projectsLabel", "Case Studies Label"),
     text("projectsHeading", "Case Studies Heading"),
     textarea("projectsDescription", "Case Studies Description"),
@@ -309,33 +261,15 @@ var services = {
     },
     {
       type: "object",
-      name: "showcase",
-      label: "Homepage Showcase Copy",
-      fields: [
-        text("label", "Label"),
-        text("heading", "Heading"),
-        textarea("description", "Description"),
-        text("listLabel", "Service List Label"),
-        text("coversLabel", "Caption Label"),
-        text("focusLabel", "Focus Label")
-      ]
-    },
-    {
-      type: "object",
       name: "explorer",
       label: "Services Page Explorer Copy",
       fields: [
         text("label", "Label"),
         text("heading", "Heading"),
         textarea("description", "Description"),
-        text("listLabel", "Service List Label"),
-        text("listPrompt", "Service List Prompt"),
-        text("allServicesLabel", "Back Button Label"),
-        text("selectedLabel", "Selected Service Label"),
         text("planLabel", "Plan Label"),
         text("scopeLabel", "Scope Label"),
-        text("ctaLabel", "Button Label"),
-        text("imageLabel", "Image Caption")
+        text("ctaLabel", "Button Label")
       ]
     }
   ]
@@ -427,9 +361,6 @@ var pricing = {
       "Hero Background Image URL",
       "Optional external image URL. If filled, this takes priority over the uploaded image."
     ),
-    text("sectionLabel", "Section Label"),
-    text("sectionHeading", "Section Heading"),
-    textarea("sectionSubtext", "Section Subtext"),
     {
       type: "object",
       name: "pricingCategories",
@@ -496,9 +427,6 @@ var pricing = {
       description: "Shared labels for homepage pricing cards and the /pricing page. Use {service} to insert the selected service name.",
       fields: [
         text("mostPopular", "Featured Badge"),
-        text("choosePlan", "Choose Plan Button"),
-        text("viewAllPlans", "View All Plans Link"),
-        text("carePlanPrefix", "Care Plan Prefix"),
         text("bestForPrefix", "Best For Prefix"),
         text("revisionsPrefix", "Revisions Prefix"),
         text("careLabel", "Care Plans Label"),
@@ -522,7 +450,6 @@ var testimonials = {
     text("heroLabel", "Hero Label"),
     text("heading", "Heading", "Also used as the homepage testimonials heading."),
     text("subtext", "Subtext"),
-    text("viewAllLabel", "Homepage View All Label"),
     text("emptyMessage", "Empty State Message"),
     {
       type: "object",
@@ -1127,9 +1054,6 @@ var siteSettingsCollection = {
           name: "servicesMenu",
           label: "Services Menu",
           fields: [
-            text("label", "Label", "Not shown in the current menu."),
-            text("heading", "Heading", "Not shown in the current menu."),
-            textarea("description", "Description", "Not shown in the current menu."),
             text("overviewLabel", "Overview Link Label"),
             text("overviewDescription", "Overview Link Description"),
             {
@@ -1202,7 +1126,6 @@ var siteSettingsCollection = {
             { type: "string", name: "name", label: "Name", required: true },
             { type: "string", name: "role", label: "Role", required: true },
             text("image", "Photo URL", "Local path such as /assets/img/team/name.jpg or a full image URL."),
-            textarea("bio", "Bio"),
             { type: "number", name: "order", label: "Display Order" }
           ]
         }
@@ -1297,19 +1220,6 @@ var siteSettingsCollection = {
         textarea("successMessage", "Success Message"),
         text("closeLabel", "Close Button"),
         textarea("errorMessage", "Error Message")
-      ]
-    },
-    {
-      type: "object",
-      name: "pricingChoice",
-      label: "Pricing Plan Popup",
-      fields: [
-        text("eyebrow", "Small Label"),
-        text("heading", "Heading"),
-        textarea("body", "Body", "Use {plan} where the plan name should appear."),
-        text("scheduleLabel", "Call Button"),
-        text("startLabel", "Project Button"),
-        text("backLabel", "Back Button")
       ]
     },
     {
