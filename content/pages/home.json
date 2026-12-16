@@ -53,11 +53,6 @@
       "image": "/uploads/assets/img/hero/nibble-branding.jpg",
       "alt": "Nibble brand identity artwork",
       "href": "/projects"
-    },
-    {
-      "image": "/uploads/assets/img/hero/team.jpg",
-      "alt": "People working on laptops in a sunlit room",
-      "href": "/about"
     }
   ],
   "heroPrimaryCtaLabel": "Schedule a Free Call",
