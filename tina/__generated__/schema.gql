@@ -122,6 +122,23 @@ type PageHomeServiceSlides {
   href: String
 }
 
+type PageHomePopularTemplatesItems {
+  name: String!
+  category: String
+  description: String
+  image: String
+  imageAlt: String
+  href: String
+}
+
+type PageHomePopularTemplates {
+  label: String
+  heading: String
+  description: String
+  buttonLabel: String
+  items: [PageHomePopularTemplatesItems]
+}
+
 type PageHomeProcessSteps {
   num: String
   title: String!
@@ -140,6 +157,7 @@ type PageHome implements Node & Document {
   heroSecondaryCtaLabel: String
   heroStats: [PageHomeHeroStats]
   serviceSlides: [PageHomeServiceSlides]
+  popularTemplates: PageHomePopularTemplates
   projectsLabel: String
   projectsHeading: String
   projectsDescription: String
@@ -735,6 +753,23 @@ input PageHomeServiceSlidesFilter {
   href: StringFilter
 }
 
+input PageHomePopularTemplatesItemsFilter {
+  name: StringFilter
+  category: StringFilter
+  description: StringFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  href: StringFilter
+}
+
+input PageHomePopularTemplatesFilter {
+  label: StringFilter
+  heading: StringFilter
+  description: StringFilter
+  buttonLabel: StringFilter
+  items: PageHomePopularTemplatesItemsFilter
+}
+
 input PageHomeProcessStepsFilter {
   num: StringFilter
   title: StringFilter
@@ -753,6 +788,7 @@ input PageHomeFilter {
   heroSecondaryCtaLabel: StringFilter
   heroStats: PageHomeHeroStatsFilter
   serviceSlides: PageHomeServiceSlidesFilter
+  popularTemplates: PageHomePopularTemplatesFilter
   projectsLabel: StringFilter
   projectsHeading: StringFilter
   projectsDescription: StringFilter
@@ -1713,7 +1749,7 @@ input ProjectFilter {
   slug: StringFilter
   category: StringFilter
   techStack: StringFilter
-  image: StringFilter
+  image: ImageFilter
   year: StringFilter
   role: StringFilter
   order: NumberFilter
@@ -1721,14 +1757,14 @@ input ProjectFilter {
   description: StringFilter
   fullDescription: StringFilter
   overview: StringFilter
-  overviewImage: StringFilter
+  overviewImage: ImageFilter
   challenge: StringFilter
-  challengeImage: StringFilter
+  challengeImage: ImageFilter
   strategy: StringFilter
-  strategyImage: StringFilter
+  strategyImage: ImageFilter
   solution: StringFilter
-  solutionImage: StringFilter
-  gallery: StringFilter
+  solutionImage: ImageFilter
+  gallery: ImageFilter
   siteUrl: StringFilter
 }
 
@@ -1796,6 +1832,23 @@ input PageHomeServiceSlidesMutation {
   href: String
 }
 
+input PageHomePopularTemplatesItemsMutation {
+  name: String
+  category: String
+  description: String
+  image: String
+  imageAlt: String
+  href: String
+}
+
+input PageHomePopularTemplatesMutation {
+  label: String
+  heading: String
+  description: String
+  buttonLabel: String
+  items: [PageHomePopularTemplatesItemsMutation]
+}
+
 input PageHomeProcessStepsMutation {
   num: String
   title: String
@@ -1814,6 +1867,7 @@ input PageHomeMutation {
   heroSecondaryCtaLabel: String
   heroStats: [PageHomeHeroStatsMutation]
   serviceSlides: [PageHomeServiceSlidesMutation]
+  popularTemplates: PageHomePopularTemplatesMutation
   projectsLabel: String
   projectsHeading: String
   projectsDescription: String

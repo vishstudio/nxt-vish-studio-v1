@@ -2,7 +2,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
-import { getImageUrl } from '../../../utils/imageUrl';
+import { Media } from '../media/media';
 import { Button } from '../button/button';
 import { trackProjectSiteClick } from '@/src/lib/analytics';
 
@@ -52,8 +52,8 @@ export const ProjectCard = ({
           transition={{ duration: 0.7, ease: [0.33, 1, 0.68, 1] }}
           className="aspect-16/10 bg-gray-900"
         >
-          <img
-            src={getImageUrl(project.image)}
+          <Media
+            src={project.image}
             alt={project.title}
             className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
             loading="lazy"

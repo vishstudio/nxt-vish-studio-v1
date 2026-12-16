@@ -46,32 +46,15 @@ interface ProjectJson {
   techStack?: string[];
 }
 
-// Statically imported project JSON files — fully static, no API needed
-import alaraSocialMediaJson from "@/content/projects/alara-social-media.json";
-import gogarageJson from "@/content/projects/gogarage.json";
-import imaginePlusLtdJson from "@/content/projects/imagine-plus-ltd.json";
-import morisMetricsJson from "@/content/projects/moris-metrics.json";
-import nibbleBrandingJson from "@/content/projects/nibble-branding.json";
-import ssPowerProJson from "@/content/projects/ss-power-pro.json";
+import { projectModules } from "./project-index";
 
-const projectModules: Record<string, ProjectJson> = {
-  "/content/projects/alara-social-media.json":
-    alaraSocialMediaJson as unknown as ProjectJson,
-  "/content/projects/gogarage.json": gogarageJson as unknown as ProjectJson,
-  "/content/projects/imagine-plus-ltd.json":
-    imaginePlusLtdJson as unknown as ProjectJson,
-  "/content/projects/moris-metrics.json":
-    morisMetricsJson as unknown as ProjectJson,
-  "/content/projects/nibble-branding.json":
-    nibbleBrandingJson as unknown as ProjectJson,
-  "/content/projects/ss-power-pro.json":
-    ssPowerProJson as unknown as ProjectJson,
-};
+/** A slash typed into the Tina slug field would break the page address. */
+export const cleanSlug = (slug?: string) => (slug || "").replace(/^[\s/]+|[\s/]+$/g, "");
 
 export function getProjects(): Project[] {
-  return Object.entries(projectModules)
+  return Object.entries(projectModules as Record<string, ProjectJson>)
     .map(([filePath, data]) => ({
-      slug: data.slug || filePath.split("/").pop()?.replace(".json", "") || "",
+      slug: cleanSlug(data.slug) || filePath.split("/").pop()?.replace(".json", "") || "",
       title: data.title,
       category: Array.isArray(data.category) ? data.category : [data.category],
       image: data.image,

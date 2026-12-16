@@ -13,6 +13,7 @@ import { HomeImpact } from '../components/home-impact/home-impact';
 import { Team } from '../components/team/team';
 import { Process } from '../components/process/process';
 import { Projects } from '../components/projects/projects';
+import { PopularTemplates } from '../components/popular-templates/popular-templates';
 import { ProjectsCta } from '../components/projects-cta/projects-cta';
 import { Testimonials } from '../components/testimonials/testimonials';
 import { Faq } from '../components/faq/faq';
@@ -102,6 +103,7 @@ export const Home = () => {
         <ProjectsCta index={0} backgroundImage={homeCtaBackgroundImages[0]} />
         <Process />
         <Projects />
+        <PopularTemplates />
         <Team />
         <ProjectsCta index={1} backgroundImage={homeCtaBackgroundImages[1]} />
         <Testimonials />

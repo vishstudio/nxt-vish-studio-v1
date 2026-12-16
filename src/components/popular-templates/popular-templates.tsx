@@ -1,0 +1,91 @@
+'use client';
+
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import Link from 'next/link';
+import { useTinaHome } from '../../hooks/useTinaVisualEditing';
+import { Button } from '../ui/button/button';
+import { Media } from '../ui/media/media';
+import { SectionTitle } from '../ui/section-title/section-title';
+
+const templatesPage = '/services/templates';
+
+export const PopularTemplates = () => {
+  const { data, tinaField, rawHomePage } = useTinaHome();
+  const content = data.popularTemplates;
+  const raw = rawHomePage?.popularTemplates;
+
+  if (!content?.items?.length) {
+    return null;
+  }
+
+  return (
+    <section className="popular-templates bg-vish-bg px-6 py-24 md:px-12 md:py-32" aria-labelledby="popular-templates-title">
+      <div className="mx-auto w-full max-w-[1400px]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between"
+        >
+          <div className="max-w-3xl">
+            <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-vish-accent" data-tina-field={tinaField(raw, 'label')}>
+              {content.label}
+            </p>
+            <SectionTitle id="popular-templates-title" size="md" className="mb-4 md:mb-6 md:text-6xl lg:text-7xl" tinaField={tinaField(raw, 'heading')}>
+              {content.heading}
+            </SectionTitle>
+            <p className="max-w-2xl font-sans text-base leading-relaxed text-vish-gray md:text-lg" data-tina-field={tinaField(raw, 'description')}>
+              {content.description}
+            </p>
+          </div>
+          <Button
+            href={templatesPage}
+            variant="navigation"
+            size="md"
+            icon={<ArrowUpRight className="h-5 w-5" />}
+            iconPosition="right"
+            className="w-full md:w-fit"
+          >
+            {content.buttonLabel}
+          </Button>
+        </motion.div>
+
+        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+          {content.items.map((item, index) => {
+            const href = item.href || templatesPage;
+            const isExternal = /^https?:/.test(href);
+
+            return (
+              <li key={`${item.name}-${index}`} data-tina-field={tinaField(raw?.items?.[index], 'name')}>
+                <Link
+                  href={href}
+                  {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vish-accent"
+                  data-cursor="project"
+                >
+                  <div className="aspect-4/3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
+                    <Media
+                      src={item.image}
+                      alt={item.imageAlt || item.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover transition duration-500 group-hover:scale-[1.025]"
+                    />
+                  </div>
+                  <p className="pt-4 font-mono text-[0.68rem] font-semibold uppercase tracking-widest text-vish-gray">{item.category}</p>
+                  <h3 className="mt-2 font-display text-2xl font-medium leading-none text-white md:text-3xl">
+                    {item.name}
+                    <span className="text-vish-accent">.</span>
+                  </h3>
+                  <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-gray-400 md:text-base">{item.description}</p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+};

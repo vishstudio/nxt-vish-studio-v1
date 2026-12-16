@@ -6,7 +6,7 @@ import { useTinaHome, useTinaProjectsList } from '../../hooks/useTinaVisualEditi
 import { trackProjectSiteClick } from '../../lib/analytics';
 import { Button } from '../ui/button/button';
 import { SectionTitle } from '../ui/section-title/section-title';
-import { getImageUrl } from '../../utils/imageUrl';
+import { Media } from '../ui/media/media';
 import type { Project } from '../../lib/projects';
 
 interface ProjectPreviewProps {
@@ -27,8 +27,8 @@ const ProjectPreview = ({ project, siteLinkLabel }: ProjectPreviewProps) => {
         data-cursor="project"
       >
         <div className="relative aspect-4/5 overflow-hidden">
-          <img
-            src={getImageUrl(project.image)}
+          <Media
+            src={project.image}
             alt={project.title}
             className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100"
             loading="lazy"

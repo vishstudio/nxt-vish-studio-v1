@@ -209,3 +209,9 @@ Before handing off a change:
 3. Run `npm run build` for production-impacting changes.
 4. Browser-test visible changes on desktop and mobile.
 5. Confirm this README describes the resulting project.
+
+## Projects and popular templates
+
+- **Project media** (Tina → Projects): the featured image, the four section images and the gallery are uploads and accept images or short videos (MP4/WebM, under 5 MB). `src/components/ui/media/media.tsx` renders both; videos loop silently while on screen.
+- **New projects** appear after the next build: `scripts/project-index.mjs` (run by `npm run dev` and `npm run build`) writes `src/lib/project-index.ts` from `content/projects`.
+- **Popular website templates** (home page, under the case studies): edit under Tina → Home Page → Popular Website Templates. Removing every template hides the section.

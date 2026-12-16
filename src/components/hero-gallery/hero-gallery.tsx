@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from 'react';
 import Link from 'next/link';
 import { useAnimationFrame, useReducedMotion } from 'motion/react';
-import { getImageUrl } from '../../utils/imageUrl';
+import { getImageUrl, isVideoUrl } from '../../utils/imageUrl';
 import type { HeroGalleryItem } from '../../lib/content';
 
 interface HeroGalleryProps {
@@ -43,8 +43,6 @@ const getVisibility = (angle: number, isCopy: boolean) => {
     pointerEvents: isOutside ? 'none' : 'auto',
   } as const;
 };
-
-const isVideoUrl = (url: string) => /\.(mp4|webm|m4v|mov|ogg)($|[?#])/i.test(url);
 
 const getLinkLabel = (item: HeroGalleryItem) => {
   const page = item.href.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') ?? 'home';

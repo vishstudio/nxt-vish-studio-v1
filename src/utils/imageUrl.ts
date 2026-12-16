@@ -25,3 +25,6 @@ export function getImageUrl(url: string | undefined | null): string {
 
   return url;
 }
+
+/** True when a media field holds a video rather than a picture. */
+export const isVideoUrl = (url: string) => /\.(mp4|webm|m4v|mov|ogg)($|[?#])/i.test(url);

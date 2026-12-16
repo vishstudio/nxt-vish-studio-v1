@@ -33,6 +33,22 @@ fragment PageParts on Page {
       imageAlt
       href
     }
+    popularTemplates {
+      __typename
+      label
+      heading
+      description
+      buttonLabel
+      items {
+        __typename
+        name
+        category
+        description
+        image
+        imageAlt
+        href
+      }
+    }
     projectsLabel
     projectsHeading
     projectsDescription

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTina } from "tinacms/dist/react";
 import client from "../../../tina/__generated__/client";
-import { getProjects, getProject, type Project } from "../../lib/projects";
+import { getProjects, getProject, cleanSlug, type Project } from "../../lib/projects";
 import { PLACEHOLDER_QUERY, sharedQuery, shouldFetchTina } from "./core";
 
 export function useTinaProjectDetail(slug: string) {
@@ -37,7 +37,7 @@ export function useTinaProjectDetail(slug: string) {
     const p = liveData.project;
     return {
       data: {
-        slug: p.slug || p._sys?.filename || slug,
+        slug: cleanSlug(p.slug) || p._sys?.filename || slug,
         title: p.title ?? "",
         category: Array.isArray(p.category)
           ? p.category
@@ -105,7 +105,7 @@ export function useTinaProjectsList() {
       .map(
         (p: any) =>
           ({
-            slug: p.slug || p._sys?.filename || "",
+            slug: cleanSlug(p.slug) || p._sys?.filename || "",
             title: p.title ?? "",
             category: Array.isArray(p.category)
               ? p.category

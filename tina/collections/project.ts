@@ -84,11 +84,10 @@ export const projectCollection: Collection = {
       ],
     },
     {
-      type: "string",
+      type: "image",
       name: "image",
-      label: "Featured Image URL",
-      description:
-        "Paste a Dropbox share link and change '?dl=0' to '?raw=1' (e.g. https://www.dropbox.com/s/xxx/image.jpg?raw=1). Do NOT use the 'previews.dropbox.com' URL — that link expires.",
+      label: "Featured Image or Video",
+      description: "Upload an image or a short video (MP4 or WebM, under 5 MB). Landscape works best, about 1600px wide.",
     },
     { type: "string", name: "year", label: "Year", required: true },
     {
@@ -132,11 +131,10 @@ export const projectCollection: Collection = {
       ui: { component: "textarea" },
     },
     {
-      type: "string",
+      type: "image",
       name: "overviewImage",
-      label: "Overview Image URL",
-      description:
-        "Optional image for the Overview section. Paste a Dropbox share link with '?raw=1' or another image URL.",
+      label: "Overview Image or Video",
+      description: "Optional, shown beside the Overview section. Upload an image or a short video (MP4 or WebM, under 5 MB).",
     },
     {
       type: "string",
@@ -147,11 +145,10 @@ export const projectCollection: Collection = {
       ui: { component: "textarea" },
     },
     {
-      type: "string",
+      type: "image",
       name: "challengeImage",
-      label: "The Challenge Image URL",
-      description:
-        "Optional image for The Challenge section. Paste a Dropbox share link with '?raw=1' or another image URL.",
+      label: "The Challenge Image or Video",
+      description: "Optional, shown beside the The Challenge section. Upload an image or a short video (MP4 or WebM, under 5 MB).",
     },
     {
       type: "string",
@@ -162,11 +159,10 @@ export const projectCollection: Collection = {
       ui: { component: "textarea" },
     },
     {
-      type: "string",
+      type: "image",
       name: "strategyImage",
-      label: "The Strategy Image URL",
-      description:
-        "Optional image for The Strategy section. Paste a Dropbox share link with '?raw=1' or another image URL.",
+      label: "The Strategy Image or Video",
+      description: "Optional, shown beside the The Strategy section. Upload an image or a short video (MP4 or WebM, under 5 MB).",
     },
     {
       type: "string",
@@ -177,18 +173,16 @@ export const projectCollection: Collection = {
       ui: { component: "textarea" },
     },
     {
-      type: "string",
+      type: "image",
       name: "solutionImage",
-      label: "The Solution Image URL",
-      description:
-        "Optional image for The Solution section. Paste a Dropbox share link with '?raw=1' or another image URL.",
+      label: "The Solution Image or Video",
+      description: "Optional, shown beside the The Solution section. Upload an image or a short video (MP4 or WebM, under 5 MB).",
     },
     {
-      type: "string",
+      type: "image",
       name: "gallery",
-      label: "Gallery Image URLs",
-      description:
-        "Paste Dropbox share links with '?raw=1' appended, one per entry (e.g. https://www.dropbox.com/s/xxx/image.jpg?raw=1). Do NOT use 'previews.dropbox.com' URLs.",
+      label: "Gallery Images and Videos",
+      description: "Upload an image or a short video (MP4 or WebM, under 5 MB). Add one per entry.",
       list: true,
     },
     {

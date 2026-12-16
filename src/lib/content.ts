@@ -237,7 +237,25 @@ export interface ServiceSlide {
   href: string;
 }
 
+export interface TemplateItem {
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+export interface PopularTemplatesContent {
+  label: string;
+  heading: string;
+  description: string;
+  buttonLabel: string;
+  items: TemplateItem[];
+}
+
 export interface HomePageContent {
+  popularTemplates: PopularTemplatesContent;
   seo: PageSeo;
   serviceSlides: ServiceSlide[];
   heroGallery: HeroGalleryItem[];

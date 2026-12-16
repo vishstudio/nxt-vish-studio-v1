@@ -6,7 +6,8 @@ import { ArrowLeft, ExternalLink, X, ChevronLeft, ChevronRight, ZoomIn } from 'l
 import { useTinaProjectDetail } from '../hooks/useTinaVisualEditing';
 import { useTinaPage } from '../hooks/tina/usePage';
 import { getProjectsPage } from '../lib/content';
-import { getImageUrl } from '../utils/imageUrl';
+import { getImageUrl, isVideoUrl } from '../utils/imageUrl';
+import { Media } from '../components/ui/media/media';
 import { Navbar } from '../components/navbar/navbar';
 import { Contact } from '../components/contact/contact';
 import { Button } from '../components/ui/button/button';
@@ -146,8 +147,8 @@ export const ProjectDetail = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="w-full aspect-video rounded-2xl overflow-hidden mb-16 border border-white/10"
         >
-          <img
-            src={getImageUrl(project.image)}
+          <Media
+            src={project.image}
             alt={project.title}
             className="w-full h-full object-cover"
           />
@@ -244,8 +245,8 @@ export const ProjectDetail = () => {
                   {hasImage && (
                     <div className={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
                       <div className="aspect-16/10 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-                        <img
-                          src={getImageUrl(section.image || '')}
+                        <Media
+                          src={section.image || ''}
                           alt={`${project.title} ${section.title}`}
                           className="w-full h-full object-cover"
                         />
@@ -272,8 +273,8 @@ export const ProjectDetail = () => {
                   onClick={() => openLightbox(index)}
                   className="group relative rounded-lg overflow-hidden aspect-square bg-white/5 border border-white/8 cursor-zoom-in hover:border-white/20 transition-all duration-200"
                 >
-                  <img
-                    src={getImageUrl(img)}
+                  <Media
+                    src={img}
                     alt={`${project.title} ${index + 1}`}
                     className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                   />
@@ -333,7 +334,8 @@ export const ProjectDetail = () => {
               className="relative max-w-[90vw] max-h-[85vh] bg-white rounded-2xl overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
+              <Media
+                controls={isVideoUrl(galleryImages[lightboxIndex])}
                 src={galleryImages[lightboxIndex]}
                 alt={`${project.title} gallery ${lightboxIndex + 1}`}
                 className="block max-w-[90vw] max-h-[85vh] w-auto h-auto object-contain"
