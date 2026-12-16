@@ -86,9 +86,10 @@
   ],
   "serviceSlides": [
     {
-      "title": "Social Media Marketing",
+      "title": "Websites",
+      "image": "/uploads/Document.jpg",
       "imageAlt": "",
-      "href": "/services/social-media-marketing"
+      "href": "/services/websites"
     },
     {
       "title": "Website Templates",
@@ -97,10 +98,10 @@
       "href": "/services/templates"
     },
     {
-      "title": "Websites",
-      "image": "/uploads/Document.jpg",
+      "title": "Social Media Marketing",
+      "image": "/uploads/assets/img/social/social-nibble.png",
       "imageAlt": "",
-      "href": "/services/websites"
+      "href": "/services/social-media-marketing"
     },
     {
       "title": "Softwares",
