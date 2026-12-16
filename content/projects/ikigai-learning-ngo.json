@@ -1,0 +1,24 @@
+{
+  "title": "Ikigai Learning NGO",
+  "slug": "/ikigai-learning-ngo",
+  "category": [
+    "Web Design",
+    "Development"
+  ],
+  "techStack": [
+    "Next JS",
+    "HTML 5",
+    "CSS 3",
+    "Javascript",
+    "UI/UX",
+    "Webdesign"
+  ],
+  "image": "https://www.dropbox.com/scl/fi/wwhxu5jmjee68qrz57nyt/i-want-a-macbook-mockup-to-present-the-webpage-att-2.jpg?rlkey=cr2kfckim1273wz5rwzjdhvnz&st=olephvo1&dl=0",
+  "year": "206",
+  "role": "Web development",
+  "featuredOnHome": true,
+  "description": "A single page website made for Ikigai NGO. ",
+  "gallery": [
+    ""
+  ]
+}
