@@ -20,8 +20,18 @@
       "href": "/services/templates"
     },
     {
+      "image": "/uploads/assets/img/hero/nibble-branding.jpg",
+      "alt": "Nibble brand identity artwork",
+      "href": "/projects"
+    },
+    {
       "image": "/uploads/elite-rentals-mcbook.jpg",
       "alt": "Elite rentals - Website template",
+      "href": "/services/templates"
+    },
+    {
+      "image": "/uploads/oasis-ipad.jpg",
+      "alt": "Oasis - Website templates",
       "href": "/services/templates"
     },
     {
@@ -30,9 +40,9 @@
       "href": "/projects"
     },
     {
-      "image": "/uploads/oasis-ipad.jpg",
-      "alt": "Oasis - Website templates",
-      "href": "/services/templates"
+      "image": "/uploads/mockup-20261215-034119-3200x2400.png",
+      "alt": "Elite Auto Studio - Client project",
+      "href": "/project"
     },
     {
       "image": "/uploads/velvet-care.jpg",
@@ -43,16 +53,6 @@
       "image": "/uploads/ss-pro.jpg",
       "alt": "SS Power Pros - Client project",
       "href": "/project/ss-power-pro"
-    },
-    {
-      "image": "/uploads/mockup-20261215-034119-3200x2400.png",
-      "alt": "Elite Auto Studio - Client project",
-      "href": "/project"
-    },
-    {
-      "image": "/uploads/assets/img/hero/nibble-branding.jpg",
-      "alt": "Nibble brand identity artwork",
-      "href": "/projects"
     }
   ],
   "heroPrimaryCtaLabel": "Schedule a Free Call",
