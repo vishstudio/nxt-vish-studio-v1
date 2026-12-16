@@ -82,9 +82,9 @@
   "serviceSlides": [
     {
       "title": "Websites",
-      "image": "/uploads/Document.jpg",
-      "imageAlt": "",
-      "href": "/services/websites"
+      "image": "/uploads/velvet-care.jpg",
+      "imageAlt": "Velvet care - Website templates",
+      "href": "/services/templates"
     },
     {
       "title": "Website Templates",
