@@ -58,9 +58,6 @@
       "image": "/uploads/assets/img/hero/team.jpg",
       "alt": "People working on laptops in a sunlit room",
       "href": "/about"
-    },
-    {
-      "image": "/uploads/Document.jpg"
     }
   ],
   "heroPrimaryCtaLabel": "Schedule a Free Call",
@@ -112,6 +109,7 @@
     },
     {
       "title": "Mobile Apps",
+      "image": "/uploads/oasis-ipad.jpg",
       "imageAlt": "",
       "href": "/services/mobile-apps"
     },
