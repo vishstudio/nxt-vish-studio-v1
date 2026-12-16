@@ -7,10 +7,58 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "AI Integrations & Automations",
   "title": "AI integrations",
-  "description": "AI automation workflows are being shaped for businesses that want cleaner handoffs, assisted operations, and practical internal systems.",
-  "mutedTitle": "coming soon",
-  "secondaryCtaLabel": "Explore SaaS Products",
-  "secondaryCtaHref": "/services/saas-products",
-  "noticeLabel": "Coming Soon",
-  "noticeText": "This service track is being prepared. For now, schedule a strategy call and we can scope the same work directly with you."
+  "description": "We connect AI and the tools you already use so routine work happens on its own, with your team checking where it matters.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "AI assistants and chatbots",
+      "text": "Answer common questions and pass the rest to a person."
+    },
+    {
+      "title": "Automated workflows",
+      "text": "Move work from one step to the next without manual follow-up."
+    },
+    {
+      "title": "Connecting your tools",
+      "text": "Share information between the apps you already pay for."
+    },
+    {
+      "title": "Enquiry routing",
+      "text": "Sort incoming requests and send them to the right person."
+    },
+    {
+      "title": "Document reading",
+      "text": "Pull the details you need out of forms and files."
+    },
+    {
+      "title": "Automatic reports",
+      "text": "Get summaries on a schedule instead of compiling them."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Review",
+      "text": "We look at the repetitive tasks and tools you use today."
+    },
+    {
+      "title": "Prioritise",
+      "text": "We pick the automations that will save the most time."
+    },
+    {
+      "title": "Design",
+      "text": "We decide how each one works, including when a person checks it."
+    },
+    {
+      "title": "Set up and adjust",
+      "text": "We build, test and refine them with your team."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Related work",
+  "workDescription": "Projects that show how we approach this kind of work.",
+  "workLayout": "cards",
+  "caseStudies": []
 }

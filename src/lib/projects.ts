@@ -1,5 +1,7 @@
 export interface Project {
   slug: string;
+  /** File name in content/projects, which is how Tina references point to it. */
+  file?: string;
   title: string;
   category: string[];
   image: string;
@@ -55,6 +57,7 @@ export function getProjects(): Project[] {
   return Object.entries(projectModules as Record<string, ProjectJson>)
     .map(([filePath, data]) => ({
       slug: cleanSlug(data.slug) || filePath.split("/").pop()?.replace(".json", "") || "",
+      file: filePath.split("/").pop()?.replace(".json", ""),
       title: data.title,
       category: Array.isArray(data.category) ? data.category : [data.category],
       image: data.image,

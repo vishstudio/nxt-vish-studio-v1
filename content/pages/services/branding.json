@@ -7,5 +7,65 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "Branding",
   "title": "Branding",
-  "description": "Strategic brand identity, visual systems, launch assets, and digital guidelines that make your business easier to recognize and trust."
+  "description": "Strategic brand identity, visual systems, launch assets, and digital guidelines that make your business easier to recognize and trust.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "Logo design",
+      "text": "A logo that stays clear on a shop sign, a phone screen or a business card."
+    },
+    {
+      "title": "Colours and fonts",
+      "text": "A consistent palette and type that make you recognisable."
+    },
+    {
+      "title": "Brand guide",
+      "text": "Simple rules so anyone can use your brand the right way."
+    },
+    {
+      "title": "Launch materials",
+      "text": "The pieces you need on day one, designed to match."
+    },
+    {
+      "title": "Social media templates",
+      "text": "Ready-made layouts that keep your posts on brand."
+    },
+    {
+      "title": "Campaign visuals",
+      "text": "Artwork for promotions and announcements in the same style."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Listen",
+      "text": "We learn what your business stands for and who it serves."
+    },
+    {
+      "title": "Explore",
+      "text": "We create design directions for you to choose from."
+    },
+    {
+      "title": "Refine",
+      "text": "We develop the chosen direction across real examples."
+    },
+    {
+      "title": "Hand over",
+      "text": "You receive your logo files and a simple brand guide."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Brands we shaped",
+  "workDescription": "Identities we have designed for our clients.",
+  "workLayout": "cards",
+  "caseStudies": [
+    {
+      "project": "content/projects/nibble-branding.json"
+    },
+    {
+      "project": "content/projects/gogarage.json"
+    }
+  ]
 }

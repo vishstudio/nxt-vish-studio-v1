@@ -201,7 +201,7 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound | SiteSettings | Project | Folder;
+export type DocumentNode = PageHome | PageAbout | PageServices | PageServicePage | PageWebsiteTemplates | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound | SiteSettings | Project | Folder;
 
 export type PageHomeSeo = {
   __typename?: 'PageHomeSeo';
@@ -233,23 +233,12 @@ export type PageHomeServiceSlides = {
   href?: Maybe<Scalars['String']['output']>;
 };
 
-export type PageHomePopularTemplatesItems = {
-  __typename?: 'PageHomePopularTemplatesItems';
-  name: Scalars['String']['output'];
-  category?: Maybe<Scalars['String']['output']>;
-  description?: Maybe<Scalars['String']['output']>;
-  image?: Maybe<Scalars['String']['output']>;
-  imageAlt?: Maybe<Scalars['String']['output']>;
-  href?: Maybe<Scalars['String']['output']>;
-};
-
 export type PageHomePopularTemplates = {
   __typename?: 'PageHomePopularTemplates';
   label?: Maybe<Scalars['String']['output']>;
   heading?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   buttonLabel?: Maybe<Scalars['String']['output']>;
-  items?: Maybe<Array<Maybe<PageHomePopularTemplatesItems>>>;
 };
 
 export type PageHomeProcessSteps = {
@@ -369,18 +358,73 @@ export type PageServicePageSeo = {
   description?: Maybe<Scalars['String']['output']>;
 };
 
+export type PageServicePageOffers = {
+  __typename?: 'PageServicePageOffers';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageServicePageSteps = {
+  __typename?: 'PageServicePageSteps';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageServicePageCaseStudiesProject = Project;
+
+export type PageServicePageCaseStudies = {
+  __typename?: 'PageServicePageCaseStudies';
+  project?: Maybe<PageServicePageCaseStudiesProject>;
+};
+
 export type PageServicePage = Node & Document & {
   __typename?: 'PageServicePage';
   seo?: Maybe<PageServicePageSeo>;
   label?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
-  mutedTitle?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   primaryCtaLabel?: Maybe<Scalars['String']['output']>;
-  secondaryCtaLabel?: Maybe<Scalars['String']['output']>;
-  secondaryCtaHref?: Maybe<Scalars['String']['output']>;
-  noticeLabel?: Maybe<Scalars['String']['output']>;
-  noticeText?: Maybe<Scalars['String']['output']>;
+  offersLabel?: Maybe<Scalars['String']['output']>;
+  offersHeading?: Maybe<Scalars['String']['output']>;
+  offers?: Maybe<Array<Maybe<PageServicePageOffers>>>;
+  stepsLabel?: Maybe<Scalars['String']['output']>;
+  stepsHeading?: Maybe<Scalars['String']['output']>;
+  steps?: Maybe<Array<Maybe<PageServicePageSteps>>>;
+  workLabel?: Maybe<Scalars['String']['output']>;
+  workHeading?: Maybe<Scalars['String']['output']>;
+  workDescription?: Maybe<Scalars['String']['output']>;
+  workLayout?: Maybe<Scalars['String']['output']>;
+  caseStudies?: Maybe<Array<Maybe<PageServicePageCaseStudies>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type PageWebsiteTemplatesSeo = {
+  __typename?: 'PageWebsiteTemplatesSeo';
+  title?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageWebsiteTemplatesTemplates = {
+  __typename?: 'PageWebsiteTemplatesTemplates';
+  name: Scalars['String']['output'];
+  category?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  images?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  popular?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type PageWebsiteTemplates = Node & Document & {
+  __typename?: 'PageWebsiteTemplates';
+  seo?: Maybe<PageWebsiteTemplatesSeo>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  chooseLabel?: Maybe<Scalars['String']['output']>;
+  messageTemplate?: Maybe<Scalars['String']['output']>;
+  templates?: Maybe<Array<Maybe<PageWebsiteTemplatesTemplates>>>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
@@ -868,7 +912,7 @@ export type PageNotFound = Node & Document & {
   _values: Scalars['JSON']['output'];
 };
 
-export type Page = PageHome | PageAbout | PageServices | PageServicePage | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound;
+export type Page = PageHome | PageAbout | PageServices | PageServicePage | PageWebsiteTemplates | PageSaasProducts | PageBusinessApps | PagePricing | PageTestimonials | PageFaq | PageProjects | PageBookCall | PageStartProject | PageWalkthrough | PageLegal | PageNotFound;
 
 export type StringFilter = {
   startsWith?: InputMaybe<Scalars['String']['input']>;
@@ -920,21 +964,11 @@ export type PageHomeServiceSlidesFilter = {
   href?: InputMaybe<StringFilter>;
 };
 
-export type PageHomePopularTemplatesItemsFilter = {
-  name?: InputMaybe<StringFilter>;
-  category?: InputMaybe<StringFilter>;
-  description?: InputMaybe<StringFilter>;
-  image?: InputMaybe<ImageFilter>;
-  imageAlt?: InputMaybe<StringFilter>;
-  href?: InputMaybe<StringFilter>;
-};
-
 export type PageHomePopularTemplatesFilter = {
   label?: InputMaybe<StringFilter>;
   heading?: InputMaybe<StringFilter>;
   description?: InputMaybe<StringFilter>;
   buttonLabel?: InputMaybe<StringFilter>;
-  items?: InputMaybe<PageHomePopularTemplatesItemsFilter>;
 };
 
 export type PageHomeProcessStepsFilter = {
@@ -1035,17 +1069,70 @@ export type PageServicePageSeoFilter = {
   description?: InputMaybe<StringFilter>;
 };
 
+export type PageServicePageOffersFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+};
+
+export type PageServicePageStepsFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+};
+
+export type PageServicePageCaseStudiesProjectFilter = {
+  project?: InputMaybe<ProjectFilter>;
+};
+
+export type PageServicePageCaseStudiesFilter = {
+  project?: InputMaybe<PageServicePageCaseStudiesProjectFilter>;
+};
+
 export type PageServicePageFilter = {
   seo?: InputMaybe<PageServicePageSeoFilter>;
   label?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
-  mutedTitle?: InputMaybe<StringFilter>;
   description?: InputMaybe<StringFilter>;
   primaryCtaLabel?: InputMaybe<StringFilter>;
-  secondaryCtaLabel?: InputMaybe<StringFilter>;
-  secondaryCtaHref?: InputMaybe<StringFilter>;
-  noticeLabel?: InputMaybe<StringFilter>;
-  noticeText?: InputMaybe<StringFilter>;
+  offersLabel?: InputMaybe<StringFilter>;
+  offersHeading?: InputMaybe<StringFilter>;
+  offers?: InputMaybe<PageServicePageOffersFilter>;
+  stepsLabel?: InputMaybe<StringFilter>;
+  stepsHeading?: InputMaybe<StringFilter>;
+  steps?: InputMaybe<PageServicePageStepsFilter>;
+  workLabel?: InputMaybe<StringFilter>;
+  workHeading?: InputMaybe<StringFilter>;
+  workDescription?: InputMaybe<StringFilter>;
+  workLayout?: InputMaybe<StringFilter>;
+  caseStudies?: InputMaybe<PageServicePageCaseStudiesFilter>;
+};
+
+export type PageWebsiteTemplatesSeoFilter = {
+  title?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+};
+
+export type BooleanFilter = {
+  eq?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type PageWebsiteTemplatesTemplatesFilter = {
+  name?: InputMaybe<StringFilter>;
+  category?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+  images?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  popular?: InputMaybe<BooleanFilter>;
+};
+
+export type PageWebsiteTemplatesFilter = {
+  seo?: InputMaybe<PageWebsiteTemplatesSeoFilter>;
+  label?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+  chooseLabel?: InputMaybe<StringFilter>;
+  messageTemplate?: InputMaybe<StringFilter>;
+  templates?: InputMaybe<PageWebsiteTemplatesTemplatesFilter>;
 };
 
 export type PageSaasProductsSeoFilter = {
@@ -1132,11 +1219,6 @@ export type PagePricingDefaultAddOnFilter = {
 export type PagePricingSeoFilter = {
   title?: InputMaybe<StringFilter>;
   description?: InputMaybe<StringFilter>;
-};
-
-export type BooleanFilter = {
-  eq?: InputMaybe<Scalars['Boolean']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type PagePricingPricingCategoriesPlansCarePlanFilter = {
@@ -1464,6 +1546,7 @@ export type PageFilter = {
   about?: InputMaybe<PageAboutFilter>;
   services?: InputMaybe<PageServicesFilter>;
   servicePage?: InputMaybe<PageServicePageFilter>;
+  websiteTemplates?: InputMaybe<PageWebsiteTemplatesFilter>;
   saasProducts?: InputMaybe<PageSaasProductsFilter>;
   businessApps?: InputMaybe<PageBusinessAppsFilter>;
   pricing?: InputMaybe<PagePricingFilter>;
@@ -2096,21 +2179,11 @@ export type PageHomeServiceSlidesMutation = {
   href?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type PageHomePopularTemplatesItemsMutation = {
-  name?: InputMaybe<Scalars['String']['input']>;
-  category?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  image?: InputMaybe<Scalars['String']['input']>;
-  imageAlt?: InputMaybe<Scalars['String']['input']>;
-  href?: InputMaybe<Scalars['String']['input']>;
-};
-
 export type PageHomePopularTemplatesMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
   heading?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   buttonLabel?: InputMaybe<Scalars['String']['input']>;
-  items?: InputMaybe<Array<InputMaybe<PageHomePopularTemplatesItemsMutation>>>;
 };
 
 export type PageHomeProcessStepsMutation = {
@@ -2211,17 +2284,61 @@ export type PageServicePageSeoMutation = {
   description?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type PageServicePageOffersMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageServicePageStepsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageServicePageCaseStudiesMutation = {
+  project?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type PageServicePageMutation = {
   seo?: InputMaybe<PageServicePageSeoMutation>;
   label?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
-  mutedTitle?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   primaryCtaLabel?: InputMaybe<Scalars['String']['input']>;
-  secondaryCtaLabel?: InputMaybe<Scalars['String']['input']>;
-  secondaryCtaHref?: InputMaybe<Scalars['String']['input']>;
-  noticeLabel?: InputMaybe<Scalars['String']['input']>;
-  noticeText?: InputMaybe<Scalars['String']['input']>;
+  offersLabel?: InputMaybe<Scalars['String']['input']>;
+  offersHeading?: InputMaybe<Scalars['String']['input']>;
+  offers?: InputMaybe<Array<InputMaybe<PageServicePageOffersMutation>>>;
+  stepsLabel?: InputMaybe<Scalars['String']['input']>;
+  stepsHeading?: InputMaybe<Scalars['String']['input']>;
+  steps?: InputMaybe<Array<InputMaybe<PageServicePageStepsMutation>>>;
+  workLabel?: InputMaybe<Scalars['String']['input']>;
+  workHeading?: InputMaybe<Scalars['String']['input']>;
+  workDescription?: InputMaybe<Scalars['String']['input']>;
+  workLayout?: InputMaybe<Scalars['String']['input']>;
+  caseStudies?: InputMaybe<Array<InputMaybe<PageServicePageCaseStudiesMutation>>>;
+};
+
+export type PageWebsiteTemplatesSeoMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageWebsiteTemplatesTemplatesMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  category?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  images?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  popular?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type PageWebsiteTemplatesMutation = {
+  seo?: InputMaybe<PageWebsiteTemplatesSeoMutation>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  chooseLabel?: InputMaybe<Scalars['String']['input']>;
+  messageTemplate?: InputMaybe<Scalars['String']['input']>;
+  templates?: InputMaybe<Array<InputMaybe<PageWebsiteTemplatesTemplatesMutation>>>;
 };
 
 export type PageSaasProductsSeoMutation = {
@@ -2635,6 +2752,7 @@ export type PageMutation = {
   about?: InputMaybe<PageAboutMutation>;
   services?: InputMaybe<PageServicesMutation>;
   servicePage?: InputMaybe<PageServicePageMutation>;
+  websiteTemplates?: InputMaybe<PageWebsiteTemplatesMutation>;
   saasProducts?: InputMaybe<PageSaasProductsMutation>;
   businessApps?: InputMaybe<PageBusinessAppsMutation>;
   pricing?: InputMaybe<PagePricingMutation>;
@@ -2913,21 +3031,11 @@ export type PageHomeServiceSlidesFilter = {
   href?: StringFilter | null | undefined;
 };
 
-export type PageHomePopularTemplatesItemsFilter = {
-  name?: StringFilter | null | undefined;
-  category?: StringFilter | null | undefined;
-  description?: StringFilter | null | undefined;
-  image?: ImageFilter | null | undefined;
-  imageAlt?: StringFilter | null | undefined;
-  href?: StringFilter | null | undefined;
-};
-
 export type PageHomePopularTemplatesFilter = {
   label?: StringFilter | null | undefined;
   heading?: StringFilter | null | undefined;
   description?: StringFilter | null | undefined;
   buttonLabel?: StringFilter | null | undefined;
-  items?: PageHomePopularTemplatesItemsFilter | null | undefined;
 };
 
 export type PageHomeProcessStepsFilter = {
@@ -3028,17 +3136,70 @@ export type PageServicePageSeoFilter = {
   description?: StringFilter | null | undefined;
 };
 
+export type PageServicePageOffersFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+};
+
+export type PageServicePageStepsFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+};
+
+export type PageServicePageCaseStudiesProjectFilter = {
+  project?: ProjectFilter | null | undefined;
+};
+
+export type PageServicePageCaseStudiesFilter = {
+  project?: PageServicePageCaseStudiesProjectFilter | null | undefined;
+};
+
 export type PageServicePageFilter = {
   seo?: PageServicePageSeoFilter | null | undefined;
   label?: StringFilter | null | undefined;
   title?: StringFilter | null | undefined;
-  mutedTitle?: StringFilter | null | undefined;
   description?: StringFilter | null | undefined;
   primaryCtaLabel?: StringFilter | null | undefined;
-  secondaryCtaLabel?: StringFilter | null | undefined;
-  secondaryCtaHref?: StringFilter | null | undefined;
-  noticeLabel?: StringFilter | null | undefined;
-  noticeText?: StringFilter | null | undefined;
+  offersLabel?: StringFilter | null | undefined;
+  offersHeading?: StringFilter | null | undefined;
+  offers?: PageServicePageOffersFilter | null | undefined;
+  stepsLabel?: StringFilter | null | undefined;
+  stepsHeading?: StringFilter | null | undefined;
+  steps?: PageServicePageStepsFilter | null | undefined;
+  workLabel?: StringFilter | null | undefined;
+  workHeading?: StringFilter | null | undefined;
+  workDescription?: StringFilter | null | undefined;
+  workLayout?: StringFilter | null | undefined;
+  caseStudies?: PageServicePageCaseStudiesFilter | null | undefined;
+};
+
+export type PageWebsiteTemplatesSeoFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+};
+
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type PageWebsiteTemplatesTemplatesFilter = {
+  name?: StringFilter | null | undefined;
+  category?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  images?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  popular?: BooleanFilter | null | undefined;
+};
+
+export type PageWebsiteTemplatesFilter = {
+  seo?: PageWebsiteTemplatesSeoFilter | null | undefined;
+  label?: StringFilter | null | undefined;
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  chooseLabel?: StringFilter | null | undefined;
+  messageTemplate?: StringFilter | null | undefined;
+  templates?: PageWebsiteTemplatesTemplatesFilter | null | undefined;
 };
 
 export type PageSaasProductsSeoFilter = {
@@ -3125,11 +3286,6 @@ export type PagePricingDefaultAddOnFilter = {
 export type PagePricingSeoFilter = {
   title?: StringFilter | null | undefined;
   description?: StringFilter | null | undefined;
-};
-
-export type BooleanFilter = {
-  eq?: boolean | null | undefined;
-  exists?: boolean | null | undefined;
 };
 
 export type PagePricingPricingCategoriesPlansCarePlanFilter = {
@@ -3457,6 +3613,7 @@ export type PageFilter = {
   about?: PageAboutFilter | null | undefined;
   services?: PageServicesFilter | null | undefined;
   servicePage?: PageServicePageFilter | null | undefined;
+  websiteTemplates?: PageWebsiteTemplatesFilter | null | undefined;
   saasProducts?: PageSaasProductsFilter | null | undefined;
   businessApps?: PageBusinessAppsFilter | null | undefined;
   pricing?: PagePricingFilter | null | undefined;
@@ -3685,13 +3842,15 @@ export type ProjectFilter = {
   siteUrl?: StringFilter | null | undefined;
 };
 
-type PageParts_PageHome_Fragment = { __typename: 'PageHome', heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null, items: Array<{ __typename: 'PageHomePopularTemplatesItems', name: string, category: string | null, description: string | null, image: string | null, imageAlt: string | null, href: string | null } | null> | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null };
+type PageParts_PageHome_Fragment = { __typename: 'PageHome', heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null };
 
 type PageParts_PageAbout_Fragment = { __typename: 'PageAbout', heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, heroCtaLabel: string | null, studioImage: string | null, studioImageAlt: string | null, storyLabel: string | null, introHeading: string | null, introParagraph1: string | null, introParagraph2: string | null, storyCtaLabel: string | null, valuesLabel: string | null, valuesHeading: string | null, seo: { __typename: 'PageAboutSeo', title: string | null, description: string | null } | null, values: Array<{ __typename: 'PageAboutValues', id: string | null, title: string, description: string | null } | null> | null };
 
 type PageParts_PageServices_Fragment = { __typename: 'PageServices', heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, seo: { __typename: 'PageServicesSeo', title: string | null, description: string | null } | null, categories: Array<{ __typename: 'PageServicesCategories', category: string, description: string | null, image: string | null, imageAlt: string | null, plan: Array<string | null> | null, items: Array<string | null> | null, ctaLabel: string | null } | null> | null, explorer: { __typename: 'PageServicesExplorer', label: string | null, heading: string | null, description: string | null, planLabel: string | null, scopeLabel: string | null, ctaLabel: string | null } | null };
 
-type PageParts_PageServicePage_Fragment = { __typename: 'PageServicePage', label: string | null, title: string | null, mutedTitle: string | null, description: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, secondaryCtaHref: string | null, noticeLabel: string | null, noticeText: string | null, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null };
+type PageParts_PageServicePage_Fragment = { __typename: 'PageServicePage', label: string | null, title: string | null, description: string | null, primaryCtaLabel: string | null, offersLabel: string | null, offersHeading: string | null, stepsLabel: string | null, stepsHeading: string | null, workLabel: string | null, workHeading: string | null, workDescription: string | null, workLayout: string | null, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null, offers: Array<{ __typename: 'PageServicePageOffers', title: string | null, text: string | null } | null> | null, steps: Array<{ __typename: 'PageServicePageSteps', title: string | null, text: string | null } | null> | null, caseStudies: Array<{ __typename: 'PageServicePageCaseStudies', project: { __typename: 'Project', title: string, slug: string, category: Array<string>, techStack: Array<string | null> | null, image: string | null, year: string, role: string | null, order: number | null, featuredOnHome: boolean | null, description: string, fullDescription: string | null, overview: string | null, overviewImage: string | null, challenge: string | null, challengeImage: string | null, strategy: string | null, strategyImage: string | null, solution: string | null, solutionImage: string | null, gallery: Array<string | null> | null, siteUrl: string | null, id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null };
+
+type PageParts_PageWebsiteTemplates_Fragment = { __typename: 'PageWebsiteTemplates', label: string | null, title: string | null, description: string | null, chooseLabel: string | null, messageTemplate: string | null, seo: { __typename: 'PageWebsiteTemplatesSeo', title: string | null, description: string | null } | null, templates: Array<{ __typename: 'PageWebsiteTemplatesTemplates', name: string, category: string | null, description: string | null, images: Array<string | null> | null, imageAlt: string | null, popular: boolean | null } | null> | null };
 
 type PageParts_PageSaasProducts_Fragment = { __typename: 'PageSaasProducts', heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, tracksLabel: string | null, tracksHeading: string | null, capabilitiesLabel: string | null, capabilitiesHeading: string | null, capabilitiesDescription: string | null, deliveryLabel: string | null, deliveryHeading: string | null, phases: Array<string | null> | null, seo: { __typename: 'PageSaasProductsSeo', title: string | null, description: string | null } | null, productTypes: Array<{ __typename: 'PageSaasProductsProductTypes', title: string | null, description: string | null } | null> | null, capabilities: Array<{ __typename: 'PageSaasProductsCapabilities', title: string | null, text: string | null, icon: string | null } | null> | null };
 
@@ -3720,6 +3879,7 @@ export type PagePartsFragment =
   | PageParts_PageAbout_Fragment
   | PageParts_PageServices_Fragment
   | PageParts_PageServicePage_Fragment
+  | PageParts_PageWebsiteTemplates_Fragment
   | PageParts_PageSaasProducts_Fragment
   | PageParts_PageBusinessApps_Fragment
   | PageParts_PagePricing_Fragment
@@ -3743,10 +3903,11 @@ export type PageQueryVariables = Exact<{
 
 
 export type PageQuery = { page:
-    | { __typename: 'PageHome', id: string, heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null, items: Array<{ __typename: 'PageHomePopularTemplatesItems', name: string, category: string | null, description: string | null, image: string | null, imageAlt: string | null, href: string | null } | null> | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null }
+    | { __typename: 'PageHome', id: string, heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null }
     | { __typename: 'PageAbout', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, heroCtaLabel: string | null, studioImage: string | null, studioImageAlt: string | null, storyLabel: string | null, introHeading: string | null, introParagraph1: string | null, introParagraph2: string | null, storyCtaLabel: string | null, valuesLabel: string | null, valuesHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageAboutSeo', title: string | null, description: string | null } | null, values: Array<{ __typename: 'PageAboutValues', id: string | null, title: string, description: string | null } | null> | null }
     | { __typename: 'PageServices', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicesSeo', title: string | null, description: string | null } | null, categories: Array<{ __typename: 'PageServicesCategories', category: string, description: string | null, image: string | null, imageAlt: string | null, plan: Array<string | null> | null, items: Array<string | null> | null, ctaLabel: string | null } | null> | null, explorer: { __typename: 'PageServicesExplorer', label: string | null, heading: string | null, description: string | null, planLabel: string | null, scopeLabel: string | null, ctaLabel: string | null } | null }
-    | { __typename: 'PageServicePage', id: string, label: string | null, title: string | null, mutedTitle: string | null, description: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, secondaryCtaHref: string | null, noticeLabel: string | null, noticeText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null }
+    | { __typename: 'PageServicePage', id: string, label: string | null, title: string | null, description: string | null, primaryCtaLabel: string | null, offersLabel: string | null, offersHeading: string | null, stepsLabel: string | null, stepsHeading: string | null, workLabel: string | null, workHeading: string | null, workDescription: string | null, workLayout: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null, offers: Array<{ __typename: 'PageServicePageOffers', title: string | null, text: string | null } | null> | null, steps: Array<{ __typename: 'PageServicePageSteps', title: string | null, text: string | null } | null> | null, caseStudies: Array<{ __typename: 'PageServicePageCaseStudies', project: { __typename: 'Project', title: string, slug: string, category: Array<string>, techStack: Array<string | null> | null, image: string | null, year: string, role: string | null, order: number | null, featuredOnHome: boolean | null, description: string, fullDescription: string | null, overview: string | null, overviewImage: string | null, challenge: string | null, challengeImage: string | null, strategy: string | null, strategyImage: string | null, solution: string | null, solutionImage: string | null, gallery: Array<string | null> | null, siteUrl: string | null, id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null }
+    | { __typename: 'PageWebsiteTemplates', id: string, label: string | null, title: string | null, description: string | null, chooseLabel: string | null, messageTemplate: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageWebsiteTemplatesSeo', title: string | null, description: string | null } | null, templates: Array<{ __typename: 'PageWebsiteTemplatesTemplates', name: string, category: string | null, description: string | null, images: Array<string | null> | null, imageAlt: string | null, popular: boolean | null } | null> | null }
     | { __typename: 'PageSaasProducts', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, tracksLabel: string | null, tracksHeading: string | null, capabilitiesLabel: string | null, capabilitiesHeading: string | null, capabilitiesDescription: string | null, deliveryLabel: string | null, deliveryHeading: string | null, phases: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageSaasProductsSeo', title: string | null, description: string | null } | null, productTypes: Array<{ __typename: 'PageSaasProductsProductTypes', title: string | null, description: string | null } | null> | null, capabilities: Array<{ __typename: 'PageSaasProductsCapabilities', title: string | null, text: string | null, icon: string | null } | null> | null }
     | { __typename: 'PageBusinessApps', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, heroCtaLabel: string | null, appsHeading: string | null, appCtaLabel: string | null, appLinkLabel: string | null, emptyHeading: string | null, emptyMessage: string | null, emptyCtaLabel: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageBusinessAppsSeo', title: string | null, description: string | null } | null, apps: Array<{ __typename: 'PageBusinessAppsApps', name: string, audience: string | null, description: string | null, image: string | null, features: Array<string | null> | null, url: string | null } | null> | null }
     | { __typename: 'PagePricing', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroSubtext: string | null, heroBackgroundImage: string | null, heroBackgroundImageUrl: string | null, customLabel: string | null, customDescription: string | null, customCtaLabel: string | null, customCtaHref: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, defaultCarePlan: { __typename: 'PagePricingDefaultCarePlan', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null, defaultAddOn: { __typename: 'PagePricingDefaultAddOn', label: string | null, price: string | null, priceGbp: string | null, note: string | null } | null, seo: { __typename: 'PagePricingSeo', title: string | null, description: string | null } | null, pricingCategories: Array<{ __typename: 'PagePricingPricingCategories', label: string, slug: string | null, plans: Array<{ __typename: 'PagePricingPricingCategoriesPlans', label: string | null, name: string, price: string, priceGbp: string | null, discountedPrice: string | null, discountedPriceGbp: string | null, priceNote: string | null, delivery: string | null, tagline: string | null, featured: boolean | null, features: Array<string | null> | null, bestFor: string | null, revisions: string | null, carePlan: { __typename: 'PagePricingPricingCategoriesPlansCarePlan', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null } | null> | null, carePlans: Array<{ __typename: 'PagePricingPricingCategoriesCarePlans', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null> | null, addOns: Array<{ __typename: 'PagePricingPricingCategoriesAddOns', label: string | null, price: string | null, priceGbp: string | null, note: string | null } | null> | null } | null> | null, labels: { __typename: 'PagePricingLabels', mostPopular: string | null, bestForPrefix: string | null, revisionsPrefix: string | null, careLabel: string | null, careHeading: string | null, careDescription: string | null, maintenanceLabel: string | null, maintenanceHeading: string | null, maintenanceDescription: string | null, addOnsLabel: string | null, addOnsHeading: string | null, addOnsDescription: string | null } | null }
@@ -3771,10 +3932,11 @@ export type PageConnectionQueryVariables = Exact<{
 
 
 export type PageConnectionQuery = { pageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node:
-        | { __typename: 'PageHome', id: string, heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null, items: Array<{ __typename: 'PageHomePopularTemplatesItems', name: string, category: string | null, description: string | null, image: string | null, imageAlt: string | null, href: string | null } | null> | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null }
+        | { __typename: 'PageHome', id: string, heroLabel: string | null, heroTypingPrefix: string | null, heroTypingPhrases: Array<string | null> | null, heroDescription: string | null, heroPrimaryCtaLabel: string | null, heroSecondaryCtaLabel: string | null, projectsLabel: string | null, projectsHeading: string | null, projectsDescription: string | null, projectsButtonText: string | null, projectsSiteLinkLabel: string | null, processLabel: string | null, processHeading: string | null, processSubtext: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageHomeSeo', title: string | null, description: string | null } | null, heroGallery: Array<{ __typename: 'PageHomeHeroGallery', image: string | null, alt: string | null, href: string | null } | null> | null, heroStats: Array<{ __typename: 'PageHomeHeroStats', label: string, value: number, prefix: string | null, suffix: string | null, format: string | null } | null> | null, serviceSlides: Array<{ __typename: 'PageHomeServiceSlides', title: string, image: string | null, imageAlt: string | null, href: string | null } | null> | null, popularTemplates: { __typename: 'PageHomePopularTemplates', label: string | null, heading: string | null, description: string | null, buttonLabel: string | null } | null, processSteps: Array<{ __typename: 'PageHomeProcessSteps', num: string | null, title: string, description: string | null, tags: Array<string | null> | null } | null> | null }
         | { __typename: 'PageAbout', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, heroCtaLabel: string | null, studioImage: string | null, studioImageAlt: string | null, storyLabel: string | null, introHeading: string | null, introParagraph1: string | null, introParagraph2: string | null, storyCtaLabel: string | null, valuesLabel: string | null, valuesHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageAboutSeo', title: string | null, description: string | null } | null, values: Array<{ __typename: 'PageAboutValues', id: string | null, title: string, description: string | null } | null> | null }
         | { __typename: 'PageServices', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicesSeo', title: string | null, description: string | null } | null, categories: Array<{ __typename: 'PageServicesCategories', category: string, description: string | null, image: string | null, imageAlt: string | null, plan: Array<string | null> | null, items: Array<string | null> | null, ctaLabel: string | null } | null> | null, explorer: { __typename: 'PageServicesExplorer', label: string | null, heading: string | null, description: string | null, planLabel: string | null, scopeLabel: string | null, ctaLabel: string | null } | null }
-        | { __typename: 'PageServicePage', id: string, label: string | null, title: string | null, mutedTitle: string | null, description: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, secondaryCtaHref: string | null, noticeLabel: string | null, noticeText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null }
+        | { __typename: 'PageServicePage', id: string, label: string | null, title: string | null, description: string | null, primaryCtaLabel: string | null, offersLabel: string | null, offersHeading: string | null, stepsLabel: string | null, stepsHeading: string | null, workLabel: string | null, workHeading: string | null, workDescription: string | null, workLayout: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageServicePageSeo', title: string | null, description: string | null } | null, offers: Array<{ __typename: 'PageServicePageOffers', title: string | null, text: string | null } | null> | null, steps: Array<{ __typename: 'PageServicePageSteps', title: string | null, text: string | null } | null> | null, caseStudies: Array<{ __typename: 'PageServicePageCaseStudies', project: { __typename: 'Project', title: string, slug: string, category: Array<string>, techStack: Array<string | null> | null, image: string | null, year: string, role: string | null, order: number | null, featuredOnHome: boolean | null, description: string, fullDescription: string | null, overview: string | null, overviewImage: string | null, challenge: string | null, challengeImage: string | null, strategy: string | null, strategyImage: string | null, solution: string | null, solutionImage: string | null, gallery: Array<string | null> | null, siteUrl: string | null, id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null }
+        | { __typename: 'PageWebsiteTemplates', id: string, label: string | null, title: string | null, description: string | null, chooseLabel: string | null, messageTemplate: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageWebsiteTemplatesSeo', title: string | null, description: string | null } | null, templates: Array<{ __typename: 'PageWebsiteTemplatesTemplates', name: string, category: string | null, description: string | null, images: Array<string | null> | null, imageAlt: string | null, popular: boolean | null } | null> | null }
         | { __typename: 'PageSaasProducts', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, primaryCtaLabel: string | null, secondaryCtaLabel: string | null, tracksLabel: string | null, tracksHeading: string | null, capabilitiesLabel: string | null, capabilitiesHeading: string | null, capabilitiesDescription: string | null, deliveryLabel: string | null, deliveryHeading: string | null, phases: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageSaasProductsSeo', title: string | null, description: string | null } | null, productTypes: Array<{ __typename: 'PageSaasProductsProductTypes', title: string | null, description: string | null } | null> | null, capabilities: Array<{ __typename: 'PageSaasProductsCapabilities', title: string | null, text: string | null, icon: string | null } | null> | null }
         | { __typename: 'PageBusinessApps', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroDescription: string | null, heroCtaLabel: string | null, appsHeading: string | null, appCtaLabel: string | null, appLinkLabel: string | null, emptyHeading: string | null, emptyMessage: string | null, emptyCtaLabel: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, seo: { __typename: 'PageBusinessAppsSeo', title: string | null, description: string | null } | null, apps: Array<{ __typename: 'PageBusinessAppsApps', name: string, audience: string | null, description: string | null, image: string | null, features: Array<string | null> | null, url: string | null } | null> | null }
         | { __typename: 'PagePricing', id: string, heroLabel: string | null, heroTitleLine1: string | null, heroTitleLine2: string | null, heroSubtext: string | null, heroBackgroundImage: string | null, heroBackgroundImageUrl: string | null, customLabel: string | null, customDescription: string | null, customCtaLabel: string | null, customCtaHref: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, defaultCarePlan: { __typename: 'PagePricingDefaultCarePlan', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null, defaultAddOn: { __typename: 'PagePricingDefaultAddOn', label: string | null, price: string | null, priceGbp: string | null, note: string | null } | null, seo: { __typename: 'PagePricingSeo', title: string | null, description: string | null } | null, pricingCategories: Array<{ __typename: 'PagePricingPricingCategories', label: string, slug: string | null, plans: Array<{ __typename: 'PagePricingPricingCategoriesPlans', label: string | null, name: string, price: string, priceGbp: string | null, discountedPrice: string | null, discountedPriceGbp: string | null, priceNote: string | null, delivery: string | null, tagline: string | null, featured: boolean | null, features: Array<string | null> | null, bestFor: string | null, revisions: string | null, carePlan: { __typename: 'PagePricingPricingCategoriesPlansCarePlan', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null } | null> | null, carePlans: Array<{ __typename: 'PagePricingPricingCategoriesCarePlans', title: string | null, price: string | null, priceGbp: string | null, cadence: string | null, summary: string | null } | null> | null, addOns: Array<{ __typename: 'PagePricingPricingCategoriesAddOns', label: string | null, price: string | null, priceGbp: string | null, note: string | null } | null> | null } | null> | null, labels: { __typename: 'PagePricingLabels', mostPopular: string | null, bestForPrefix: string | null, revisionsPrefix: string | null, careLabel: string | null, careHeading: string | null, careDescription: string | null, maintenanceLabel: string | null, maintenanceHeading: string | null, maintenanceDescription: string | null, addOnsLabel: string | null, addOnsHeading: string | null, addOnsDescription: string | null } | null }
@@ -3868,15 +4030,6 @@ export const PagePartsFragmentDoc = gql`
       heading
       description
       buttonLabel
-      items {
-        __typename
-        name
-        category
-        description
-        image
-        imageAlt
-        href
-      }
     }
     projectsLabel
     projectsHeading
@@ -3958,13 +4111,88 @@ export const PagePartsFragmentDoc = gql`
     }
     label
     title
-    mutedTitle
     description
     primaryCtaLabel
-    secondaryCtaLabel
-    secondaryCtaHref
-    noticeLabel
-    noticeText
+    offersLabel
+    offersHeading
+    offers {
+      __typename
+      title
+      text
+    }
+    stepsLabel
+    stepsHeading
+    steps {
+      __typename
+      title
+      text
+    }
+    workLabel
+    workHeading
+    workDescription
+    workLayout
+    caseStudies {
+      __typename
+      project {
+        ... on Project {
+          __typename
+          title
+          slug
+          category
+          techStack
+          image
+          year
+          role
+          order
+          featuredOnHome
+          description
+          fullDescription
+          overview
+          overviewImage
+          challenge
+          challengeImage
+          strategy
+          strategyImage
+          solution
+          solutionImage
+          gallery
+          siteUrl
+        }
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+      }
+    }
+  }
+  ... on PageWebsiteTemplates {
+    seo {
+      __typename
+      title
+      description
+    }
+    label
+    title
+    description
+    chooseLabel
+    messageTemplate
+    templates {
+      __typename
+      name
+      category
+      description
+      images
+      imageAlt
+      popular
+    }
   }
   ... on PageSaasProducts {
     seo {

@@ -2,6 +2,8 @@
 
 import { CalendarCheck } from 'lucide-react';
 import { motion } from 'motion/react';
+import { CaseStudies } from '../components/case-studies/case-studies';
+import { ServiceDetails } from '../components/service-details/service-details';
 import { Contact } from '../components/contact/contact';
 import { Button } from '../components/ui/button/button';
 import { PageHero } from '../components/ui/page-hero/page-hero';
@@ -60,6 +62,17 @@ export const ServiceLandingPage = ({ slug }: ServiceLandingPageProps) => {
           </Button>
         }
       />
+      <ServiceDetails label={content.offersLabel} heading={content.offersHeading} items={content.offers} tinaField={tinaField('offers')} />
+      <ServiceDetails label={content.stepsLabel} heading={content.stepsHeading} items={content.steps} tinaField={tinaField('steps')} numbered />
+      <CaseStudies
+        references={(content.caseStudies ?? []).map((item) => item.project)}
+        layout={content.workLayout}
+        label={content.workLabel}
+        heading={content.workHeading}
+        description={content.workDescription}
+        tinaField={tinaField}
+      />
+      <div className="h-24 bg-black md:h-32" />
     </PageLayout>
   );
 };

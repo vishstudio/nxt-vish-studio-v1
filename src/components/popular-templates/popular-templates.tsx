@@ -3,10 +3,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
+import { useTinaPage } from '../../hooks/tina/usePage';
 import { useTinaHome } from '../../hooks/useTinaVisualEditing';
+import { getTemplateId, getTemplatesPage } from '../../lib/content';
 import { Button } from '../ui/button/button';
 import { Media } from '../ui/media/media';
 import { SectionTitle } from '../ui/section-title/section-title';
+import { SnapCarousel } from '../ui/snap-carousel/snap-carousel';
 
 const templatesPage = '/services/templates';
 
@@ -15,7 +18,10 @@ export const PopularTemplates = () => {
   const content = data.popularTemplates;
   const raw = rawHomePage?.popularTemplates;
 
-  if (!content?.items?.length) {
+  const templatesPageContent = useTinaPage('services/templates.json', getTemplatesPage());
+  const items = templatesPageContent.data.templates.filter((template) => template.popular);
+
+  if (!content || !items.length) {
     return null;
   }
 
@@ -52,22 +58,18 @@ export const PopularTemplates = () => {
           </Button>
         </motion.div>
 
-        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-          {content.items.map((item, index) => {
-            const href = item.href || templatesPage;
-            const isExternal = /^https?:/.test(href);
+        <SnapCarousel labels={items.map((item) => item.name)} phonesOnly>
+          {items.map((item, index) => (
 
-            return (
-              <li key={`${item.name}-${index}`} data-tina-field={tinaField(raw?.items?.[index], 'name')}>
+              <li key={`${item.name}-${index}`}>
                 <Link
-                  href={href}
-                  {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  href={`${templatesPage}#${getTemplateId(item.name)}`}
                   className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vish-accent"
                   data-cursor="project"
                 >
                   <div className="aspect-4/3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
                     <Media
-                      src={item.image}
+                      src={item.images?.[0] ?? ''}
                       alt={item.imageAlt || item.name}
                       loading="lazy"
                       decoding="async"
@@ -82,9 +84,8 @@ export const PopularTemplates = () => {
                   <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-gray-400 md:text-base">{item.description}</p>
                 </Link>
               </li>
-            );
-          })}
-        </ul>
+          ))}
+        </SnapCarousel>
       </div>
     </section>
   );

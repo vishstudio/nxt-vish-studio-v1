@@ -7,5 +7,65 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "Softwares",
   "title": "Softwares",
-  "description": "Bespoke business software for operations, portals, approvals, reporting, automation, and internal systems that replace scattered manual work."
+  "description": "Bespoke business software for operations, portals, approvals, reporting, automation, and internal systems that replace scattered manual work.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "Internal tools",
+      "text": "Replace spreadsheets and paperwork with one place your team can rely on."
+    },
+    {
+      "title": "Customer portals",
+      "text": "Let customers follow requests, documents and updates without calling you."
+    },
+    {
+      "title": "Approval workflows",
+      "text": "Send each request to the right person and keep a record of the decision."
+    },
+    {
+      "title": "Automated tasks",
+      "text": "Hand repetitive steps such as reminders and data entry to the system."
+    },
+    {
+      "title": "Reports and dashboards",
+      "text": "See what is happening in your business without building reports by hand."
+    },
+    {
+      "title": "Connections",
+      "text": "Link the tools you already use so information is entered once."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Find the bottlenecks",
+      "text": "We list the manual work that costs you the most time."
+    },
+    {
+      "title": "Agree the rules",
+      "text": "We define who does what and how each step should work."
+    },
+    {
+      "title": "Design",
+      "text": "We sketch a simple tool your team will actually use."
+    },
+    {
+      "title": "Build and improve",
+      "text": "We connect it to your systems and refine it with you."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Software we built",
+  "workDescription": "Projects where we turned manual or scattered work into a product.",
+  "workLayout": "cards",
+  "caseStudies": [
+    {
+      "project": "content/projects/moris-metrics.json"
+    },
+    {
+      "project": "content/projects/gogarage.json"
+    }
+  ]
 }

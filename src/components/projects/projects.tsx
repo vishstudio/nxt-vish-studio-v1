@@ -16,7 +16,7 @@ interface ProjectPreviewProps {
 
 const getCategoryLabel = (project: Project) => project.category.join(' / ');
 
-const ProjectPreview = ({ project, siteLinkLabel }: ProjectPreviewProps) => {
+export const ProjectPreview = ({ project, siteLinkLabel }: ProjectPreviewProps) => {
   const category = getCategoryLabel(project);
 
   return (

@@ -38,6 +38,7 @@ export function useTinaProjectDetail(slug: string) {
     return {
       data: {
         slug: cleanSlug(p.slug) || p._sys?.filename || slug,
+        file: p._sys?.filename,
         title: p.title ?? "",
         category: Array.isArray(p.category)
           ? p.category
@@ -106,6 +107,7 @@ export function useTinaProjectsList() {
         (p: any) =>
           ({
             slug: cleanSlug(p.slug) || p._sys?.filename || "",
+            file: p._sys?.filename,
             title: p.title ?? "",
             category: Array.isArray(p.category)
               ? p.category

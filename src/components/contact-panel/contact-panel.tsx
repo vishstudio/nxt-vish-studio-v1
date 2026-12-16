@@ -12,6 +12,8 @@ export const CONTACT_HREF = '#contact';
 interface ContactPanelProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Fills the message box each time the form opens. */
+  initialMessage?: string;
 }
 
 const getErrorMessage = (error: unknown, fallback: string) => {
@@ -27,7 +29,7 @@ const getErrorMessage = (error: unknown, fallback: string) => {
  * "Contact us" form. A centred dialog from the md breakpoint up, a right-hand
  * sidebar below it. Messages are stored in the Firestore `messages` collection.
  */
-export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
+export const ContactPanel = ({ isOpen, onClose, initialMessage }: ContactPanelProps) => {
   const { data: settings } = useTinaSettings();
   const copy = settings.contactForm;
   const titleId = useId();
@@ -49,6 +51,10 @@ export const ContactPanel = ({ isOpen, onClose }: ContactPanelProps) => {
     query.addEventListener('change', sync);
     return () => query.removeEventListener('change', sync);
   }, []);
+
+  useEffect(() => {
+    if (isOpen && initialMessage) setMessage(initialMessage);
+  }, [isOpen, initialMessage]);
 
   useEffect(() => {
     if (!isOpen) return undefined;

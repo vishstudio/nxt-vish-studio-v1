@@ -7,5 +7,62 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "Social Media Marketing",
   "title": "Social media marketing",
-  "description": "Strategic social media marketing, campaign planning, content direction, and performance-focused creative that keep your brand visible and relevant."
+  "description": "Strategic social media marketing, campaign planning, content direction, and performance-focused creative that keep your brand visible and relevant.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "Content plan",
+      "text": "Topics and a posting rhythm based on who your customers are."
+    },
+    {
+      "title": "Campaign planning",
+      "text": "Promotions and launches planned ahead, with a clear goal."
+    },
+    {
+      "title": "Post and visual design",
+      "text": "Graphics and captions made for each channel."
+    },
+    {
+      "title": "Monthly calendar",
+      "text": "See what is going out before it is published."
+    },
+    {
+      "title": "Community growth",
+      "text": "Ways to start conversations and keep your audience coming back."
+    },
+    {
+      "title": "Results reports",
+      "text": "A monthly look at what worked and what we will change."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Learn",
+      "text": "We get to know your customers and what you want to achieve."
+    },
+    {
+      "title": "Plan",
+      "text": "We agree the topics, style and posting schedule."
+    },
+    {
+      "title": "Create",
+      "text": "We produce the posts and visuals for your channels."
+    },
+    {
+      "title": "Review",
+      "text": "We check the results each month and improve the next plan."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Social media work",
+  "workDescription": "Content direction we have put together for clients.",
+  "workLayout": "cards",
+  "caseStudies": [
+    {
+      "project": "content/projects/alara-social-media.json"
+    }
+  ]
 }

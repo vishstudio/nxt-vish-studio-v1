@@ -1,16 +1,54 @@
 {
-  "_template": "servicePage",
+  "_template": "websiteTemplates",
   "seo": {
     "title": "Website Templates for Businesses | VISH Studio Mauritius",
     "description": "Professionally designed website templates launched fast and tailored to your brand by VISH Studio in Mauritius."
   },
-  "primaryCtaLabel": "Schedule a Free Call",
   "label": "Website Templates",
   "title": "Website templates",
-  "description": "Launch-ready website and product templates are being prepared for teams that need a faster starting point without losing the VISH Studio visual standard.",
-  "mutedTitle": "coming soon",
-  "secondaryCtaLabel": "Explore SaaS Products",
-  "secondaryCtaHref": "/services/saas-products",
-  "noticeLabel": "Coming Soon",
-  "noticeText": "This service track is being prepared. For now, schedule a strategy call and we can scope the same work directly with you."
+  "description": "Pick a design you like and send us a message. We tailor it to your brand and get your business online faster, at a lower cost.",
+  "chooseLabel": "Choose this template",
+  "messageTemplate": "Hello, I am interested in the {template} website template. Please send me more details.",
+  "templates": [
+    {
+      "name": "Apex Fleet",
+      "category": "Car rental",
+      "description": "Live availability, fleet browsing and quick online reservations.",
+      "images": [
+        "/uploads/apex-macbook.jpg"
+      ],
+      "imageAlt": "Apex Fleet car rental website template",
+      "popular": true
+    },
+    {
+      "name": "Elite Rentals",
+      "category": "Event rentals",
+      "description": "Present your rental collection and take enquiries for each occasion.",
+      "images": [
+        "/uploads/elite-rentals-mcbook.jpg"
+      ],
+      "imageAlt": "Elite Rentals event rentals website template",
+      "popular": true
+    },
+    {
+      "name": "Oasis",
+      "category": "Villa stays",
+      "description": "An immersive villa showcase with date and guest booking up front.",
+      "images": [
+        "/uploads/oasis-ipad.jpg"
+      ],
+      "imageAlt": "Oasis villa stays website template",
+      "popular": true
+    },
+    {
+      "name": "Velvet Care",
+      "category": "Beauty studio",
+      "description": "A calm service menu with consultation booking.",
+      "images": [
+        "/uploads/velvet-care.jpg"
+      ],
+      "imageAlt": "Velvet Care beauty studio website template",
+      "popular": true
+    }
+  ]
 }

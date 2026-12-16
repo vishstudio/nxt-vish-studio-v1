@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-import { getServicePage } from '@/src/lib/content';
+import { getTemplatesPage } from '@/src/lib/content';
 import { toMetadata } from '@/src/lib/seo';
-import { ServiceComingSoonPage } from '@/src/views/ServiceComingSoonPage';
+import { TemplatesPage } from '@/src/views/TemplatesPage';
 
-export const metadata: Metadata = toMetadata(getServicePage('templates').seo);
+export const metadata: Metadata = toMetadata(getTemplatesPage().seo);
 
-const Templates = () => <ServiceComingSoonPage slug="templates" />;
-
-export default Templates;
+export default TemplatesPage;

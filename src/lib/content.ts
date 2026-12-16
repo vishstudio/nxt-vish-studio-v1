@@ -237,21 +237,11 @@ export interface ServiceSlide {
   href: string;
 }
 
-export interface TemplateItem {
-  name: string;
-  category: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  href: string;
-}
-
 export interface PopularTemplatesContent {
   label: string;
   heading: string;
   description: string;
   buttonLabel: string;
-  items: TemplateItem[];
 }
 
 export interface HomePageContent {
@@ -350,17 +340,28 @@ export function getServicesPage(): ServicesPageContent {
   return servicesJson as unknown as ServicesPageContent;
 }
 
+export interface ServiceDetail {
+  title: string;
+  text: string;
+}
+
 export interface ServicePageContent {
   seo: PageSeo;
   label: string;
   title: string;
-  mutedTitle?: string;
   description: string;
   primaryCtaLabel: string;
-  secondaryCtaLabel?: string;
-  secondaryCtaHref?: string;
-  noticeLabel?: string;
-  noticeText?: string;
+  offersLabel: string;
+  offersHeading: string;
+  offers: ServiceDetail[];
+  stepsLabel: string;
+  stepsHeading: string;
+  steps: ServiceDetail[];
+  workLabel: string;
+  workHeading: string;
+  workDescription: string;
+  workLayout: string;
+  caseStudies: { project: string }[];
 }
 
 import aiAutomationsJson from "@/content/pages/services/ai-automations.json";
@@ -377,7 +378,6 @@ const servicePages = {
   "mobile-apps": mobileAppsJson,
   "social-media-marketing": socialMediaMarketingJson,
   softwares: softwaresJson,
-  templates: templatesJson,
   websites: websitesJson,
 } as unknown as Record<string, ServicePageContent>;
 
@@ -686,3 +686,30 @@ import businessAppsJson from "@/content/pages/business-apps.json";
 export function getBusinessAppsPage(): BusinessAppsPageContent {
   return businessAppsJson as unknown as BusinessAppsPageContent;
 }
+
+export interface WebsiteTemplate {
+  name: string;
+  category: string;
+  description: string;
+  images: string[];
+  imageAlt: string;
+  popular: boolean;
+}
+
+export interface TemplatesPageContent {
+  seo: PageSeo;
+  label: string;
+  title: string;
+  description: string;
+  chooseLabel: string;
+  messageTemplate: string;
+  templates: WebsiteTemplate[];
+}
+
+export function getTemplatesPage(): TemplatesPageContent {
+  return templatesJson as unknown as TemplatesPageContent;
+}
+
+/** Anchor used to link straight to a template on the templates page. */
+export const getTemplateId = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

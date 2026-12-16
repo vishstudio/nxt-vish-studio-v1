@@ -183,40 +183,6 @@
     "label": "Website templates",
     "heading": "Popular templates",
     "description": "Start from a design that already works and make it yours: a faster, lower-cost way to get your business online.",
-    "buttonLabel": "View templates",
-    "items": [
-      {
-        "name": "Apex Fleet",
-        "category": "Car rental",
-        "description": "Live availability, fleet browsing and quick online reservations.",
-        "image": "/uploads/apex-macbook.jpg",
-        "imageAlt": "Apex Fleet car rental website template",
-        "href": "/services/templates"
-      },
-      {
-        "name": "Elite Rentals",
-        "category": "Event rentals",
-        "description": "Present your rental collection and take enquiries for each occasion.",
-        "image": "/uploads/elite-rentals-mcbook.jpg",
-        "imageAlt": "Elite Rentals event rentals website template",
-        "href": "/services/templates"
-      },
-      {
-        "name": "Oasis",
-        "category": "Villa stays",
-        "description": "An immersive villa showcase with date and guest booking up front.",
-        "image": "/uploads/oasis-ipad.jpg",
-        "imageAlt": "Oasis villa stays website template",
-        "href": "/services/templates"
-      },
-      {
-        "name": "Velvet Care",
-        "category": "Beauty studio",
-        "description": "A calm service menu with consultation booking.",
-        "image": "/uploads/velvet-care.jpg",
-        "imageAlt": "Velvet Care beauty studio website template",
-        "href": "/services/templates"
-      }
-    ]
+    "buttonLabel": "View templates"
   }
 }

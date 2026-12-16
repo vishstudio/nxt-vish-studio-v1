@@ -8,7 +8,9 @@ import { useTinaSettings } from '@/src/hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { NEWSLETTER_PROMPT_KEY, NewsletterSignup } from '../newsletter-signup/newsletter-signup';
 
-const shouldShowPrompt = () => window.localStorage.getItem(NEWSLETTER_PROMPT_KEY) === null;
+// Never opens over another dialog, such as a message being written in Contact us.
+const shouldShowPrompt = () =>
+  window.localStorage.getItem(NEWSLETTER_PROMPT_KEY) === null && !document.querySelector('[aria-modal="true"]');
 
 export const NewsletterPopup = () => {
   const { data: newsletterSettings } = useTinaSettings();

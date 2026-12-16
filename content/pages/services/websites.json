@@ -7,5 +7,74 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "Websites",
   "title": "Websites",
-  "description": "High-converting websites, landing pages, e-commerce experiences, and CMS-backed marketing sites built for speed, clarity, and trust."
+  "description": "High-converting websites, landing pages, e-commerce experiences, and CMS-backed marketing sites built for speed, clarity, and trust.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "Business websites",
+      "text": "A clear home for your business that explains what you do and makes it easy to get in touch."
+    },
+    {
+      "title": "Landing pages",
+      "text": "A focused page for one offer or campaign, built around a single next step."
+    },
+    {
+      "title": "Online shops",
+      "text": "Product pages and checkout that are simple to browse on a phone."
+    },
+    {
+      "title": "Easy content editing",
+      "text": "Change text, images and pages yourself, without asking a developer."
+    },
+    {
+      "title": "Search-friendly setup",
+      "text": "Page titles, structure and speed set up so search engines can read your site."
+    },
+    {
+      "title": "Fast on every screen",
+      "text": "Designed for phones first, then tablets and desktops."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Discover",
+      "text": "We learn about your business, your customers and what you want the site to achieve."
+    },
+    {
+      "title": "Plan",
+      "text": "We map the pages and what each visitor should be able to do."
+    },
+    {
+      "title": "Design and build",
+      "text": "We design the screens, then build them ready for phones and search engines."
+    },
+    {
+      "title": "Launch and support",
+      "text": "We test, go live and stay on hand afterwards."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Websites we built",
+  "workDescription": "A selection of sites we have designed and developed.",
+  "workLayout": "carousel",
+  "caseStudies": [
+    {
+      "project": "content/projects/moris-metrics.json"
+    },
+    {
+      "project": "content/projects/gogarage.json"
+    },
+    {
+      "project": "content/projects/ikigai-learning-ngo.json"
+    },
+    {
+      "project": "content/projects/imagine-plus-ltd.json"
+    },
+    {
+      "project": "content/projects/ss-power-pro.json"
+    }
+  ]
 }

@@ -39,15 +39,6 @@ fragment PageParts on Page {
       heading
       description
       buttonLabel
-      items {
-        __typename
-        name
-        category
-        description
-        image
-        imageAlt
-        href
-      }
     }
     projectsLabel
     projectsHeading
@@ -129,13 +120,88 @@ fragment PageParts on Page {
     }
     label
     title
-    mutedTitle
     description
     primaryCtaLabel
-    secondaryCtaLabel
-    secondaryCtaHref
-    noticeLabel
-    noticeText
+    offersLabel
+    offersHeading
+    offers {
+      __typename
+      title
+      text
+    }
+    stepsLabel
+    stepsHeading
+    steps {
+      __typename
+      title
+      text
+    }
+    workLabel
+    workHeading
+    workDescription
+    workLayout
+    caseStudies {
+      __typename
+      project {
+        ... on Project {
+          __typename
+          title
+          slug
+          category
+          techStack
+          image
+          year
+          role
+          order
+          featuredOnHome
+          description
+          fullDescription
+          overview
+          overviewImage
+          challenge
+          challengeImage
+          strategy
+          strategyImage
+          solution
+          solutionImage
+          gallery
+          siteUrl
+        }
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+      }
+    }
+  }
+  ... on PageWebsiteTemplates {
+    seo {
+      __typename
+      title
+      description
+    }
+    label
+    title
+    description
+    chooseLabel
+    messageTemplate
+    templates {
+      __typename
+      name
+      category
+      description
+      images
+      imageAlt
+      popular
+    }
   }
   ... on PageSaasProducts {
     seo {

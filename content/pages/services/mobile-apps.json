@@ -7,5 +7,58 @@
   "primaryCtaLabel": "Schedule a Free Call",
   "label": "Mobile Apps",
   "title": "Mobile apps",
-  "description": "Mobile-first product experiences for customer portals, booking flows, internal teams, and launch-ready iOS or Android app concepts."
+  "description": "Mobile-first product experiences for customer portals, booking flows, internal teams, and launch-ready iOS or Android app concepts.",
+  "offersLabel": "What's included",
+  "offersHeading": "What you get",
+  "offers": [
+    {
+      "title": "App design",
+      "text": "Screens that feel natural on iPhone and Android."
+    },
+    {
+      "title": "Customer journeys",
+      "text": "The shortest path from opening the app to getting something done."
+    },
+    {
+      "title": "Accounts and login",
+      "text": "Secure sign-in and profiles for your customers or team."
+    },
+    {
+      "title": "Bookings",
+      "text": "Let people pick a time and confirm from their phone."
+    },
+    {
+      "title": "Notifications",
+      "text": "Timely reminders and updates."
+    },
+    {
+      "title": "Clickable prototypes",
+      "text": "Try the key screens before the full app is built."
+    }
+  ],
+  "stepsLabel": "Process",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "title": "Define",
+      "text": "We agree who will use the app and what they need to do."
+    },
+    {
+      "title": "Map",
+      "text": "We plan each screen and how people move between them."
+    },
+    {
+      "title": "Prototype",
+      "text": "We build a clickable preview of the most important screens."
+    },
+    {
+      "title": "Build and launch",
+      "text": "We hand over a clear plan to build and release it."
+    }
+  ],
+  "workLabel": "Case studies",
+  "workHeading": "Related work",
+  "workDescription": "Projects that show how we approach this kind of work.",
+  "workLayout": "cards",
+  "caseStudies": []
 }
