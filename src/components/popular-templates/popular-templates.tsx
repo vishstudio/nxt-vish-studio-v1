@@ -52,7 +52,7 @@ export const PopularTemplates = () => {
             size="md"
             icon={<ArrowUpRight className="h-5 w-5" />}
             iconPosition="right"
-            className="w-full md:w-fit"
+            className="hidden w-fit md:inline-flex"
           >
             {content.buttonLabel}
           </Button>
@@ -86,6 +86,20 @@ export const PopularTemplates = () => {
               </li>
           ))}
         </SnapCarousel>
+
+        {/* On phones the button follows the cards, as in Selected Case Studies. */}
+        <div className="mt-12 flex md:hidden">
+          <Button
+            href={templatesPage}
+            variant="navigation"
+            size="md"
+            icon={<ArrowUpRight className="h-5 w-5" />}
+            iconPosition="right"
+            className="w-full"
+          >
+            {content.buttonLabel}
+          </Button>
+        </div>
       </div>
     </section>
   );

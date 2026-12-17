@@ -95,7 +95,7 @@ export const TrustedPartners = ({ variant = 'full' }: TrustedPartnersProps) => {
             >
               {data.trustDescription}
             </p>
-            <div className="mt-8">
+            <div className="mt-8 hidden md:block">
               <Button
                 href={PROJECT_INQUIRY_HREF}
                 variant="cta"
@@ -182,6 +182,20 @@ export const TrustedPartners = ({ variant = 'full' }: TrustedPartnersProps) => {
               ))}
             </div>
           </motion.div>
+          <div className="md:hidden">
+            <Button
+              href={PROJECT_INQUIRY_HREF}
+              variant="cta"
+              size="md"
+              icon={<CalendarCheck className="h-4 w-4" />}
+              iconPosition="right"
+              dataConversionAction={PROJECT_INQUIRY_ACTION}
+              className="w-full font-mono text-xs font-semibold uppercase tracking-widest"
+              tinaField={tinaField('ctaLabel')}
+            >
+              {data.ctaLabel}
+            </Button>
+          </div>
         </div>
       </div>
     </section>
