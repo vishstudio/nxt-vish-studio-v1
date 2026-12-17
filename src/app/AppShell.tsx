@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { AnimatePresence } from 'motion/react';
 import { Loader } from '@/src/components/loader/loader';
+import { FestiveDrift } from '@/src/components/festive-drift/festive-drift';
+import { HeroFestive } from '@/src/components/hero-festive/hero-festive';
 import { CustomCursor } from '@/src/components/custom-cursor/custom-cursor';
 import { COOKIE_SETTINGS_OPEN_EVENT } from '@/src/lib/cookie-consent';
 import { APP_READY_EVENT, HERO_REVEALED_EVENT } from '@/src/lib/site-events';
@@ -103,6 +105,8 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
     <>
       {/* Custom cursor lives here so it works on every page */}
       <CustomCursor />
+      <FestiveDrift />
+      <HeroFestive />
       <ServiceWorkerRegistration />
       <NewsletterPopup />
       {shouldLoadCookieSettings && (

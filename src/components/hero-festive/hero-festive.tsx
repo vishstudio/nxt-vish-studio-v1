@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 // Christmas decorations. They switch themselves on from 1 December to 1 January
 // (visitor's clock), so nothing has to be removed after the holidays.
@@ -13,7 +14,13 @@ export const useFestiveSeason = () => {
 };
 
 const bulbColors = ['#ff5a4d', '#ffd600', '#3ecf8e', '#ffffff'];
-const bulbCount = 36;
+const swagWidth = 180;
+const swagBulbs = Array.from({ length: 8 }, (_, index) => {
+  const t = (index + 0.5) / 8;
+
+  // Points along the drooping wire.
+  return { x: swagWidth * t, y: 2 + 56 * t * (1 - t), color: bulbColors[index % bulbColors.length] };
+});
 
 interface Flake {
   x: number;
@@ -58,7 +65,8 @@ export const Snow = ({ className = '' }: { className?: string }) => {
     let previousTime = 0;
 
     const resize = () => {
-      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      // Soft dots look the same at 1x, with far fewer pixels to repaint.
+      const scale = 1;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = width * scale;
@@ -69,6 +77,9 @@ export const Snow = ({ className = '' }: { className?: string }) => {
     };
 
     const draw = (time: number) => {
+      frame = window.requestAnimationFrame(draw);
+      // About 30 frames a second is enough for slow flakes and halves the work.
+      if (previousTime && time - previousTime < 30) return;
       const elapsed = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
       previousTime = time;
       context.clearRect(0, 0, width, height);
@@ -93,18 +104,16 @@ export const Snow = ({ className = '' }: { className?: string }) => {
           context.fill();
         }
       }
-
-      frame = window.requestAnimationFrame(draw);
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
     // Only animate while the hero is on screen.
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
+    const visibilityObserver = new IntersectionObserver((entries) => {
       window.cancelAnimationFrame(frame);
       previousTime = 0;
-      if (entry.isIntersecting) frame = window.requestAnimationFrame(draw);
+      if (entries[entries.length - 1].isIntersecting) frame = window.requestAnimationFrame(draw);
     });
     visibilityObserver.observe(canvas);
 
@@ -123,30 +132,74 @@ export const Snow = ({ className = '' }: { className?: string }) => {
   );
 };
 
-export const FestiveLights = () => (
-  <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between border-t border-white/15 px-2" aria-hidden="true">
-    {Array.from({ length: bulbCount }, (_, index) => {
-      const color = bulbColors[index % bulbColors.length];
+export const FestiveLights = () => {
+  // Two copies can be on screen at once (loader and banner), so each needs its own pattern.
+  const id = useId().replace(/:/g, '');
 
-      return (
-        <span
-          key={index}
-          // Every other bulb is dropped on narrow screens so they keep their spacing.
-          className={`festive-bulb h-2.5 w-[7px] rounded-full ${index % 2 ? 'mt-1.5' : 'mt-0.5'} ${index >= 16 ? 'max-sm:hidden' : ''}`}
-          style={{ backgroundColor: color, color, animationDelay: `${(index % 5) * -0.55}s` }}
-        />
-      );
-    })}
-  </div>
-);
+  // Alternate bulbs live on two layers. Fading a whole layer is done by the graphics card,
+  // whereas animating bulbs inside an SVG pattern repaints the entire string every frame.
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-9" aria-hidden="true">
+      {[0, 1].map((layer) => (
+        <svg key={layer} className="festive-bulbs absolute inset-0 h-full w-full" style={{ animationDelay: `${layer * -1.4}s` }}>
+          <defs>
+            <pattern id={`festive-lights-${id}-${layer}`} x="50%" width={swagWidth} height="36" patternUnits="userSpaceOnUse">
+              {swagBulbs
+                .filter((_, index) => index % 2 === layer)
+                .map((bulb) => (
+                  <g key={bulb.x}>
+                    <ellipse cx={bulb.x} cy={bulb.y + 6} rx="7" ry="9" fill={bulb.color} opacity="0.2" />
+                    <rect x={bulb.x - 1.5} y={bulb.y} width="3" height="3" fill="#8a8a8a" />
+                    <ellipse cx={bulb.x} cy={bulb.y + 7} rx="3.5" ry="5" fill={bulb.color} />
+                  </g>
+                ))}
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#festive-lights-${id}-${layer})`} />
+        </svg>
+      ))}
+      <svg className="absolute inset-0 h-full w-full">
+        <defs>
+          <pattern id={`festive-wire-${id}`} x="50%" width={swagWidth} height="36" patternUnits="userSpaceOnUse">
+            <path d={`M0 2Q${swagWidth / 2} 30 ${swagWidth} 2`} fill="none" stroke="#ffffff" strokeOpacity="0.3" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#festive-wire-${id})`} />
+      </svg>
+    </div>
+  );
+};
 
+/**
+ * Snow from the very top of the page to near the bottom of its hero, where it fades out.
+ * One layer for the whole site, so it also covers the navbar area and the promo banner.
+ */
 export const HeroFestive = () => {
   const isFestive = useFestiveSeason();
-  if (!isFestive) return null;
+  const pathname = usePathname();
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    if (!isFestive) return undefined;
+
+    const measure = () => {
+      const hero = document.querySelector('.hero, .page-hero');
+      // Pages without a hero get snow over most of the first screen.
+      setHeight(Math.round(hero ? hero.getBoundingClientRect().bottom + window.scrollY : window.innerHeight * 0.8));
+    };
+    // The body resizes when a page, its banner or its images arrive.
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    measure();
+
+    return () => observer.disconnect();
+  }, [isFestive, pathname]);
+
+  if (!isFestive || !height) return null;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
-      <Snow className="[mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden" style={{ height }} aria-hidden="true">
+      <Snow className="[mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
     </div>
   );
 };

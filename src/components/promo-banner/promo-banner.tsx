@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useTinaHome } from '../../hooks/useTinaVisualEditing';
 import { PROJECT_INQUIRY_HREF } from '../../lib/conversion';
+import { Button } from '../ui/button/button';
 import { FestiveLights, useFestiveSeason } from '../hero-festive/hero-festive';
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -14,6 +16,8 @@ export const PromoBanner = () => {
   // null until mounted, so the built page and the first browser render match.
   const [now, setNow] = useState<number | null>(null);
   const [isCopied, setIsCopied] = useState(false);
+  // True once the banner has scrolled away and the slim bar takes over.
+  const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
     setNow(Date.now());
@@ -31,12 +35,24 @@ export const PromoBanner = () => {
     if (!isVisible || !banner) return undefined;
 
     const root = document.documentElement;
+    // Changing a variable on the root restyles the whole page, so only write real changes.
+    const written = new Map<string, string>();
+    const write = (name: string, value: string) => {
+      if (written.get(name) === value) return;
+      written.set(name, value);
+      root.style.setProperty(name, value);
+    };
     const sync = () => {
-      root.style.setProperty('--promo-height', `${banner.offsetHeight}px`);
-      root.style.setProperty('--promo-offset', `${Math.max(banner.getBoundingClientRect().bottom, 0)}px`);
+      write('--promo-height', `${banner.offsetHeight}px`);
+      const { bottom } = banner.getBoundingClientRect();
+      const hasScrolledAway = bottom <= 0;
+      setIsCompact(hasScrolledAway);
+      // Keep the navbar clear of the slim bar.
+      write('--promo-offset', `${hasScrolledAway ? 24 : Math.round(bottom)}px`);
     };
     const resizeObserver = new ResizeObserver(sync);
     resizeObserver.observe(banner);
+    sync();
     window.addEventListener('scroll', sync, { passive: true });
 
     return () => {
@@ -58,6 +74,18 @@ export const PromoBanner = () => {
     { label: 'sec', value: secondsLeft === null ? null : secondsLeft % 60 },
   ];
 
+  const timeLeft =
+    secondsLeft === null
+      ? ''
+      : countdown.map((unit) => `${pad(unit.value ?? 0)}${unit.label.charAt(0)}`).join(' ');
+  const href = promo.ctaHref || PROJECT_INQUIRY_HREF;
+  // Any "20%" or "20% off" in the headline is picked out in yellow.
+  const headline = (promo.headline ?? '').split(/(\d+%(?:\s+off)?)/i).map((part, index) => (
+    <span key={index} className={index % 2 ? 'text-vish-accent' : undefined}>
+      {part}
+    </span>
+  ));
+
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(promo.code);
@@ -69,53 +97,109 @@ export const PromoBanner = () => {
   };
 
   return (
-    <aside
-      ref={bannerRef}
-      aria-label={promo.eyebrow || 'Promotion'}
-      data-tina-field={tinaField('promoBanner')}
-      className="relative overflow-hidden bg-[radial-gradient(120%_160%_at_100%_0%,#2a7a52_0%,#10452e_40%,#07281b_100%)] px-6 pb-5 pt-9 text-white md:px-12"
-    >
-      {isFestive && <FestiveLights />}
-      <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-4 text-center lg:flex-row lg:justify-center lg:gap-16 lg:text-left">
-        <div>
-          <p className="font-sans text-sm text-white/80">{promo.eyebrow}</p>
-          <p className="font-display text-2xl font-medium leading-tight tracking-tight md:text-4xl">{promo.headline}</p>
-        </div>
+    <>
+    <aside ref={bannerRef} aria-label={promo.eyebrow || 'Promotion'} className="bg-black px-3 pt-3 md:px-6">
+      <div
+        data-tina-field={tinaField('promoBanner')}
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_100%_0%,rgba(42,122,82,0.95)_0%,rgba(16,69,46,0.9)_40%,rgba(7,40,27,0.85)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(42,122,82,0.65)] px-4 pb-4 pt-8 text-white md:px-10 lg:pb-5 lg:pt-8 lg:rounded-[18px]"
+      >
+        {/* Sheen across the top-left, so the green reads as glass. */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.03)_30%,transparent_48%)]"
+          aria-hidden="true"
+        />
+        {isFestive && <FestiveLights />}
 
-        {hasCountdown && (
-          <div className="flex gap-2" role="timer" aria-live="off">
-            {countdown.map((unit) => (
-              <div key={unit.label} className="w-16 rounded-xl border border-white/20 bg-white/10 py-2 text-center md:w-[4.5rem]">
-                <span className="block font-display text-2xl font-medium leading-none tabular-nums">
-                  {unit.value === null ? '--' : pad(unit.value)}
-                </span>
-                <span className="mt-1 block font-sans text-[11px] text-white/70">{unit.label}</span>
-              </div>
-            ))}
+        <div className="relative flex flex-col items-center gap-3 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-vish-accent">{promo.eyebrow}</p>
+            <p className="mt-2 font-display text-[1.75rem] font-medium leading-none tracking-tight md:text-4xl">
+              {headline}
+            </p>
           </div>
-        )}
 
-        <div className="flex items-center gap-3">
+          {hasCountdown && (
+            <div className="flex divide-x divide-white/15" role="timer" aria-live="off">
+              {countdown.map((unit) => (
+                <div key={unit.label} className="w-16 text-center md:w-20">
+                  <span className="block font-display text-2xl font-medium leading-none tabular-nums md:text-4xl">
+                    {unit.value === null ? '--' : pad(unit.value)}
+                  </span>
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{unit.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="flex w-full items-stretch justify-center gap-2 sm:w-auto sm:gap-3">
+            {promo.code && (
+              <button
+                type="button"
+                onClick={copyCode}
+                aria-label={`Copy code ${promo.code}`}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-dashed border-vish-accent/50 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-vish-accent/10 sm:px-5 sm:py-3.5"
+              >
+                {isCopied ? 'Copied' : promo.code}
+                {isCopied ? (
+                  <Check className="h-4 w-4 text-vish-accent" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-4 w-4 text-vish-accent" aria-hidden="true" />
+                )}
+              </button>
+            )}
+            {promo.ctaLabel && (
+              <div className="flex-1 rounded-full shadow-[0_0_28px_rgba(255,214,0,0.22)] sm:flex-none">
+                <Button
+                  variant="cta"
+                  size="md"
+                  href={href}
+                  icon={<ArrowUpRight className="h-4 w-4" />}
+                  iconPosition="right"
+                  className="w-full px-4 py-3.5 font-mono sm:px-6 sm:py-4 text-xs font-semibold uppercase tracking-widest sm:w-auto"
+                >
+                  {promo.ctaLabel}
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    {isCompact && (
+      <aside
+        aria-label={`${promo.eyebrow || 'Promotion'} summary`}
+        className="promo-bar fixed inset-x-0 top-0 z-[45] h-10 overflow-hidden border-b border-white/15 bg-[rgba(16,69,46,0.88)] text-white shadow-[0_10px_30px_-16px_rgba(42,122,82,0.9)] backdrop-blur-md"
+      >
+        {/* Phones: one scrolling line that is itself the link. It stops while touched or focused. */}
+        <a href={href} className="promo-marquee flex h-full w-max items-center whitespace-nowrap text-xs md:hidden">
+          {[0, 1].map((copy) => (
+            <span key={copy} aria-hidden={copy === 1 || undefined} className="flex items-center gap-3 pr-10">
+              <span className="font-semibold">{headline}</span>
+              {timeLeft && <span className="tabular-nums text-white/70">{timeLeft}</span>}
+              {promo.code && <span className="font-mono tracking-widest text-vish-accent">{promo.code}</span>}
+              {promo.ctaLabel && <span className="underline underline-offset-4">{promo.ctaLabel}</span>}
+            </span>
+          ))}
+        </a>
+
+        <div className="hidden h-full items-center justify-center gap-6 px-6 md:flex">
+          <p className="font-display text-sm font-medium">{headline}</p>
+          {timeLeft && <span className="font-mono text-xs tabular-nums text-white/70">{timeLeft}</span>}
           {promo.code && (
-            <button
-              type="button"
-              onClick={copyCode}
-              aria-label={`Copy code ${promo.code}`}
-              className="rounded-full border border-dashed border-white/40 px-5 py-3 font-mono text-sm tracking-wider transition-colors hover:bg-white/10"
-            >
+            <button type="button" onClick={copyCode} aria-label={`Copy code ${promo.code}`} className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest">
               {isCopied ? 'Copied' : promo.code}
+              <Copy className="h-3.5 w-3.5 text-vish-accent" aria-hidden="true" />
             </button>
           )}
           {promo.ctaLabel && (
-            <a
-              href={promo.ctaHref || PROJECT_INQUIRY_HREF}
-              className="rounded-full bg-white px-6 py-3 font-sans text-sm font-semibold text-[#07281b] transition-transform hover:scale-105"
-            >
+            <a href={href} className="rounded-full bg-vish-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
               {promo.ctaLabel}
             </a>
           )}
         </div>
-      </div>
-    </aside>
+      </aside>
+    )}
+    </>
   );
 };

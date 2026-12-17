@@ -7,7 +7,7 @@ import { useReducedMotion } from 'motion/react';
 import { useTinaHome, useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { CarouselProgress } from '../carousel-progress/CarouselProgress';
 import { Button } from '../ui/button/button';
-import { getImageUrl } from '../../utils/imageUrl';
+import { getImageUrl, isVideoUrl } from '../../utils/imageUrl';
 import type { ServiceSlide } from '../../lib/content';
 
 interface ServiceCarouselProps {
@@ -27,6 +27,34 @@ const getSlideOffset = (index: number, activeIndex: number, count: number) => {
   return distance > count / 2 ? distance - count : distance;
 };
 
+/** A looping, muted video that only runs while its slide is the one being looked at. */
+const SlideVideo = ({ src, label, isPlaying }: { src: string; label: string; isPlaying: boolean }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // play() can be refused (e.g. low-power mode); the first frame stays on screen.
+    if (isPlaying) video.play().catch(() => { });
+    else video.pause();
+  }, [isPlaying]);
+
+  return (
+    <video
+      ref={videoRef}
+      // The fragment makes browsers show the first frame before playback starts.
+      src={`${src}#t=0.001`}
+      aria-label={label}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      className="size-full object-cover"
+    />
+  );
+};
+
 export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) => {
   const { data: home } = useTinaHome();
   const slides = slidesProp ?? home.serviceSlides;
@@ -34,7 +62,8 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
   const slideRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const pointerStartX = useRef<number | null>(null);
   const hasSwiped = useRef(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  // State rather than a ref, so the observer re-attaches if the element is replaced.
+  const [section, setSection] = useState<HTMLElement | null>(null);
   // How far the track is being dragged, as a fraction of one slide.
   const [drag, setDrag] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -60,13 +89,12 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
   useEffect(() => setHasMounted(true), []);
 
   useEffect(() => {
-    const section = sectionRef.current;
     if (!section) return undefined;
 
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.4 });
+    const observer = new IntersectionObserver((entries) => setIsInView(entries[entries.length - 1].isIntersecting), { threshold: 0.4 });
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [section]);
 
   // Restarts after every slide change, so a manual move gets the full delay too.
   useEffect(() => {
@@ -196,7 +224,7 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
 
   return (
     <section
-      ref={sectionRef}
+      ref={setSection}
       className="service-carousel bg-vish-bg py-12 text-white md:py-20"
       aria-roledescription="carousel"
       aria-labelledby="service-carousel-title"
@@ -233,13 +261,12 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
               aria-hidden={!isActive}
               onPointerEnter={handleHover}
               onPointerLeave={handleHover}
-              className={`col-start-1 row-start-1 w-[80%] justify-self-center duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:w-[72%] xl:w-[min(64%,72rem)] ${isWrapping || isDragging ? 'transition-none' : 'transition'} ${
-                isActive
-                  ? 'z-20'
-                  : isNeighbour
-                    ? 'z-10 scale-[0.94] opacity-45 hover:opacity-70'
-                    : 'pointer-events-none z-0 scale-[0.94] opacity-0'
-              }`}
+              className={`col-start-1 row-start-1 w-[80%] justify-self-center duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:w-[72%] xl:w-[min(64%,72rem)] ${isWrapping || isDragging ? 'transition-none' : 'transition'} ${isActive
+                ? 'z-20'
+                : isNeighbour
+                  ? 'z-10 scale-[0.94] opacity-45 hover:opacity-70'
+                  : 'pointer-events-none z-0 scale-[0.94] opacity-0'
+                }`}
               style={{ translate: `calc(${position} * (100% + var(--slide-gap))) 0` }}
             >
               <Link
@@ -256,7 +283,13 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
                 }}
                 className="group/slide relative block aspect-video select-none overflow-hidden rounded-2xl border border-white/10 bg-vish-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vish-accent md:rounded-3xl"
               >
-                {image ? (
+                {image && isVideoUrl(image) ? (
+                  <SlideVideo
+                    src={image}
+                    label={slide.imageAlt || slide.title}
+                    isPlaying={isActive && isInView && !isPaused && !shouldReduceMotion}
+                  />
+                ) : image ? (
                   <img
                     src={image}
                     alt={slide.imageAlt || slide.title}
@@ -268,10 +301,12 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
                 ) : null}
                 {/* The title always shows over the artwork; the description only on hover or keyboard focus. */}
                 <span
-                  className={`absolute inset-0 flex flex-col justify-end p-5 md:p-10 ${
-                    image ? 'bg-linear-to-t from-black/90 via-black/35 to-transparent' : ''
-                  }`}
+                  className={`absolute inset-0 flex flex-col justify-end p-5 md:p-10 ${image ? 'bg-linear-to-t from-black/90 via-black/35 to-transparent' : ''
+                    }`}
                 >
+                  <span className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-vish-accent md:mb-3">
+                    Services
+                  </span>
                   <span className="font-display text-2xl font-medium leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
                     {slide.title}<span className="text-vish-accent">.</span>
                   </span>
