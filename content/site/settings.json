@@ -378,6 +378,7 @@
     "intro": "Tell us a little about what you need and we will reply by email.",
     "nameLabel": "Name",
     "surnameLabel": "Surname",
+    "emailLabel": "Email (optional)",
     "messageLabel": "Message",
     "submitLabel": "Send message",
     "sendingLabel": "Sending...",

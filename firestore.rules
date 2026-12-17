@@ -79,7 +79,7 @@ service cloud.firestore {
     match /messages/{messageId} {
       allow create: if
         request.resource.data.keys().hasOnly([
-          'name', 'surname', 'message', 'status', 'source',
+          'name', 'surname', 'email', 'message', 'status', 'source',
           'createdAt', 'submittedAt'
         ]) &&
         request.resource.data.name is string &&
@@ -88,6 +88,9 @@ service cloud.firestore {
         request.resource.data.surname is string &&
         request.resource.data.surname.size() >= 1 &&
         request.resource.data.surname.size() <= 100 &&
+        (!('email' in request.resource.data) ||
+          (request.resource.data.email is string &&
+           request.resource.data.email.size() <= 200)) &&
         request.resource.data.message is string &&
         request.resource.data.message.size() >= 1 &&
         request.resource.data.message.size() <= 5000 &&

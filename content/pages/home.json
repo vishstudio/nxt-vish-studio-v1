@@ -10,7 +10,8 @@
     "endsAt": "2026-12-23T19:59:00.000Z",
     "code": "XMAS20",
     "ctaLabel": "Get 20% off",
-    "ctaHref": "/pricing"
+    "salesPhone": "+230 5914 7873",
+    "message": "Hi, I would like to claim the Christmas offer with the promo code {code}."
   },
   "heroLabel": "CREATIVE & DIGITAL AGENCY - Mauritius",
   "heroTypingPrefix": "We build your",

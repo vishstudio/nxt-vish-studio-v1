@@ -253,6 +253,7 @@ export const siteSettingsCollection: Collection = {
         textarea("intro", "Intro"),
         text("nameLabel", "Name Field Label"),
         text("surnameLabel", "Surname Field Label"),
+        text("emailLabel", "Email Field Label", "The email field is optional for visitors."),
         text("messageLabel", "Message Field Label"),
         text("submitLabel", "Send Button"),
         text("sendingLabel", "Sending Text"),

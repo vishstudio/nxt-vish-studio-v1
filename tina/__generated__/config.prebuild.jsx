@@ -141,7 +141,8 @@ var home = {
         },
         text("code", "Discount Code", "Optional"),
         text("ctaLabel", "Button Label"),
-        text("ctaHref", "Button Link", "Optional, e.g. /pricing. Empty opens the project inquiry.")
+        text("salesPhone", "Sales Phone Number", 'Offered as "Call our sales agent" when the button is clicked.'),
+        textarea("message", "Prefilled Message", "{code} is replaced by the discount code.")
       ]
     },
     text("heroLabel", "Impact Section Label", "Small heading of the section below the carousel."),
@@ -1310,6 +1311,7 @@ var siteSettingsCollection = {
         textarea("intro", "Intro"),
         text("nameLabel", "Name Field Label"),
         text("surnameLabel", "Surname Field Label"),
+        text("emailLabel", "Email Field Label", "The email field is optional for visitors."),
         text("messageLabel", "Message Field Label"),
         text("submitLabel", "Send Button"),
         text("sendingLabel", "Sending Text"),

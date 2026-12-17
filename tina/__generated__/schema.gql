@@ -108,7 +108,8 @@ type PageHomePromoBanner {
   endsAt: String
   code: String
   ctaLabel: String
-  ctaHref: String
+  salesPhone: String
+  message: String
 }
 
 type PageHomeHeroGallery {
@@ -785,7 +786,8 @@ input PageHomePromoBannerFilter {
   endsAt: DatetimeFilter
   code: StringFilter
   ctaLabel: StringFilter
-  ctaHref: StringFilter
+  salesPhone: StringFilter
+  message: StringFilter
 }
 
 input ImageFilter {
@@ -1569,6 +1571,7 @@ type SiteSettingsContactForm {
   intro: String
   nameLabel: String
   surnameLabel: String
+  emailLabel: String
   messageLabel: String
   submitLabel: String
   sendingLabel: String
@@ -1763,6 +1766,7 @@ input SiteSettingsContactFormFilter {
   intro: StringFilter
   nameLabel: StringFilter
   surnameLabel: StringFilter
+  emailLabel: StringFilter
   messageLabel: StringFilter
   submitLabel: StringFilter
   sendingLabel: StringFilter
@@ -1926,7 +1930,8 @@ input PageHomePromoBannerMutation {
   endsAt: String
   code: String
   ctaLabel: String
-  ctaHref: String
+  salesPhone: String
+  message: String
 }
 
 input PageHomeHeroGalleryMutation {
@@ -2678,6 +2683,7 @@ input SiteSettingsContactFormMutation {
   intro: String
   nameLabel: String
   surnameLabel: String
+  emailLabel: String
   messageLabel: String
   submitLabel: String
   sendingLabel: String

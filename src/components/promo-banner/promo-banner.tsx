@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useTinaHome } from '../../hooks/useTinaVisualEditing';
-import { PROJECT_INQUIRY_HREF } from '../../lib/conversion';
+import { trackButtonClick } from '../../lib/analytics';
+import { ContactPanel } from '../contact-panel/contact-panel';
+import { PromoChoice } from './promo-choice';
 import { Button } from '../ui/button/button';
 import { FestiveLights, useFestiveSeason } from '../hero-festive/hero-festive';
 
@@ -16,6 +18,9 @@ export const PromoBanner = () => {
   // null until mounted, so the built page and the first browser render match.
   const [now, setNow] = useState<number | null>(null);
   const [isCopied, setIsCopied] = useState(false);
+  // Which dialog is open: the "message or call" choice, or the message form.
+  const [dialog, setDialog] = useState<'choice' | 'message' | null>(null);
+  const closeDialog = useCallback(() => setDialog(null), []);
   // True once the banner has scrolled away and the slim bar takes over.
   const [isCompact, setIsCompact] = useState(false);
 
@@ -78,7 +83,11 @@ export const PromoBanner = () => {
     secondsLeft === null
       ? ''
       : countdown.map((unit) => `${pad(unit.value ?? 0)}${unit.label.charAt(0)}`).join(' ');
-  const href = promo.ctaHref || PROJECT_INQUIRY_HREF;
+  const claim = () => {
+    trackButtonClick('promo_claim', 'promo');
+    setDialog('choice');
+  };
+  const claimMessage = (promo.message || 'Hi, I would like to claim your offer with the code {code}.').replace('{code}', promo.code);
   // Any "20%" or "20% off" in the headline is picked out in yellow.
   const headline = (promo.headline ?? '').split(/(\d+%(?:\s+off)?)/i).map((part, index) => (
     <span key={index} className={index % 2 ? 'text-vish-accent' : undefined}>
@@ -152,7 +161,8 @@ export const PromoBanner = () => {
                 <Button
                   variant="cta"
                   size="md"
-                  href={href}
+                  type="button"
+                  onClick={claim}
                   icon={<ArrowUpRight className="h-4 w-4" />}
                   iconPosition="right"
                   className="w-full px-4 py-3.5 font-mono sm:px-6 sm:py-4 text-xs font-semibold uppercase tracking-widest sm:w-auto"
@@ -172,7 +182,7 @@ export const PromoBanner = () => {
         className="promo-bar fixed inset-x-0 top-0 z-[45] h-10 overflow-hidden border-b border-white/15 bg-[rgba(16,69,46,0.88)] text-white shadow-[0_10px_30px_-16px_rgba(42,122,82,0.9)] backdrop-blur-md"
       >
         {/* Phones: one scrolling line that is itself the link. It stops while touched or focused. */}
-        <a href={href} className="promo-marquee flex h-full w-max items-center whitespace-nowrap text-xs md:hidden">
+        <button type="button" onClick={claim} aria-haspopup="dialog" className="promo-marquee flex h-full w-max items-center whitespace-nowrap text-xs md:hidden">
           {[0, 1].map((copy) => (
             <span key={copy} aria-hidden={copy === 1 || undefined} className="flex items-center gap-3 pr-10">
               <span className="font-semibold">{headline}</span>
@@ -181,7 +191,7 @@ export const PromoBanner = () => {
               {promo.ctaLabel && <span className="underline underline-offset-4">{promo.ctaLabel}</span>}
             </span>
           ))}
-        </a>
+        </button>
 
         <div className="hidden h-full items-center justify-center gap-6 px-6 md:flex">
           <p className="font-display text-sm font-medium">{headline}</p>
@@ -193,13 +203,18 @@ export const PromoBanner = () => {
             </button>
           )}
           {promo.ctaLabel && (
-            <a href={href} className="rounded-full bg-vish-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
+            <button type="button" onClick={claim} aria-haspopup="dialog" className="rounded-full bg-vish-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
               {promo.ctaLabel}
-            </a>
+            </button>
           )}
         </div>
       </aside>
     )}
+
+    {dialog === 'choice' && (
+      <PromoChoice heading={promo.headline} phone={promo.salesPhone ?? ''} onMessage={() => setDialog('message')} onClose={closeDialog} />
+    )}
+    <ContactPanel festive isOpen={dialog === 'message'} onClose={closeDialog} initialMessage={claimMessage} />
     </>
   );
 };

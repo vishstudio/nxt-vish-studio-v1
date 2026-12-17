@@ -95,7 +95,7 @@ export async function createNewsletterSubscription(
   return document.id;
 }
 
-export async function createContactMessage(payload: { name: string; surname: string; message: string }) {
+export async function createContactMessage(payload: { name: string; surname: string; email?: string; message: string }) {
   if (!isFirebaseConfigured()) {
     throw new Error("Messaging is not configured yet. Please contact hello@vish.studio.");
   }
@@ -105,6 +105,8 @@ export async function createContactMessage(payload: { name: string; surname: str
   const document = await addDoc(collection(database, "messages"), {
     name: payload.name.trim(),
     surname: payload.surname.trim(),
+    // Optional: only stored when the visitor gave one.
+    ...(payload.email?.trim() ? { email: payload.email.trim() } : {}),
     message: payload.message.trim(),
     status: "new",
     source: "vish.studio/contact",

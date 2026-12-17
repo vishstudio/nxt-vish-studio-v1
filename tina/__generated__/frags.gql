@@ -14,7 +14,8 @@ fragment PageParts on Page {
       endsAt
       code
       ctaLabel
-      ctaHref
+      salesPhone
+      message
     }
     heroLabel
     heroTypingPrefix
@@ -731,6 +732,7 @@ fragment SiteSettingsParts on SiteSettings {
     intro
     nameLabel
     surnameLabel
+    emailLabel
     messageLabel
     submitLabel
     sendingLabel

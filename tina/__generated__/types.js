@@ -22,7 +22,8 @@ export const PagePartsFragmentDoc = gql`
       endsAt
       code
       ctaLabel
-      ctaHref
+      salesPhone
+      message
     }
     heroLabel
     heroTypingPrefix
@@ -740,6 +741,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
     intro
     nameLabel
     surnameLabel
+    emailLabel
     messageLabel
     submitLabel
     sendingLabel

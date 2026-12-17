@@ -152,6 +152,7 @@ export interface SiteSettings {
     intro: string;
     nameLabel: string;
     surnameLabel: string;
+    emailLabel: string;
     messageLabel: string;
     submitLabel: string;
     sendingLabel: string;
@@ -262,7 +263,8 @@ export interface HomePageContent {
     endsAt?: string;
     code: string;
     ctaLabel: string;
-    ctaHref?: string;
+    salesPhone?: string;
+    message?: string;
   };
   heroStats: HeroStat[];
   projectsLabel: string;
