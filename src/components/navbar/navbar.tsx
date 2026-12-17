@@ -140,7 +140,7 @@ export const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-6 md:px-12"
+        className="fixed top-[calc(var(--promo-offset,0px)+1.5rem)] left-0 right-0 z-50 flex justify-center pointer-events-none px-6 md:px-12"
       >
         <div
           className={`pointer-events-auto relative flex w-full max-w-[1400px] items-center justify-between transition-all duration-300 ${effectiveIsScrolled

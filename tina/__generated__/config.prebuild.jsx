@@ -123,6 +123,27 @@ var home = {
   label: "Home Page",
   fields: [
     seoField,
+    {
+      type: "object",
+      name: "promoBanner",
+      label: "Promo Banner",
+      description: "Sale banner above the homepage hero.",
+      fields: [
+        { type: "boolean", name: "enabled", label: "Show the banner" },
+        text("eyebrow", "Small Line", "e.g. Christmas sale"),
+        text("headline", "Headline", "e.g. 20% off every package"),
+        {
+          type: "datetime",
+          name: "endsAt",
+          label: "Offer Ends",
+          description: "Drives the countdown. The banner hides itself after this time. Leave empty for no countdown.",
+          ui: { timeFormat: "HH:mm" }
+        },
+        text("code", "Discount Code", "Optional"),
+        text("ctaLabel", "Button Label"),
+        text("ctaHref", "Button Link", "Optional, e.g. /pricing. Empty opens the project inquiry.")
+      ]
+    },
     text("heroLabel", "Impact Section Label", "Small heading of the section below the carousel."),
     text("heroTypingPrefix", "Hero Headline Prefix", "Fixed first line, e.g. We build your"),
     stringList("heroTypingPhrases", "Hero Rotating Phrases", "Each phrase is typed after the prefix. End with a period to show the yellow accent."),

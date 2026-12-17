@@ -138,7 +138,7 @@ export const Hero = () => {
   });
 
   return (
-    <section className="hero relative mt-14 flex flex-col justify-center overflow-hidden bg-black pb-12 pt-24 text-center lg:pb-8 lg:pt-[clamp(5rem,14svh,8rem)] lg:min-h-[calc(100svh-3.5rem)]">
+    <section className="hero relative mt-14 flex flex-col justify-center overflow-hidden bg-black pb-12 pt-24 text-center lg:pb-8 lg:pt-[clamp(5rem,14svh,8rem)] lg:min-h-[calc(100svh-3.5rem-var(--promo-height,0px))]">
       {/* A fixed layer clipped to the hero: the V stays put while the hero scrolls over it. */}
       <div className="pointer-events-none absolute inset-0 [clip-path:inset(0)]" aria-hidden="true">
         <div className="fixed inset-x-0 bottom-0 top-14">

@@ -101,6 +101,16 @@ type PageHomeSeo {
   description: String
 }
 
+type PageHomePromoBanner {
+  enabled: Boolean
+  eyebrow: String
+  headline: String
+  endsAt: String
+  code: String
+  ctaLabel: String
+  ctaHref: String
+}
+
 type PageHomeHeroGallery {
   image: String
   alt: String
@@ -138,6 +148,7 @@ type PageHomeProcessSteps {
 
 type PageHome implements Node & Document {
   seo: PageHomeSeo
+  promoBanner: PageHomePromoBanner
   heroLabel: String
   heroTypingPrefix: String
   heroTypingPhrases: [String]
@@ -754,6 +765,29 @@ input PageHomeSeoFilter {
   description: StringFilter
 }
 
+input BooleanFilter {
+  eq: Boolean
+  exists: Boolean
+}
+
+input DatetimeFilter {
+  after: String
+  before: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
+input PageHomePromoBannerFilter {
+  enabled: BooleanFilter
+  eyebrow: StringFilter
+  headline: StringFilter
+  endsAt: DatetimeFilter
+  code: StringFilter
+  ctaLabel: StringFilter
+  ctaHref: StringFilter
+}
+
 input ImageFilter {
   startsWith: String
   eq: String
@@ -808,6 +842,7 @@ input PageHomeProcessStepsFilter {
 
 input PageHomeFilter {
   seo: PageHomeSeoFilter
+  promoBanner: PageHomePromoBannerFilter
   heroLabel: StringFilter
   heroTypingPrefix: StringFilter
   heroTypingPhrases: StringFilter
@@ -937,11 +972,6 @@ input PageServicePageFilter {
 input PageWebsiteTemplatesSeoFilter {
   title: StringFilter
   description: StringFilter
-}
-
-input BooleanFilter {
-  eq: Boolean
-  exists: Boolean
 }
 
 input PageWebsiteTemplatesTemplatesFilter {
@@ -1889,6 +1919,16 @@ input PageHomeSeoMutation {
   description: String
 }
 
+input PageHomePromoBannerMutation {
+  enabled: Boolean
+  eyebrow: String
+  headline: String
+  endsAt: String
+  code: String
+  ctaLabel: String
+  ctaHref: String
+}
+
 input PageHomeHeroGalleryMutation {
   image: String
   alt: String
@@ -1926,6 +1966,7 @@ input PageHomeProcessStepsMutation {
 
 input PageHomeMutation {
   seo: PageHomeSeoMutation
+  promoBanner: PageHomePromoBannerMutation
   heroLabel: String
   heroTypingPrefix: String
   heroTypingPhrases: [String]

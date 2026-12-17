@@ -4,10 +4,12 @@ import { useEffect, useRef } from 'react';
 import { BrandWatermark } from '../brand-watermark/brand-watermark';
 import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { LogoText } from '../logo-text/logo-text';
+import { FestiveLights, Snow, useFestiveSeason } from '../hero-festive/hero-festive';
 
 export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void }) => {
   const { data: { loaderMotto } } = useTinaSettings();
   const hasCompleted = useRef(false);
+  const isFestive = useFestiveSeason();
 
   useEffect(() => {
     const completeLoading = () => {
@@ -31,6 +33,12 @@ export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void })
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
       <BrandWatermark isVisible animateOnReveal={false} className="opacity-[0.03]" />
+      {isFestive && (
+        <>
+          <Snow className="pointer-events-none" />
+          <FestiveLights />
+        </>
+      )}
 
       <div className="relative z-10 flex flex-col items-center text-center">
         <motion.div

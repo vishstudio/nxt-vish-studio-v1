@@ -255,6 +255,15 @@ export interface HomePageContent {
   heroDescription: string;
   heroPrimaryCtaLabel: string;
   heroSecondaryCtaLabel: string;
+  promoBanner?: {
+    enabled: boolean;
+    eyebrow: string;
+    headline: string;
+    endsAt?: string;
+    code: string;
+    ctaLabel: string;
+    ctaHref?: string;
+  };
   heroStats: HeroStat[];
   projectsLabel: string;
   projectsHeading: string;

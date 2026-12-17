@@ -7,6 +7,8 @@
  */
 import { Navbar } from '../components/navbar/navbar';
 import { Hero } from '../components/hero/hero';
+import { HeroFestive } from '../components/hero-festive/hero-festive';
+import { PromoBanner } from '../components/promo-banner/promo-banner';
 import { ServiceCarousel } from '../components/service-carousel/service-carousel';
 import { getServicesPage, getSiteSettings } from '../lib/content';
 import { HomeImpact } from '../components/home-impact/home-impact';
@@ -97,7 +99,12 @@ export const Home = () => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd) }}
         />
         <p className="sr-only">{siteSettings.business.description}</p>
-        <Hero />
+        {/* One snow layer over both, so flakes fall from the banner to the end of the hero. */}
+        <div className="relative">
+          <PromoBanner />
+          <Hero />
+          <HeroFestive />
+        </div>
         <HomeImpact />
         <ServiceCarousel />
         <ProjectsCta index={0} backgroundImage={homeCtaBackgroundImages[0]} />

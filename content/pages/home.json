@@ -3,6 +3,15 @@
     "title": "Creative Agency in Mauritius | VISH Studio",
     "description": "VISH Studio is a creative and digital agency in Mauritius. Websites, branding, social media marketing, mobile apps, SaaS and AI automation. Book a free call."
   },
+  "promoBanner": {
+    "enabled": true,
+    "eyebrow": "Christmas sale",
+    "headline": "20% off every package",
+    "endsAt": "2026-12-23T19:59:00.000Z",
+    "code": "XMAS20",
+    "ctaLabel": "Get 20% off",
+    "ctaHref": "/pricing"
+  },
   "heroLabel": "CREATIVE & DIGITAL AGENCY - Mauritius",
   "heroTypingPrefix": "We build your",
   "heroTypingPhrases": [

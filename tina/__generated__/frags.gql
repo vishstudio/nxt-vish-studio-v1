@@ -6,6 +6,16 @@ fragment PageParts on Page {
       title
       description
     }
+    promoBanner {
+      __typename
+      enabled
+      eyebrow
+      headline
+      endsAt
+      code
+      ctaLabel
+      ctaHref
+    }
     heroLabel
     heroTypingPrefix
     heroTypingPhrases

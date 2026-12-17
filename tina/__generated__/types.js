@@ -14,6 +14,16 @@ export const PagePartsFragmentDoc = gql`
       title
       description
     }
+    promoBanner {
+      __typename
+      enabled
+      eyebrow
+      headline
+      endsAt
+      code
+      ctaLabel
+      ctaHref
+    }
     heroLabel
     heroTypingPrefix
     heroTypingPhrases
@@ -24,20 +34,8 @@ export const PagePartsFragmentDoc = gql`
       alt
       href
     }
-    heroSignals {
-      __typename
-      label
-      icon
-    }
     heroPrimaryCtaLabel
     heroSecondaryCtaLabel
-    heroCapabilityLabel
-    heroCapabilityHeading
-    heroCapabilityItems {
-      __typename
-      label
-      icon
-    }
     heroStats {
       __typename
       label
@@ -53,9 +51,13 @@ export const PagePartsFragmentDoc = gql`
       imageAlt
       href
     }
-    aboutHeading
-    aboutParagraph1
-    aboutParagraph2
+    popularTemplates {
+      __typename
+      label
+      heading
+      description
+      buttonLabel
+    }
     projectsLabel
     projectsHeading
     projectsDescription
@@ -118,28 +120,14 @@ export const PagePartsFragmentDoc = gql`
       items
       ctaLabel
     }
-    showcase {
-      __typename
-      label
-      heading
-      description
-      listLabel
-      coversLabel
-      focusLabel
-    }
     explorer {
       __typename
       label
       heading
       description
-      listLabel
-      listPrompt
-      allServicesLabel
-      selectedLabel
       planLabel
       scopeLabel
       ctaLabel
-      imageLabel
     }
   }
   ... on PageServicePage {
@@ -150,13 +138,88 @@ export const PagePartsFragmentDoc = gql`
     }
     label
     title
-    mutedTitle
     description
     primaryCtaLabel
-    secondaryCtaLabel
-    secondaryCtaHref
-    noticeLabel
-    noticeText
+    offersLabel
+    offersHeading
+    offers {
+      __typename
+      title
+      text
+    }
+    stepsLabel
+    stepsHeading
+    steps {
+      __typename
+      title
+      text
+    }
+    workLabel
+    workHeading
+    workDescription
+    workLayout
+    caseStudies {
+      __typename
+      project {
+        ... on Project {
+          __typename
+          title
+          slug
+          category
+          techStack
+          image
+          year
+          role
+          order
+          featuredOnHome
+          description
+          fullDescription
+          overview
+          overviewImage
+          challenge
+          challengeImage
+          strategy
+          strategyImage
+          solution
+          solutionImage
+          gallery
+          siteUrl
+        }
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+      }
+    }
+  }
+  ... on PageWebsiteTemplates {
+    seo {
+      __typename
+      title
+      description
+    }
+    label
+    title
+    description
+    chooseLabel
+    messageTemplate
+    templates {
+      __typename
+      name
+      category
+      description
+      images
+      imageAlt
+      popular
+    }
   }
   ... on PageSaasProducts {
     seo {
@@ -218,6 +281,21 @@ export const PagePartsFragmentDoc = gql`
     emptyCtaLabel
   }
   ... on PagePricing {
+    defaultCarePlan {
+      __typename
+      title
+      price
+      priceGbp
+      cadence
+      summary
+    }
+    defaultAddOn {
+      __typename
+      label
+      price
+      priceGbp
+      note
+    }
     seo {
       __typename
       title
@@ -229,9 +307,6 @@ export const PagePartsFragmentDoc = gql`
     heroSubtext
     heroBackgroundImage
     heroBackgroundImageUrl
-    sectionLabel
-    sectionHeading
-    sectionSubtext
     pricingCategories {
       __typename
       label
@@ -248,12 +323,6 @@ export const PagePartsFragmentDoc = gql`
         delivery
         tagline
         featured
-        ctaLabel
-        ctaLink {
-          __typename
-          linkType
-          linkValue
-        }
         features
         carePlan {
           __typename
@@ -289,9 +358,6 @@ export const PagePartsFragmentDoc = gql`
     labels {
       __typename
       mostPopular
-      choosePlan
-      viewAllPlans
-      carePlanPrefix
       bestForPrefix
       revisionsPrefix
       careLabel
@@ -314,7 +380,6 @@ export const PagePartsFragmentDoc = gql`
     heroLabel
     heading
     subtext
-    viewAllLabel
     emptyMessage
     testimonials {
       __typename
@@ -343,6 +408,8 @@ export const PagePartsFragmentDoc = gql`
     nextLabel
   }
   ... on PageProjects {
+    caseStudyLabel
+    siteLinkLabel
     seo {
       __typename
       title
@@ -561,9 +628,6 @@ export const SiteSettingsPartsFragmentDoc = gql`
     }
     servicesMenu {
       __typename
-      label
-      heading
-      description
       overviewLabel
       overviewDescription
       items {
@@ -619,7 +683,6 @@ export const SiteSettingsPartsFragmentDoc = gql`
       name
       role
       image
-      bio
       order
     }
   }
@@ -663,6 +726,38 @@ export const SiteSettingsPartsFragmentDoc = gql`
       url
     }
   }
+  business {
+    __typename
+    description
+    locality
+    countryCode
+    keywords
+  }
+  contactForm {
+    __typename
+    eyebrow
+    heading
+    intro
+    nameLabel
+    surnameLabel
+    messageLabel
+    submitLabel
+    sendingLabel
+    successHeading
+    successMessage
+    closeLabel
+    errorMessage
+  }
+  errorPage {
+    __typename
+    heading
+    message
+    retryLabel
+    reloadLabel
+  }
+  newsletterEmailLabel
+  newsletterEmailPlaceholder
+  newsletterSubmittingLabel
 }
     `;
 export const ProjectPartsFragmentDoc = gql`
