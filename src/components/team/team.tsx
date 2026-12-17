@@ -44,6 +44,14 @@ export const Team = ({ showTitle = true, members }: TeamProps) => {
   const teamData = members ?? settings.team.members ?? [];
   const team = [...teamData].sort((a, b) => a.order - b.order);
 
+  const scrollToMember = (index: number) => {
+    const carousel = carouselRef.current;
+    const card = carousel?.querySelectorAll<HTMLElement>('[data-team-card]')[index];
+    if (!carousel || !card) return;
+
+    carousel.scrollTo({ left: card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
+  };
+
   useEffect(() => {
     const desktopMediaQuery = window.matchMedia('(min-width: 1024px)');
     const mobileMediaQuery = window.matchMedia('(max-width: 767px)');
@@ -109,14 +117,7 @@ export const Team = ({ showTitle = true, members }: TeamProps) => {
 
       const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-team-card]'));
       if (cards.length === 0) return;
-      const nextCard = cards[(activeMemberIndex + 1) % cards.length];
-
-      if (!nextCard) return;
-
-      carousel.scrollTo({
-        left: nextCard.offsetLeft - (carousel.clientWidth - nextCard.offsetWidth) / 2,
-        behavior: 'smooth',
-      });
+      scrollToMember((activeMemberIndex + 1) % cards.length);
     };
 
     const interval = window.setInterval(advanceCarousel, 5000);
@@ -251,7 +252,9 @@ export const Team = ({ showTitle = true, members }: TeamProps) => {
         <CarouselProgress
           count={team.length}
           activeIndex={activeMemberIndex}
-          className="mt-6 flex justify-center md:hidden"
+          onSelect={scrollToMember}
+          getLabel={(index) => `Show ${team[index].name}`}
+          className="mt-6 lg:hidden"
         />
       </div>
     </section>

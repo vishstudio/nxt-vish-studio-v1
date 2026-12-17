@@ -58,7 +58,7 @@ export const PopularTemplates = () => {
           </Button>
         </motion.div>
 
-        <SnapCarousel labels={items.map((item) => item.name)} phonesOnly>
+        <SnapCarousel labels={items.map((item) => item.name)} phonesOnly autoScroll>
           {items.map((item, index) => (
 
               <li key={`${item.name}-${index}`}>

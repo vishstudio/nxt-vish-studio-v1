@@ -1,8 +1,9 @@
 'use client';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import { useTinaTestimonials } from '../../hooks/useTinaVisualEditing';
+import { CarouselProgress } from '../carousel-progress/CarouselProgress';
 import { SectionTitle } from '../ui/section-title/section-title';
 
 export const Testimonials = () => {
@@ -88,25 +89,6 @@ export const Testimonials = () => {
             </p>
           </motion.div>
 
-          {/* Nav arrows */}
-          {testimonials.length > 1 && (
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => { go(-1); resetTimer(); }}
-                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-vish-accent hover:text-vish-accent transition-all duration-300"
-                aria-label="Previous"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => { go(1); resetTimer(); }}
-                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-vish-accent hover:text-vish-accent transition-all duration-300"
-                aria-label="Next"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Card */}
@@ -153,19 +135,15 @@ export const Testimonials = () => {
           </AnimatePresence>
         </div>
 
-        {/* Dots */}
-        {testimonials.length > 1 && (
-          <div className="flex gap-2 mt-14">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => { setDirection(i > active ? 1 : -1); setActive(i); resetTimer(); }}
-                className={`h-px transition-all duration-300 ${i === active ? 'w-10 bg-vish-accent' : 'w-4 bg-white/20 hover:bg-white/40'}`}
-                aria-label={`Go to testimonial ${i + 1}`}
-              />
-            ))}
-          </div>
-        )}
+        <CarouselProgress
+          count={testimonials.length}
+          activeIndex={active}
+          onSelect={(i) => { setDirection(i > active ? 1 : -1); setActive(i); resetTimer(); }}
+          onPrevious={() => { go(-1); resetTimer(); }}
+          onNext={() => { go(1); resetTimer(); }}
+          getLabel={(i) => `Go to testimonial ${i + 1}`}
+          className="mt-14"
+        />
 
       </div>
     </section>

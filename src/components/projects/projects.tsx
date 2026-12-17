@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTinaHome, useTinaProjectsList } from '../../hooks/useTinaVisualEditing';
 import { trackProjectSiteClick } from '../../lib/analytics';
 import { Button } from '../ui/button/button';
+import { SnapCarousel } from '../ui/snap-carousel/snap-carousel';
 import { SectionTitle } from '../ui/section-title/section-title';
 import { Media } from '../ui/media/media';
 import type { Project } from '../../lib/projects';
@@ -12,11 +13,12 @@ import type { Project } from '../../lib/projects';
 interface ProjectPreviewProps {
   project: Project;
   siteLinkLabel: string;
+  imageClassName?: string;
 }
 
 const getCategoryLabel = (project: Project) => project.category.join(' / ');
 
-export const ProjectPreview = ({ project, siteLinkLabel }: ProjectPreviewProps) => {
+export const ProjectPreview = ({ project, siteLinkLabel, imageClassName = 'aspect-4/5' }: ProjectPreviewProps) => {
   const category = getCategoryLabel(project);
 
   return (
@@ -26,7 +28,7 @@ export const ProjectPreview = ({ project, siteLinkLabel }: ProjectPreviewProps) 
         className="block overflow-hidden rounded-2xl bg-white/[0.035]"
         data-cursor="project"
       >
-        <div className="relative aspect-4/5 overflow-hidden">
+        <div className={`relative overflow-hidden ${imageClassName}`}>
           <Media
             src={project.image}
             alt={project.title}
@@ -129,15 +131,22 @@ export const Projects = ({ showViewAll = true }: { showViewAll?: boolean }) => {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-12">
+        <SnapCarousel
+          labels={projects.map((project) => project.title)}
+          className="md:grid-cols-4 md:gap-y-12"
+          phonesOnly
+          autoScroll
+        >
           {projects.map((project) => (
-            <ProjectPreview
-              key={project.slug}
-              project={project}
-              siteLinkLabel={content.projectsSiteLinkLabel}
-            />
+            <li key={project.slug}>
+              <ProjectPreview
+                project={project}
+                siteLinkLabel={content.projectsSiteLinkLabel}
+                imageClassName="aspect-4/3 sm:aspect-4/5"
+              />
+            </li>
           ))}
-        </div>
+        </SnapCarousel>
 
         {showViewAll && (
           <div className="mt-12 flex md:hidden">

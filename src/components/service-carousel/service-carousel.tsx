@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useTinaHome, useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { CarouselProgress } from '../carousel-progress/CarouselProgress';
-import { Button } from '../ui/button/button';
 import { getImageUrl, isVideoUrl } from '../../utils/imageUrl';
 import type { ServiceSlide } from '../../lib/content';
 
@@ -18,8 +16,6 @@ interface ServiceCarouselProps {
 const swipeThresholdPx = 40;
 const dragStartPx = 8;
 const autoAdvanceMs = 5000;
-// Above this, the dots no longer fit beside the arrows on a 320px screen.
-const maxPhoneDots = 8;
 
 /** Shortest signed distance from the active slide, so the track loops in both directions. */
 const getSlideOffset = (index: number, activeIndex: number, count: number) => {
@@ -81,7 +77,6 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
   // The server cannot know the preference, so apply it only after hydration.
   const shouldReduceMotion = hasMounted && prefersReducedMotion;
   const count = slides.length;
-  const hasManySlides = count > maxPhoneDots;
   const isDragging = drag !== 0;
   const isAutoAdvancing =
     count > 1 && isInView && !shouldReduceMotion && !isPaused && !isHovered && !hasKeyboardFocus && !isPressed;
@@ -327,41 +322,17 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
       </div>
 
       {count > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-1.5 px-1 md:mt-8 md:gap-3">
-          <Button
-            variant="secondary"
-            size="icon"
-            className="size-11 shrink-0"
-            onClick={() => goTo(activeIndex - 1)}
-            icon={<ChevronLeft className="size-4" aria-hidden="true" />}
-            ariaLabel="Previous service"
-          >
-            {null}
-          </Button>
+        <div className="mt-6 flex items-center justify-center px-1 md:mt-8">
           <CarouselProgress
             count={count}
             activeIndex={activeIndex}
             onSelect={goTo}
-            position={activeIndex - drag}
-            isDragging={isDragging}
+            onPrevious={() => goTo(activeIndex - 1)}
+            onNext={() => goTo(activeIndex + 1)}
             getLabel={(index) => `Show ${slides[index].title}`}
-            className={`${hasManySlides ? 'hidden sm:flex' : 'flex'} h-11 rounded-full border border-white/10 bg-white/[0.035] px-1 sm:px-2 md:px-3`}
+            previousLabel="Previous service"
+            nextLabel="Next service"
           />
-          {hasManySlides && (
-            <span className="min-w-16 text-center text-sm tabular-nums text-white/70 sm:hidden" aria-hidden="true">
-              {activeIndex + 1} / {count}
-            </span>
-          )}
-          <Button
-            variant="secondary"
-            size="icon"
-            className="size-11 shrink-0"
-            onClick={() => goTo(activeIndex + 1)}
-            icon={<ChevronRight className="size-4" aria-hidden="true" />}
-            ariaLabel="Next service"
-          >
-            {null}
-          </Button>
           {/* No visible pause control; keyboard users still get one when they tab to it. */}
           {!shouldReduceMotion && (
             <button

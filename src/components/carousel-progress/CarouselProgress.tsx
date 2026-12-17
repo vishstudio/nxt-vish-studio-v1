@@ -1,76 +1,62 @@
 'use client';
 
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '../ui/button/button';
+
 interface CarouselProgressProps {
   count: number;
   activeIndex: number;
-  orientation?: 'horizontal' | 'vertical';
-  className?: string;
-  /** Makes each dot a button that jumps to its slide. */
-  onSelect?: (index: number) => void;
+  /** Jumps to a slide. Also used by the arrows unless `onPrevious`/`onNext` are given. */
+  onSelect: (index: number) => void;
+  onPrevious?: () => void;
+  onNext?: () => void;
   getLabel?: (index: number) => string;
-  /** Fractional slide position (interactive dots only), so the active mark can follow a drag. */
-  position?: number;
-  /** Disables easing while the position is being dragged. */
-  isDragging?: boolean;
+  previousLabel?: string;
+  nextLabel?: string;
+  className?: string;
 }
 
+/** The progress control for every carousel: dots everywhere, plus left/right arrows from `md` up. */
 export const CarouselProgress = ({
   count,
   activeIndex,
-  orientation = 'horizontal',
-  className = '',
   onSelect,
+  onPrevious = () => onSelect((activeIndex - 1 + count) % count),
+  onNext = () => onSelect((activeIndex + 1) % count),
   getLabel = (index) => `Go to slide ${index + 1}`,
-  position = activeIndex,
-  isDragging = false,
+  previousLabel = 'Previous',
+  nextLabel = 'Next',
+  className = '',
 }: CarouselProgressProps) => {
   if (count <= 1) {
     return null;
   }
 
-  const getDotClassName = (index: number) => `block rounded-full transition-all duration-300 ${
-    orientation === 'vertical'
-      ? index === activeIndex
-        ? 'h-8 w-1.5 bg-vish-accent'
-        : 'h-1.5 w-1.5 bg-white/15'
-      : index === activeIndex
-        ? 'h-1.5 w-8 bg-vish-accent'
-        : 'h-1.5 w-1.5 bg-white/15'
-  }`;
-
-  // 1 on the current slide, 0 one or more slides away, in between while moving.
-  const getWeight = (index: number) => {
-    const distance = (((index - position) % count) + count) % count;
-    return Math.max(0, 1 - Math.min(distance, count - distance));
-  };
-  const easing = isDragging ? '' : 'transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
-
   return (
-    <div
-      className={`${orientation === 'vertical' ? 'flex-col items-center gap-3' : `items-center ${onSelect ? 'gap-0 [--dot:5px] [--pill:14px] sm:[--dot:6px] sm:[--pill:32px]' : 'gap-2'}`} ${className}`}
-      aria-hidden={onSelect ? undefined : true}
-    >
-      {Array.from({ length: count }).map((_, index) =>
-        onSelect ? (
+    <div className={`flex items-center justify-center gap-3 ${className}`}>
+      <Button variant="secondary" size="icon" className="hidden size-11 shrink-0 md:inline-flex" onClick={onPrevious} icon={<ChevronLeft className="size-4" aria-hidden="true" />} ariaLabel={previousLabel}>
+        {null}
+      </Button>
+      <div className="flex items-center">
+        {Array.from({ length: count }).map((_, index) => (
           <button
             key={index}
             type="button"
             onClick={() => onSelect(index)}
             aria-label={getLabel(index)}
             aria-current={index === activeIndex ? 'true' : undefined}
-            className="flex h-8 items-center justify-center rounded-full px-[5px] focus:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent sm:px-[9px]"
+            className="group/dot flex h-8 items-center rounded-full px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-vish-accent"
           >
             <span
-              className={`relative block h-[var(--dot)] overflow-hidden rounded-full bg-white/35 ${easing}`}
-              style={{ width: `calc(var(--dot) + (var(--pill) - var(--dot)) * ${getWeight(index)})` }}
-            >
-              <span className={`absolute inset-0 bg-vish-accent ${easing}`} style={{ opacity: getWeight(index) }} />
-            </span>
+              className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${index === activeIndex ? 'w-8 bg-vish-accent' : 'w-1.5 bg-white/15 group-hover/dot:bg-white/40'
+                }`}
+            />
           </button>
-        ) : (
-          <span key={index} className={getDotClassName(index)} />
-        ),
-      )}
+        ))}
+      </div>
+      <Button variant="secondary" size="icon" className="hidden size-11 shrink-0 md:inline-flex" onClick={onNext} icon={<ChevronRight className="size-4" aria-hidden="true" />} ariaLabel={nextLabel}>
+        {null}
+      </Button>
     </div>
   );
 };

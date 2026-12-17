@@ -60,21 +60,21 @@
         "order": 1
       },
       {
+        "name": "Guillaume Pitois",
+        "role": "Head of Sales",
+        "image": "/uploads/assets/img/team/guillaume.jpg",
+        "order": 2
+      },
+      {
         "name": "Divesh Heeramun",
         "role": "CTO & Head of Engineering",
         "image": "/uploads/assets/img/team/divesh.jpg",
-        "order": 2
+        "order": 3
       },
       {
         "name": "Pravesh Boodhoo",
         "role": "COO & AI Specialist",
         "image": "/uploads/assets/img/team/pravesh.jpg",
-        "order": 3
-      },
-      {
-        "name": "Alice Antoinette",
-        "role": "Lead Creative designer & Social Media Manager",
-        "image": "/uploads/assets/img/team/alice-antoinette.jpeg",
         "order": 4
       }
     ]
