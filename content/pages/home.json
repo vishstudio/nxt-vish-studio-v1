@@ -98,7 +98,7 @@
     },
     {
       "title": "Website Templates",
-      "image": "/uploads/velvet-care.jpg",
+      "image": "/uploads/services-website-templates.mp4",
       "imageAlt": "Velvet Care - Website templates",
       "href": "/services/templates"
     },
@@ -138,6 +138,12 @@
       "href": "/services/saas-products"
     }
   ],
+  "popularTemplates": {
+    "label": "Website templates",
+    "heading": "Popular templates",
+    "description": "Start from a design that already works and make it yours: a faster, lower-cost way to get your business online.",
+    "buttonLabel": "View templates"
+  },
   "projectsLabel": "Client work",
   "projectsHeading": "Selected Case Studies",
   "projectsDescription": "A focused look at websites, products, and brand systems built to make businesses easier to trust and easier to choose.",
@@ -188,11 +194,5 @@
       ]
     }
   ],
-  "_template": "home",
-  "popularTemplates": {
-    "label": "Website templates",
-    "heading": "Popular templates",
-    "description": "Start from a design that already works and make it yours: a faster, lower-cost way to get your business online.",
-    "buttonLabel": "View templates"
-  }
+  "_template": "home"
 }
