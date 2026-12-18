@@ -16,6 +16,8 @@ interface ServiceCarouselProps {
 const swipeThresholdPx = 40;
 const dragStartPx = 8;
 const autoAdvanceMs = 5000;
+// If a video never reports its end (broken file, stalled network), move on anyway.
+const videoFallbackMs = 90000;
 
 /** Shortest signed distance from the active slide, so the track loops in both directions. */
 const getSlideOffset = (index: number, activeIndex: number, count: number) => {
@@ -24,7 +26,16 @@ const getSlideOffset = (index: number, activeIndex: number, count: number) => {
 };
 
 /** A looping, muted video that plays on its own while its slide is on screen. */
-const SlideVideo = ({ src, label, isPlaying, isNear }: { src: string; label: string; isPlaying: boolean; isNear: boolean }) => {
+interface SlideVideoProps {
+  src: string;
+  label: string;
+  isPlaying: boolean;
+  isNear: boolean;
+  /** The centred slide plays once, then asks to move on; false means stay and loop again. */
+  onComplete?: () => boolean;
+}
+
+const SlideVideo = ({ src, label, isPlaying, isNear, onComplete }: SlideVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -43,6 +54,12 @@ const SlideVideo = ({ src, label, isPlaying, isNear }: { src: string; label: str
     return () => video.removeEventListener('canplay', start);
   }, [isPlaying]);
 
+  // A clip that has just come to the centre plays from the start, so it is shown in full.
+  const isCentre = Boolean(onComplete);
+  useEffect(() => {
+    if (isCentre && videoRef.current) videoRef.current.currentTime = 0;
+  }, [isCentre]);
+
   return (
     <video
       ref={videoRef}
@@ -50,7 +67,13 @@ const SlideVideo = ({ src, label, isPlaying, isNear }: { src: string; label: str
       src={`${src}#t=0.001`}
       aria-label={label}
       muted
-      loop
+      // Side slides loop by themselves; the centred one reports its end so the carousel can move on.
+      loop={!onComplete}
+      onEnded={(event) => {
+        if (onComplete?.()) return;
+        event.currentTarget.currentTime = 0;
+        event.currentTarget.play().catch(() => { });
+      }}
       playsInline
       preload={isNear ? 'auto' : 'metadata'}
       disablePictureInPicture
@@ -100,16 +123,21 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
   }, [section]);
 
   // Restarts after every slide change, so a manual move gets the full delay too.
+  const advance = () => setSelection(({ current }) => ({ current: (current + 1) % count, previous: current % count }));
+  const activeImage = count > 0 ? getImageUrl(slides[selection.current % count].image) : '';
+  const isActiveVideo = Boolean(activeImage) && isVideoUrl(activeImage);
+
   useEffect(() => {
     if (!isAutoAdvancing) return undefined;
 
+    // A video slide stays until its clip has played through; the video itself calls advance.
     const timer = window.setInterval(() => {
-      if (document.hidden) return;
-      setSelection(({ current }) => ({ current: (current + 1) % count, previous: current % count }));
-    }, autoAdvanceMs);
+      if (!document.hidden) advance();
+    }, isActiveVideo ? videoFallbackMs : autoAdvanceMs);
 
     return () => window.clearInterval(timer);
-  }, [isAutoAdvancing, selection, count]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAutoAdvancing, selection, count, isActiveVideo]);
 
   if (count === 0) {
     return null;
@@ -291,6 +319,11 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
                     src={image}
                     label={slide.imageAlt || slide.title}
                     isNear={isActive || isNeighbour}
+                    onComplete={isActive ? () => {
+                      if (!isAutoAdvancing || count < 2) return false;
+                      advance();
+                      return true;
+                    } : undefined}
                     // Every slide in view keeps looping, so the side slides move too.
                     isPlaying={(isActive || isNeighbour) && isInView && !isPaused && !shouldReduceMotion}
                   />
