@@ -23,16 +23,24 @@ const getSlideOffset = (index: number, activeIndex: number, count: number) => {
   return distance > count / 2 ? distance - count : distance;
 };
 
-/** A looping, muted video that only runs while its slide is the one being looked at. */
-const SlideVideo = ({ src, label, isPlaying }: { src: string; label: string; isPlaying: boolean }) => {
+/** A looping, muted video that plays on its own while its slide is on screen. */
+const SlideVideo = ({ src, label, isPlaying, isNear }: { src: string; label: string; isPlaying: boolean; isNear: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     // play() can be refused (e.g. low-power mode); the first frame stays on screen.
-    if (isPlaying) video.play().catch(() => { });
-    else video.pause();
+    if (!isPlaying) {
+      video.pause();
+      return undefined;
+    }
+
+    const start = () => video.play().catch(() => { });
+    start();
+    // A large file may not be ready yet when the slide appears; start as soon as it is.
+    video.addEventListener('canplay', start);
+    return () => video.removeEventListener('canplay', start);
   }, [isPlaying]);
 
   return (
@@ -44,7 +52,7 @@ const SlideVideo = ({ src, label, isPlaying }: { src: string; label: string; isP
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={isNear ? 'auto' : 'metadata'}
       disablePictureInPicture
       className="size-full object-cover"
     />
@@ -282,7 +290,9 @@ export const ServiceCarousel = ({ slides: slidesProp }: ServiceCarouselProps) =>
                   <SlideVideo
                     src={image}
                     label={slide.imageAlt || slide.title}
-                    isPlaying={isActive && isInView && !isPaused && !shouldReduceMotion}
+                    isNear={isActive || isNeighbour}
+                    // Every slide in view keeps looping, so the side slides move too.
+                    isPlaying={(isActive || isNeighbour) && isInView && !isPaused && !shouldReduceMotion}
                   />
                 ) : image ? (
                   <img
