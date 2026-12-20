@@ -6,7 +6,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { FormField } from '../form-field/form-field';
-import { FestiveLights, useFestiveSeason } from '../hero-festive/hero-festive';
+import { useFestiveSeason } from '../hero-festive/hero-festive';
 import { useScrollLock } from '../../hooks/useScrollLock';
 
 export const CONTACT_HREF = '#contact';
@@ -20,9 +20,9 @@ interface ContactPanelProps {
   festive?: boolean;
 }
 
-// The promo banner's green glass, with fields and small text lifted so they stay readable on it.
+// The promo banner's red glass, with fields and small text lifted so they stay readable on it.
 const festiveClassName =
-  'border-white/15 bg-[radial-gradient(120%_90%_at_100%_0%,#2a7a52_0%,#10452e_40%,#07281b_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_60px_-20px_rgba(42,122,82,0.7)] [&_input]:border-white/20 [&_input]:bg-white/[0.08] [&_textarea]:border-white/20 [&_textarea]:bg-white/[0.08] [&_p:not([role=alert]):not([data-eyebrow])]:text-white/75';
+  'border-white/15 bg-[radial-gradient(120%_90%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_60px_-20px_rgba(163,22,42,0.6)] [&_input]:border-white/20 [&_input]:bg-white/[0.08] [&_textarea]:border-white/20 [&_textarea]:bg-white/[0.08] [&_p:not([role=alert]):not([data-eyebrow])]:text-white/75';
 
 const getErrorMessage = (error: unknown, fallback: string) => {
   const message = error instanceof Error ? error.message : '';
@@ -150,10 +150,7 @@ export const ContactPanel = ({ isOpen, onClose, initialMessage, festive = false 
             onMouseDown={(event) => event.stopPropagation()}
           >
             {festive && isFestiveSeason ? (
-              // Its own box, so the lights keep their height inside the flex column.
-              <div className="absolute inset-x-0 top-0 h-9">
-                <FestiveLights />
-              </div>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] aspect-[1200/170] bg-[length:100%_auto] bg-repeat-x" />
             ) : (
               <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-vish-accent/60 to-transparent" />
             )}

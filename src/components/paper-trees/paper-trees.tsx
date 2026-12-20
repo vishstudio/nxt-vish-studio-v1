@@ -13,10 +13,13 @@ import {
   type Palette,
 } from './geometry';
 
+const HERO_INDEX = CLUSTER_TREES.length - 1;
+
 /** One whole cluster in one palette. The red and green copies are stacked and cross-faded. */
-const Layer = ({ palette, visible, id }: { palette: Palette; visible: boolean; id: string }) => (
+const Layer = ({ palette, visible, id, single }: { palette: Palette; visible: boolean; id: string; single: boolean }) => (
   <g className="paper-layer" style={{ opacity: visible ? 1 : 0 }}>
     {CLUSTER_TREES.map((tree, index) => {
+      if (single && index !== HERO_INDEX) return null;
       const c = treeColors(palette, tree.shade);
       return (
         <g key={index} className="paper-tree" style={{ animationDelay: `${-index * 0.9}s` }}>
@@ -48,26 +51,26 @@ const Layer = ({ palette, visible, id }: { palette: Palette; visible: boolean; i
 );
 
 /**
- * Layered paper-cut fir trees that turn from red to green and back every few seconds.
+ * Layered paper-cut fir trees, green by default. With `cycle` they turn red and back every few seconds.
  * Fills the box it is placed in, centred horizontally and sitting on its bottom edge.
  */
-export const PaperTrees = ({ intervalMs = 5000, className = '' }: { intervalMs?: number; className?: string }) => {
+export const PaperTrees = ({ cycle = false, intervalMs = 5000, className = '', single = false }: { cycle?: boolean; intervalMs?: number; className?: string; single?: boolean }) => {
   const id = useId().replace(/:/g, '');
-  const [theme, setTheme] = useState<'red' | 'green'>('red');
+  const [theme, setTheme] = useState<'red' | 'green'>('green');
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!cycle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => {
       // No point repainting a banner nobody can see.
       if (!document.hidden) setTheme((current) => (current === 'red' ? 'green' : 'red'));
     }, intervalMs);
     return () => window.clearInterval(timer);
-  }, [intervalMs]);
+  }, [cycle, intervalMs]);
 
   return (
     <svg
-      viewBox={`0 0 ${CLUSTER_W} ${CLUSTER_H}`}
-      preserveAspectRatio="xMidYMax meet"
+      viewBox={single ? '110 10 132 175' : `0 0 ${CLUSTER_W} ${CLUSTER_H}`}
+      preserveAspectRatio={single ? 'xMidYMid meet' : 'xMidYMax meet'}
       className={`paper-trees pointer-events-none overflow-visible ${className}`}
       aria-hidden="true"
     >
@@ -82,9 +85,9 @@ export const PaperTrees = ({ intervalMs = 5000, className = '' }: { intervalMs?:
           <stop offset="1" stopColor="#d9d0c2" />
         </radialGradient>
       </defs>
-      <Layer palette={PALETTES.red} visible={theme === 'red'} id={`${id}r`} />
-      <Layer palette={PALETTES.green} visible={theme === 'green'} id={`${id}g`} />
-      {BALLS.map((b, index) => (
+      <Layer palette={PALETTES.red} visible={theme === 'red'} id={`${id}r`} single={single} />
+      <Layer palette={PALETTES.green} visible={theme === 'green'} id={`${id}g`} single={single} />
+      {!single && BALLS.map((b, index) => (
         <g key={index} className={b.glass ? 'paper-float' : undefined} style={{ animationDelay: `${-index * 1.3}s` }}>
           <circle cx={b.x} cy={b.y} r={b.r} fill={b.glass ? `url(#gl${id})` : `url(#wb${id})`} stroke={b.glass ? '#fff' : undefined} strokeOpacity={b.glass ? 0.55 : undefined} />
           {b.glass && (
@@ -92,11 +95,11 @@ export const PaperTrees = ({ intervalMs = 5000, className = '' }: { intervalMs?:
           )}
         </g>
       ))}
-      <g stroke="#f6ead4" fill="none" strokeLinecap="round" opacity=".7">
+      {!single && <g stroke="#f6ead4" fill="none" strokeLinecap="round" opacity=".7">
         {SNOWFLAKES.map((flake, index) => (
           <path key={index} d={flakePath(flake)} />
         ))}
-      </g>
+      </g>}
     </svg>
   );
 };

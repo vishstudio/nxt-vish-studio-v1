@@ -45,14 +45,15 @@ export const PromoChoice = ({ heading, phone, onMessage, onClose }: PromoChoiceP
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        // The same green glass as the promo banner.
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(120%_160%_at_100%_0%,rgba(42,122,82,0.95)_0%,rgba(16,69,46,0.92)_40%,rgba(7,40,27,0.9)_100%)] p-6 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(42,122,82,0.65)] backdrop-blur-xl"
+        // The same red glass and garland as the promo banner.
+        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] p-6 pt-12 text-[#fbeedc] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] backdrop-blur-xl"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.03)_30%,transparent_48%)]"
           aria-hidden="true"
         />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] aspect-[1200/170] bg-[length:100%_auto] bg-repeat-x" />
         <Button
           type="button"
           variant="ghost"

@@ -111,7 +111,7 @@ export const PromoBanner = () => {
     <aside ref={bannerRef} aria-label={promo.eyebrow || 'Promotion'} className="bg-black px-3 pt-3 md:px-6">
       <div
         data-tina-field={tinaField('promoBanner')}
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] px-4 pb-4 pt-12 text-[#fbeedc] md:px-10 lg:pb-5 lg:pt-10 lg:rounded-[18px]"
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] px-4 pb-4 pt-12 text-[#fbeedc] md:px-10 md:pt-14 lg:pt-[4.25rem] lg:pb-5 lg:pt-10 lg:rounded-[18px]"
       >
         {/* Sheen across the top-left, so the red reads as glass. */}
         <div
@@ -123,14 +123,17 @@ export const PromoBanner = () => {
             {/* Bulbs along the top edge, and layered paper trees that change colour. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] bg-[length:100%_auto] bg-repeat-x md:h-14 md:bg-[length:50%_auto] lg:bg-[length:33.4%_auto]"
+              className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] h-12 bg-[length:auto_100%] bg-[position:center_top] bg-repeat-x md:h-14 lg:h-16"
             />
-            <PaperTrees className="absolute bottom-0 left-0 h-[116px] w-full lg:h-full lg:w-[250px]" />
+            {/* Phones and tablets: one tree cut by each edge, so the banner stays short. */}
+            <PaperTrees className="absolute -left-[104px] bottom-0 h-[100px] w-[200px] lg:hidden" />
+            <PaperTrees className="absolute -right-[104px] bottom-0 h-[100px] w-[200px] -scale-x-100 lg:hidden" />
+            <PaperTrees className="absolute bottom-0 left-0 hidden h-full w-[250px] lg:block" />
           </>
         )}
 
-        <div className={`relative flex flex-col items-center gap-3 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left ${isFestive ? "pb-28 lg:pb-0 lg:pl-[250px]" : ""}`}>
-          <div>
+        <div className={`relative grid justify-items-center gap-3 text-center lg:grid-cols-[1fr_auto] lg:justify-items-start lg:gap-x-8 lg:gap-y-4 lg:text-left ${isFestive ? "lg:pl-[250px]" : ""}`}>
+          <div className="lg:col-start-1 lg:row-start-1">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#e8c27a]">{promo.eyebrow}</p>
             <p className="mt-2 font-display text-[1.75rem] font-medium leading-none tracking-tight md:text-4xl">
               {headline}
@@ -138,7 +141,7 @@ export const PromoBanner = () => {
           </div>
 
           {hasCountdown && (
-            <div className="flex divide-x divide-white/15" role="timer" aria-live="off">
+            <div className="flex divide-x divide-white/15 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" role="timer" aria-live="off">
               {countdown.map((unit) => (
                 <div key={unit.label} className="w-16 text-center md:w-20">
                   <span className="block font-display text-2xl font-medium leading-none tabular-nums md:text-4xl">
@@ -150,7 +153,7 @@ export const PromoBanner = () => {
             </div>
           )}
 
-          <div className="flex w-full items-stretch justify-center gap-2 sm:w-auto sm:gap-3">
+          <div className="flex w-full items-stretch justify-center gap-2 px-9 sm:w-auto sm:gap-3 sm:px-0 lg:col-start-1 lg:row-start-2 lg:justify-self-start lg:px-0">
             {promo.ctaLabel && (
               <div className="flex-1 rounded-full shadow-[0_0_28px_rgba(255,214,0,0.22)] sm:flex-none">
                 <Button
