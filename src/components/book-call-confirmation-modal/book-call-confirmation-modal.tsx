@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import type { BookCallConfirmationContent } from "@/src/lib/content";
 import { Button } from "../ui/button/button";
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 interface BookCallConfirmationModalProps {
   isOpen: boolean;
@@ -30,6 +31,7 @@ export const BookCallConfirmationModal = ({
   content,
   onClose,
 }: BookCallConfirmationModalProps) => {
+  useScrollLock(isOpen);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -37,11 +39,9 @@ export const BookCallConfirmationModal = ({
       if (event.key === "Escape") onClose();
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);

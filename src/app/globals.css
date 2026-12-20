@@ -168,6 +168,45 @@ html.translated-rtl {
   }
 }
 
+/* Paper-cut trees (see components/paper-trees): red and green copies cross-fade, with a gentle sway. */
+.paper-layer {
+  transition: opacity 1.6s ease-in-out;
+}
+
+.paper-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: paper-sway 5s ease-in-out infinite;
+}
+
+.paper-float {
+  animation: paper-float 6s ease-in-out infinite;
+}
+
+.paper-star {
+  animation: festive-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes paper-sway {
+  0%,
+  100% {
+    transform: rotate(-0.7deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes paper-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
 /* Christmas lights on the home hero (see components/hero-festive). */
 .festive-bulbs {
   animation: festive-twinkle 2.8s ease-in-out infinite;
@@ -206,7 +245,10 @@ html.translated-rtl {
     animation: none;
   }
 
-  .festive-bulbs {
+  .festive-bulbs,
+  .paper-tree,
+  .paper-float,
+  .paper-star {
     animation: none;
   }
 }

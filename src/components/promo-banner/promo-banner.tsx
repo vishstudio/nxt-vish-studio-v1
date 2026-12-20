@@ -6,7 +6,8 @@ import { trackButtonClick } from '../../lib/analytics';
 import { ContactPanel } from '../contact-panel/contact-panel';
 import { PromoChoice } from './promo-choice';
 import { Button } from '../ui/button/button';
-import { FestiveLights, useFestiveSeason } from '../hero-festive/hero-festive';
+import { PaperTrees } from '../paper-trees/paper-trees';
+import { useFestiveSeason } from '../hero-festive/hero-festive';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -110,18 +111,27 @@ export const PromoBanner = () => {
     <aside ref={bannerRef} aria-label={promo.eyebrow || 'Promotion'} className="bg-black px-3 pt-3 md:px-6">
       <div
         data-tina-field={tinaField('promoBanner')}
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_100%_0%,rgba(42,122,82,0.95)_0%,rgba(16,69,46,0.9)_40%,rgba(7,40,27,0.85)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(42,122,82,0.65)] px-4 pb-4 pt-8 text-white md:px-10 lg:pb-5 lg:pt-8 lg:rounded-[18px]"
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] px-4 pb-4 pt-12 text-[#fbeedc] md:px-10 lg:pb-5 lg:pt-10 lg:rounded-[18px]"
       >
-        {/* Sheen across the top-left, so the green reads as glass. */}
+        {/* Sheen across the top-left, so the red reads as glass. */}
         <div
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.03)_30%,transparent_48%)]"
           aria-hidden="true"
         />
-        {isFestive && <FestiveLights />}
+        {isFestive && (
+          <>
+            {/* Bulbs along the top edge, and layered paper trees that change colour. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] bg-[length:100%_auto] bg-repeat-x md:h-14 md:bg-[length:50%_auto] lg:bg-[length:33.4%_auto]"
+            />
+            <PaperTrees className="absolute bottom-0 left-0 h-[116px] w-full lg:h-full lg:w-[250px]" />
+          </>
+        )}
 
-        <div className="relative flex flex-col items-center gap-3 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
+        <div className={`relative flex flex-col items-center gap-3 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left ${isFestive ? "pb-28 lg:pb-0 lg:pl-[250px]" : ""}`}>
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-vish-accent">{promo.eyebrow}</p>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#e8c27a]">{promo.eyebrow}</p>
             <p className="mt-2 font-display text-[1.75rem] font-medium leading-none tracking-tight md:text-4xl">
               {headline}
             </p>
@@ -141,21 +151,6 @@ export const PromoBanner = () => {
           )}
 
           <div className="flex w-full items-stretch justify-center gap-2 sm:w-auto sm:gap-3">
-            {promo.code && (
-              <button
-                type="button"
-                onClick={copyCode}
-                aria-label={`Copy code ${promo.code}`}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-dashed border-vish-accent/50 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-vish-accent/10 sm:px-5 sm:py-3.5"
-              >
-                {isCopied ? 'Copied' : promo.code}
-                {isCopied ? (
-                  <Check className="h-4 w-4 text-vish-accent" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-4 w-4 text-vish-accent" aria-hidden="true" />
-                )}
-              </button>
-            )}
             {promo.ctaLabel && (
               <div className="flex-1 rounded-full shadow-[0_0_28px_rgba(255,214,0,0.22)] sm:flex-none">
                 <Button
@@ -179,7 +174,7 @@ export const PromoBanner = () => {
     {isCompact && (
       <aside
         aria-label={`${promo.eyebrow || 'Promotion'} summary`}
-        className="promo-bar fixed inset-x-0 top-0 z-[45] h-10 overflow-hidden border-b border-white/15 bg-[rgba(16,69,46,0.88)] text-white shadow-[0_10px_30px_-16px_rgba(42,122,82,0.9)] backdrop-blur-md"
+        className="promo-bar fixed inset-x-0 top-0 z-[45] h-10 overflow-hidden border-b border-white/15 bg-[rgba(107,11,25,0.92)] text-white shadow-[0_10px_30px_-16px_rgba(163,22,42,0.9)] backdrop-blur-md"
       >
         {/* Phones: one scrolling line that is itself the link. It stops while touched or focused. */}
         <button type="button" onClick={claim} aria-haspopup="dialog" className="promo-marquee flex h-full w-max items-center whitespace-nowrap text-xs md:hidden">

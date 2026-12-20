@@ -11,6 +11,7 @@ import { CustomCursor } from '@/src/components/custom-cursor/custom-cursor';
 import { COOKIE_SETTINGS_OPEN_EVENT } from '@/src/lib/cookie-consent';
 import { APP_READY_EVENT, HERO_REVEALED_EVENT } from '@/src/lib/site-events';
 import { installGoogleTranslateGuard } from '@/src/lib/google-translate-guard';
+import { useScrollLock } from '@/src/hooks/useScrollLock';
 
 installGoogleTranslateGuard();
 
@@ -60,20 +61,7 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
     return () => window.removeEventListener(HERO_REVEALED_EVENT, unlockHomeScroll);
   }, []);
 
-  useEffect(() => {
-    if (!isHomeScrollLocked) return undefined;
-
-    const htmlOverflow = document.documentElement.style.overflow;
-    const bodyOverflow = document.body.style.overflow;
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.documentElement.style.overflow = htmlOverflow;
-      document.body.style.overflow = bodyOverflow;
-    };
-  }, [isHomeScrollLocked]);
+  useScrollLock(isHomeScrollLocked);
 
   useEffect(() => {
     const loadCookieSettings = () => {

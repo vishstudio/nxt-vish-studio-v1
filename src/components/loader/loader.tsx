@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 import { BrandWatermark } from '../brand-watermark/brand-watermark';
 import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { LogoText } from '../logo-text/logo-text';
-import { FestiveLights, Snow, useFestiveSeason } from '../hero-festive/hero-festive';
+import { PaperTrees } from '../paper-trees/paper-trees';
+import { Snow, useFestiveSeason } from '../hero-festive/hero-festive';
 
 export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void }) => {
   const { data: { loaderMotto } } = useTinaSettings();
@@ -36,7 +37,11 @@ export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void })
       {isFestive && (
         <>
           <Snow className="pointer-events-none" />
-          <FestiveLights />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] bg-[length:100%_auto] bg-repeat-x md:h-14 md:bg-[length:50%_auto] lg:bg-[length:33.4%_auto]"
+          />
+          <PaperTrees className="absolute bottom-0 left-1/2 h-[120px] w-[240px] -translate-x-1/2 md:h-[170px] md:w-[340px]" />
         </>
       )}
 
@@ -53,7 +58,7 @@ export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void })
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute bottom-8 left-1/2 z-10 w-max max-w-[calc(100%-3rem)] -translate-x-1/2 text-center font-sans text-xs tracking-wide text-vish-gray sm:bottom-10 sm:text-sm md:bottom-12"
+        className={`absolute left-1/2 z-10 w-max max-w-[calc(100%-3rem)] -translate-x-1/2 text-center font-sans text-xs tracking-wide text-vish-gray sm:text-sm ${isFestive ? "bottom-36 md:bottom-52" : "bottom-8 sm:bottom-10 md:bottom-12"}`}
       >
         {loaderMotto}
       </motion.div>

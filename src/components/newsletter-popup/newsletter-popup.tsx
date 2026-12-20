@@ -7,6 +7,7 @@ import { COOKIE_CONSENT_EVENT, readCookieConsent } from '@/src/lib/cookie-consen
 import { useTinaSettings } from '@/src/hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { NEWSLETTER_PROMPT_KEY, NewsletterSignup } from '../newsletter-signup/newsletter-signup';
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 // Never opens over another dialog, such as a message being written in Contact us.
 const shouldShowPrompt = () =>
@@ -40,6 +41,7 @@ export const NewsletterPopup = () => {
     };
   }, []);
 
+  useScrollLock(isOpen);
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -47,10 +49,8 @@ export const NewsletterPopup = () => {
       if (event.key === 'Escape') handleClose();
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);

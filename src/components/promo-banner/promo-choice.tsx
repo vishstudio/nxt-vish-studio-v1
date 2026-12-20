@@ -4,6 +4,7 @@ import { useEffect, useId, useRef } from 'react';
 import { ArrowRight, MessageSquare, Phone, X } from 'lucide-react';
 import { trackButtonClick } from '../../lib/analytics';
 import { Button } from '../ui/button/button';
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 interface PromoChoiceProps {
   heading: string;
@@ -21,18 +22,17 @@ export const PromoChoice = ({ heading, phone, onMessage, onClose }: PromoChoiceP
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  useScrollLock(true);
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     dialogRef.current?.querySelector<HTMLElement>('[data-first]')?.focus();
 
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus?.();
     };

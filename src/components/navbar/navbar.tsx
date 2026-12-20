@@ -17,11 +17,13 @@ import { LanguageSelector } from "../language-selector/language-selector";
 import { LogoText } from "../logo-text/logo-text";
 import { groupByCategory, ServicesDropdown } from "../services-dropdown/services-dropdown";
 import { Button } from "../ui/button/button";
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 export const Navbar = () => {
   const { data: settings } = useTinaSettings();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useScrollLock(isMobileMenuOpen);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isDesktopSubmenuOpen, setIsDesktopSubmenuOpen] = useState(false);

@@ -6,6 +6,7 @@ import { Check, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { Button } from "../ui/button/button";
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 interface BriefConfirmationModalProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ export const BriefConfirmationModal = ({
 }: BriefConfirmationModalProps) => {
   const { data: settings } = useTinaSettings();
 
+  useScrollLock(isOpen);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -29,11 +31,9 @@ export const BriefConfirmationModal = ({
       if (event.key === "Escape") onClose();
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);

@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { PROJECT_INQUIRY_MODAL_EVENT } from "../../lib/conversion";
 import { Button } from "../ui/button/button";
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 export type ProjectType =
   | "Custom Web Application"
@@ -177,6 +178,7 @@ export const ProjectInquiryModal = () => {
       window.removeEventListener(PROJECT_INQUIRY_MODAL_EVENT, openModal);
   }, []);
 
+  useScrollLock(isOpen);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -184,11 +186,9 @@ export const ProjectInquiryModal = () => {
       if (event.key === "Escape") setIsOpen(false);
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);

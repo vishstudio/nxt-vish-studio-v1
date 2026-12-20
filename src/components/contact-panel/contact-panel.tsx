@@ -7,6 +7,7 @@ import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
 import { Button } from '../ui/button/button';
 import { FormField } from '../form-field/form-field';
 import { FestiveLights, useFestiveSeason } from '../hero-festive/hero-festive';
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 export const CONTACT_HREF = '#contact';
 
@@ -66,6 +67,7 @@ export const ContactPanel = ({ isOpen, onClose, initialMessage, festive = false 
     if (isOpen && initialMessage) setMessage(initialMessage);
   }, [isOpen, initialMessage]);
 
+  useScrollLock(isOpen);
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -74,13 +76,11 @@ export const ContactPanel = ({ isOpen, onClose, initialMessage, festive = false 
       if (event.key === 'Escape') onClose();
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     const focusTimer = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>('input')?.focus(), 80);
 
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus?.();
     };

@@ -17,6 +17,7 @@ import {
 } from '@/src/lib/cookie-consent';
 import { HERO_REVEALED_EVENT } from '@/src/lib/site-events';
 import { useTinaSettings } from '../../hooks/useTinaVisualEditing';
+import { useScrollLock } from '../../hooks/useScrollLock';
 
 interface CookieSettingsProps {
   openSignal?: number;
@@ -62,6 +63,7 @@ export const CookieSettings = ({ openSignal = 0 }: CookieSettingsProps) => {
   const [hasHeroRevealed, setHasHeroRevealed] = useState(false);
   const [showPreferenceBanner, setShowPreferenceBanner] = useState(false);
   const [isPanelOpen, setIsPanelOpen] = useState(false);
+  useScrollLock(isPanelOpen);
   const [consent, setConsent] = useState<CookieConsent | null>(null);
   const [draftConsent, setDraftConsent] = useState<CookieConsent>(defaultCookieConsent);
 
