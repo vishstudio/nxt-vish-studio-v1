@@ -39,7 +39,7 @@ export const Loader = ({ onLoadingComplete }: { onLoadingComplete: () => void })
           <Snow className="pointer-events-none" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] h-12 bg-[length:auto_100%] bg-[position:center_top] bg-repeat-x md:h-14 lg:h-16"
+            className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] h-10 bg-[length:auto_100%] bg-[position:center_top] bg-repeat-x md:h-12 lg:h-14"
           />
           {/* Just two trees, each cut in half by its side of the screen; the motto keeps its place. */}
           <PaperTrees single className="absolute -left-[49px] bottom-20 h-[130px] w-[98px] md:-left-[90px] md:bottom-10 md:h-[240px] md:w-[181px]" />
