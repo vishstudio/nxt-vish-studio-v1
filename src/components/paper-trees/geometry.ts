@@ -25,7 +25,7 @@ export const treeColors = (palette: Palette, shade: number) => ({
   trunk: palette.trunk,
 });
 
-export type Tier = { left: string; right: string; crease: string; inner: string; shadowShift: [number, number] };
+export type Tier = { left: string; right: string; crease: string; inner: string };
 export type Tree = {
   cx: number;
   base: number;
@@ -34,6 +34,8 @@ export type Tree = {
   shade: number;
   trunk: { x: number; y: number; w: number; h: number };
   tiers: Tier[];
+  /** One soft shadow for the whole tree: every tier outline, shifted down and right. */
+  shadow: { d: string; shift: [number, number] };
   star: string;
 };
 
@@ -68,13 +70,13 @@ export const buildTree = (cx: number, base: number, h: number, w: number, shade:
       right: `M${cx} ${f(yt)} L${f(cx + hw)} ${f(yb)}${edge(1)} Z`,
       crease: `M${cx} ${f(yt)} L${cx} ${f(yb - notch)}`,
       inner: `M${cx} ${f(yt + tierH * 0.25)} L${f(cx - hw * 0.62)} ${f(yb - tierH * 0.12)} L${cx} ${f(yb - notch - tierH * 0.12)} Z`,
-      shadowShift: [hw * 0.04, tierH * 0.16],
     });
   }
 
+  const shadow = { d: tiers.map((tier) => `${tier.left} ${tier.right}`).join(' '), shift: [w * 0.05, h * 0.03] as [number, number] };
   const s = h * 0.03;
   const star = `M${cx} ${f(topY - s * 1.4)} l${f(s * 0.45)} ${f(s)} l${f(s)} 0.5 l${f(-s * 0.75)} ${f(s * 0.75)} l${f(s * 0.27)} ${f(s)} l${f(-s)} ${f(-s * 0.55)} l${f(-s)} ${f(s * 0.55)} l${f(s * 0.27)} ${f(-s)} l${f(-s * 0.75)} ${f(-s * 0.75)} l${f(s)} -0.5 z`;
-  return { cx, base, h, w, shade, trunk: { x: cx - w * 0.07, y: base - trunkH, w: w * 0.14, h: trunkH }, tiers, star };
+  return { cx, base, h, w, shade, trunk: { x: cx - w * 0.07, y: base - trunkH, w: w * 0.14, h: trunkH }, tiers, shadow, star };
 };
 
 /** Canvas the cluster is drawn on. It is anchored to the bottom left of its box. */
@@ -126,9 +128,8 @@ export const ballDefs = (id: string) =>
 export const treeSvg = (tree: Tree, palette: Palette, id: string, index: number, blur: boolean) => {
   const c = treeColors(palette, tree.shade);
   const out: string[] = [`<rect x="${f(tree.trunk.x)}" y="${f(tree.trunk.y)}" width="${f(tree.trunk.w)}" height="${f(tree.trunk.h)}" fill="${c.trunk}"/>`];
+  out.push(`<path d="${tree.shadow.d}" fill="${c.shadow}" opacity=".4" transform="translate(${f(tree.shadow.shift[0])} ${f(tree.shadow.shift[1])})"${blur ? ` filter="url(#b${id}${index})"` : ''}/>`);
   tree.tiers.forEach((tier) => {
-    const [dx, dy] = tier.shadowShift;
-    out.push(`<path d="${tier.left} ${tier.right}" fill="${c.shadow}" opacity=".5" transform="translate(${f(dx)} ${f(dy)})"${blur ? ` filter="url(#b${id}${index})"` : ''}/>`);
     out.push(`<path d="${tier.left}" fill="url(#l${id}${index})"/><path d="${tier.right}" fill="url(#r${id}${index})"/>`);
     out.push(`<path d="${tier.crease}" stroke="${c.crease}" stroke-width="1.2" opacity=".7" fill="none"/>`);
     out.push(`<path d="${tier.inner}" fill="${c.light}" opacity=".18"/>`);

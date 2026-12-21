@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
 
 // Christmas decorations. They switch themselves on from 1 December to 1 January
 // (visitor's clock), so nothing has to be removed after the holidays.
@@ -166,40 +165,6 @@ export const FestiveLights = () => {
         </defs>
         <rect width="100%" height="100%" fill={`url(#festive-wire-${id})`} />
       </svg>
-    </div>
-  );
-};
-
-/**
- * Snow from the very top of the page to near the bottom of its hero, where it fades out.
- * One layer for the whole site, so it also covers the navbar area and the promo banner.
- */
-export const HeroFestive = () => {
-  const isFestive = useFestiveSeason();
-  const pathname = usePathname();
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    if (!isFestive) return undefined;
-
-    const measure = () => {
-      const hero = document.querySelector('.hero, .page-hero');
-      // Pages without a hero get snow over most of the first screen.
-      setHeight(Math.round(hero ? hero.getBoundingClientRect().bottom + window.scrollY : window.innerHeight * 0.8));
-    };
-    // The body resizes when a page, its banner or its images arrive.
-    const observer = new ResizeObserver(measure);
-    observer.observe(document.body);
-    measure();
-
-    return () => observer.disconnect();
-  }, [isFestive, pathname]);
-
-  if (!isFestive || !height) return null;
-
-  return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden" style={{ height }} aria-hidden="true">
-      <Snow className="[mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
     </div>
   );
 };

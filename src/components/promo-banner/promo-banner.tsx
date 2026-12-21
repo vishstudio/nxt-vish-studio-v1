@@ -15,6 +15,15 @@ export const PromoBanner = () => {
   const { data: content, tinaField } = useTinaHome();
   const promo = content.promoBanner;
   const isFestive = useFestiveSeason();
+  // Only the trees the screen needs are built; hidden copies would still cost painting time.
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
   const bannerRef = useRef<HTMLElement>(null);
   // null until mounted, so the built page and the first browser render match.
   const [now, setNow] = useState<number | null>(null);
@@ -111,7 +120,7 @@ export const PromoBanner = () => {
     <aside ref={bannerRef} aria-label={promo.eyebrow || 'Promotion'} className="bg-black px-3 pt-3 md:px-6">
       <div
         data-tina-field={tinaField('promoBanner')}
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] px-4 pb-4 pt-12 text-[#fbeedc] md:px-10 md:pt-14 lg:pt-[4.25rem] lg:pb-5 lg:pt-10 lg:rounded-[18px]"
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[15px] border border-white/15 bg-[radial-gradient(120%_160%_at_80%_0%,#a3162a_0%,#6b0b19_55%,#4a0711_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_50px_-20px_rgba(163,22,42,0.6)] px-4 pb-4 pt-12 text-white md:px-10 md:pt-14 lg:pt-[4.25rem] lg:pb-5 lg:pt-10 lg:rounded-[18px]"
       >
         {/* Sheen across the top-left, so the red reads as glass. */}
         <div
@@ -125,10 +134,15 @@ export const PromoBanner = () => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 bg-[url(/uploads/assets/img/promo/garland-bulbs.svg)] h-12 bg-[length:auto_100%] bg-[position:center_top] bg-repeat-x md:h-14 lg:h-16"
             />
-            {/* Phones and tablets: one tree cut by each edge, so the banner stays short. */}
-            <PaperTrees className="absolute -left-[104px] bottom-0 h-[100px] w-[200px] lg:hidden" />
-            <PaperTrees className="absolute -right-[104px] bottom-0 h-[100px] w-[200px] -scale-x-100 lg:hidden" />
-            <PaperTrees className="absolute bottom-0 left-0 hidden h-full w-[250px] lg:block" />
+            {isDesktop ? (
+              <PaperTrees className="absolute bottom-0 left-0 h-full w-[250px]" />
+            ) : (
+              <>
+                {/* Phones and tablets: one tree cut by each edge, so the banner stays short. */}
+                <PaperTrees className="absolute -left-[104px] bottom-0 h-[100px] w-[200px]" />
+                <PaperTrees className="absolute -right-[104px] bottom-0 h-[100px] w-[200px] -scale-x-100" />
+              </>
+            )}
           </>
         )}
 
